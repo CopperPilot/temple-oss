@@ -7321,7 +7321,7 @@
     )
     (uuid "dd6e3e7c-ef61-4d8b-be2c-00fece82a228")
   )
-  (text "RF pi-match C21 / L3 / C22: starting values from the ANT016008LCS2442MA1\nantenna and nRF52832 reference layout (50 ohm feed, C22 DNP by default).\nThey must be tuned on the assembled board with a VNA before release."
+  (text "RF pi-match C21 / L3 / C22: starting values from\nthe ANT016008LCS2442MA1 antenna and nRF52832\nreference layout (50 ohm feed, C22 DNP by default).\nThey must be tuned on the assembled board\nwith a VNA before release."
     (exclude_from_sim no)
     (at 223.52 238.76 0)
     (effects

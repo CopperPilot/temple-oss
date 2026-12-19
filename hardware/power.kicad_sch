@@ -5651,19 +5651,17 @@
     (on_board yes)
     (in_pos_files yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid "6463cf2e-c3bd-4eb1-ade2-62fd1fe6f1f5")
     (property "Reference" "F1"
-      (at 73.66 67.31 0)
+      (at 73.66 62.23 90)
       (effects
         (font
           (size 1.27 1.27)
         )
-        (justify left)
       )
     )
     (property "Value" "BSMD0603-075-6V"
-      (at 73.66 69.85 0)
+      (at 73.66 67.945 90)
       (effects
         (font
           (size 1.27 1.27)
@@ -6602,13 +6600,13 @@
     )
     (uuid 503b3a49-b6b4-492b-b980-1d87c26c6b2b)
   )
-  (text "TPS61099 COUT: C7+C32 = 2x 22 uF/10 V X5R 0603 = 44 uF nominal, ~16-20 uF effective at 4.65 V\n(SLVSD88 8.2.2.5: >=20 uF nominal with 2.2 uH, >=10 uF effective, <=100 uF). L2 = DFE201610E 2.2 uH, Isat 2.4 A."
-    (at 205.74 193.04 0.0)
+  (text "TPS61099 COUT: C7+C32 = 2x 22 uF/10 V X5R 0603\n= 44 uF nominal, ~16-20 uF effective at 4.65 V\n(SLVSD88 8.2.2.5: >=20 uF nominal with 2.2 uH,\n>=10 uF effective, <=100 uF).\nL2 = DFE201610E 2.2 uH, Isat 2.4 A."
+    (at 205.74 202.18 0.0)
     (effects
       (font
         (size 1.27 1.27)
       )
-      (justify left)
+      (justify left bottom)
     )
     (uuid 5f1dd2bd-3d3c-42db-b6a1-47c5c575e3f1)
   )
@@ -9548,9 +9546,9 @@
     )
     (uuid "57f42a71-f740-4017-8bb2-6ee0c4d67d0a")
   )
-  (text "U7 TPS61099 (adjustable, VREF 1.00 V): R18 VOUT-FB, R19 FB-GND\nVOUT = 1.00 V x (1 + 909k/249k) = 4.65 V nom (4.49-4.86 V worst case)\ninside MAX30101 VLED+ 3.1-5.0 V; green LED keeps driver headroom.\nDivider ~4 uA, only while VLED_EN high (U7 disconnects VOUT in shutdown)."
+  (text "U7 TPS61099 (adjustable, VREF 1.00 V):\nR18 VOUT-FB, R19 FB-GND\nVOUT = 1.00 V x (1 + 909k/249k) = 4.65 V nom\n(4.49-4.86 V worst case), inside MAX30101\nVLED+ 3.1-5.0 V; green LED keeps driver headroom.\nDivider ~4 uA, only while VLED_EN high\n(U7 disconnects VOUT in shutdown)."
     (exclude_from_sim no)
-    (at 257.81 151.13 0)
+    (at 257.81 152.4 0)
     (effects
       (font
         (size 1.27 1.27)
@@ -9836,9 +9834,9 @@
       )
     )
   )
-  (text "U8 = MCP73832: STAT is OPEN-DRAIN (low = charging,\nHi-Z = done / no input). R3 10k pulls it to +1V8,\nso CHG_STAT_N never exceeds the nRF52832 GPIO rail."
+  (text "U8 = MCP73832: STAT is OPEN-DRAIN\n(low = charging, Hi-Z = done / no input).\nR3 10k pulls it to +1V8, so CHG_STAT_N\nnever exceeds the nRF52832 GPIO rail."
     (exclude_from_sim no)
-    (at 165.1 116.84 0)
+    (at 140.97 119.38 0)
     (effects
       (font
         (size 1.27 1.27)
@@ -9847,9 +9845,9 @@
     )
     (uuid "9c243b06-3598-4a4c-958e-83dd7be23797")
   )
-  (text "ESD (D1) -> PPTC (F1) -> RPP (Q2)"
+  (text "Input path: ESD (D1) -> PPTC (F1) -> RPP (Q2)"
     (exclude_from_sim no)
-    (at 62.23 62.23 0)
+    (at 39.37 125.73 0)
     (effects
       (font
         (size 1.27 1.27)
