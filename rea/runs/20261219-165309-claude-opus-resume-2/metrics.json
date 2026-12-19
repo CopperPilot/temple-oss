@@ -57,14 +57,14 @@
     },
     "electrical": {
       "rounds": [],
-      "agent_turns": 2,
-      "tool_calls": 67,
-      "tokens": 31117002,
+      "agent_turns": 4,
+      "tool_calls": 104,
+      "tokens": 42466879,
       "start_s": 8.9,
       "billed_input_tokens": 0,
       "billed_output_tokens": 0,
       "billed_reports": 0,
-      "agent_seconds": 2206.8,
+      "agent_seconds": 2937.4,
       "effort": null,
       "schematic_reviews": [
         {
@@ -72,6 +72,12 @@
           "P0": 5,
           "P1": 8,
           "P2": 6
+        },
+        {
+          "verdict": "FAIL",
+          "P0": 0,
+          "P1": 4,
+          "P2": 7
         }
       ]
     },
@@ -84,5 +90,5 @@
     }
   },
   "status": "running",
-  "elapsed_s": 2223.4
+  "elapsed_s": 2960.5
 }
