@@ -13,3 +13,57 @@ However, `mech.assembly` fails on a direct collision between two locked/external
 
 ## Required Resolution (Electrical / Spec Owner)
 - Either move tall `F.Cu` components (`U8`, `Q2`, etc.) out from under the battery footprint (`X = 1.0..11.0, Y = -22.5..-2.5`) or onto `B.Cu` / keep `F.Cu` under the battery `<= +1.25 mm` world Z (per `envelope.derivation`), **or** update `purchased.battery.position_mm[2]` / thickness in `rea/spec.yaml` to clear `Z = 2.052 mm + 0.15 mm = 2.202 mm` (note: raising the battery above `Z = 1.40 mm` would also require increasing `envelope.depth_mm` accordingly to preserve the `>= 0.80 mm` `outer_cap` CNC wall).
+
+# Electrical routing status (kicad.drc, 2026-12-19, round 4): RESOLVED
+kicad.drc is 0 violations / 0 unconnected / 0 parity, and `gates --stage electrical,sourcing` passes.
+To close the last net, BUCK_SW (U2 pin 2 to L1), C24 moved to the free 0402 slot (153.5,108.7) and BUCK_SW now
+leaves through a via inside U2 pad 2. It runs on In4 to a second via at (144.4,112.2), then on In3 to L1.
+Nothing is blocked for electrical.
+
+# Review round (2026-12-19): R6 / R7 need owner or case decisions, not board edits
+## R7: 4-layer, JLCPCB standard rules (reviewer: not_met)
+- `rea/spec.yaml` is locked. It sets `fab.layers: 6`, 0.8 mm, In1 GND / In2 +1V8 and four signal layers. Its own decision
+  log upgraded 4 -> 6 layers because the 12x24 mm 4-layer route had 40 unconnected items. board.stackup checks the board
+  against that spec, so a 4-layer board in hardware/ would break the locked contract. This is an owner/spec decision.
+- Rules today: 0.09 mm track/space and 0.15 mm drill / 0.25 mm vias (112 vias). Those values are the multilayer minimums in
+  fab/jlcpcb.yaml, so kicad.rules passes. They are tighter than the profile's *recommended* 0.15/0.15 mm and 0.3/0.6 mm vias.
+- Mismatch to fix whichever way the owner decides: the locked spec's `fab.rules` says min_via_drill 0.20 / min_via_pad
+  0.40, but the routed vias are 0.15/0.25. Moving to 0.20/0.40 vias means re-routing the whole board, because the
+  bottom-side U1/U2 escapes have no room for larger vias.
+- To meet R7 as written: change the spec to 4 layers and accept a larger board (or fewer parts / a module).
+  Reverting to 4 layers at 12x24 mm is not routable.
+## R6: pogo contact retention (reviewer: partial)
+- The case pins (case/generate_case.py, F3/F4) are 1.8 mm brass cylinders on the board mid-plane (Z=0) along +Y. They end at
+  the board's bottom edge (Y=-23.95) and never lie on a pad.
+- J1/J2 are 1.5 mm B.Cu pads whose nearest edge is 0.39 mm from the board edge. The copper-to-edge rule is 0.30 mm,
+  so the land can only grow 0.09 mm. A board-only change cannot make a joint.
+- Fix needed in case/ (mechanical phase). Give each pin a flat tail that runs ~1.5 mm under the board onto the J1/J2
+  B.Cu land (pin axis lowered by ~0.9 mm, or a stepped pin). Solder it there, or add a spring finger, and keep the
+  adhesive in the bore. Castellated board-edge contacts would also work, but they are an extra-cost fab option, against
+  R7, and change the outline in the contract.
+- Battery isolation and retention (Kapton + adhesive, leads to BT1) are in the spec assembly steps. They are a
+  case/render item; the board has nothing to change.
+
+# Spec amendment (U6 -> W25Q512NWEIQ, WSON-8 6x8, top, x=6.0 y=17.0 rot 90): cannot be built as amended
+Tried 2026-12-19, then reverted so hardware/ stays consistent and the integration gates pass.
+- What was done: installed C5830893 (`rea_hardware lcsc-part`: lcsc:WSON-8_L8.0-W6.0-P1.27-TL-EP, symbol, STEP); these
+  library files are still in hardware/. Swapped U6 in schematic and PCB at (148.5,110.5) rot 90, inside the +/-1.5 mm
+  tolerance. Moved 8 displaced 0402s (C9 C10 C18 R11 R18 R19 C27 C32) and re-routed to 0 violations / 14 unconnected.
+  The staged board is kept at /tmp/u6_attempt_14unconn.kicad_pcb.
+- Blocker: integration.assembly FAILS with "pcba intersects battery by 0.15 mm" over U6.
+  - The exported PCBA puts the board top at Z = 0.795; the spec text's -0.40..+0.40 is not what the assembly uses.
+  - The LP301020 bottom is at Z = 1.40, so top-side parts under the cell get 0.605 mm.
+  - The WSON-8 6x8 STEP is 0.751 mm tall, the typical WSON 6x8 package height. The old USON-8 was 0.551 mm and fits.
+  - The cell covers the whole top except 1 mm side strips and the antenna and bottom-edge strips, so no top-side spot fits a 6x8 part.
+- Second problem with the WSON: its 4.65 x 5.2 mm GND exposed pad sits over U1's bottom-row pins and U3. 28 signal vias
+  had to leave that area. Routable in principle (14 unconnected after one pass), but costly.
+- Owner decision needed. Options:
+  1. U6 on the bottom side. This conflicts with the amended placement (side: top), and the bottom has no free 6x8 area
+     without moving the U3/U5/J1/J2 window and contact parts.
+  2. Lift the cell by >=0.15 mm. That pushes the depth from 7.45 mm past the 7.475 mm (15%) limit.
+  3. A 0.6 mm 4-layer board, as the reviewer asked for R7. That adds 0.2 mm of headroom, and the 0.751 mm part would clear
+     by ~0.05 mm. It was not routable at 4 layers before, and the WSON pad makes it harder.
+  4. A storage part <=0.60 mm tall that meets >=48 h, if one exists in stock. It must be checked live with `rea_hardware parts`.
+- Until then the board keeps U6 = W25Q64JWUUIQ (USON-8). This does not match the amended spec for R5, and the
+  sourcing/kicad gates still check the old BOM.
+## R7 (4-layer standard board): unchanged. The amended spec explicitly keeps 6 layers ("the 4-layer request is tracked separately").

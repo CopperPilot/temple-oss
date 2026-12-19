@@ -4,8 +4,8 @@ Generated from `rea/spec.yaml` and the board package; the collision, retention a
 
 ## 1. Boards (fab house: PCB + assembly)
 
-- Fab profile `jlcpcb`: 6 layers, 0.8 mm, assembled on top and bottom.
-- Soldered parts: 52 placements on top, 16 on the bottom (`fab/optical-wellness-pod-cpl.csv`).
+- Fab profile `jlcpcb` allows top and bottom (6 layers, 0.8 mm).
+- Assemble on top and bottom. 51 placements on top, 16 on the bottom. (`fab/optical-wellness-pod-cpl.csv`)
 - Files:
   - `fab/optical-wellness-pod-gerbers.zip`
   - `fab/optical-wellness-pod-cpl.csv`
