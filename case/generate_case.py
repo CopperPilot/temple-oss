@@ -16,78 +16,82 @@ import numpy as np
 from rea_hardware import cad
 
 
-def make_kidney_polygon(
-    cx: float,
-    cy: float,
+def make_bean_polygon(
     w: float,
     h: float,
-    r: float,
-    shift_left: float = 0.78,
-    n_pts: int = 160,
+    x_right: float,
+    cy: float,
+    waist_depth: float = 1.25,
+    left_bulge: float = 0.30,
+    waist_sigma: float = 5.2,
+    end_r: float = 7.0,
+    n_pts: int = 240,
 ) -> np.ndarray:
-    """Return a smooth C1-continuous 2D kidney/bean polygon (N, 2) in CCW order.
+    """Return a smooth (N, 2) CCW bean planform.
 
-    Starts from a stadium of width (w - shift_left) and height h, then applies a
-    smooth raised-cosine lateral bend toward -X in the waist so the left edge is
-    convex, the right edge has a pronounced concave waist, and overall X span is w.
+    Base is a rounded rectangle with ~7 mm end radii (envelope.corner_radius_mm), i.e. round lobes with a short,
+    gently curved run across each end. A Gaussian waist term pushes the left flank slightly outward (gently
+    convex, as in the hero shot) and pulls the right flank inward by `waist_depth` mm, giving the pronounced
+    concave right edge between two round lobes. The result is scaled to exact overall width `w` with its right
+    extreme at `x_right`.
     """
-    base_w = w - shift_left
-    half_w = base_w / 2.0
-    half_h = h / 2.0
-    r = min(r, half_w - 0.05, half_h - 0.05)
-
-    y_flat = half_h - r
-    x_arc = half_w - r
-
-    # Uniformly sample perimeter of base rounded rectangle in CCW order
-    pts: list[tuple[float, float]] = []
-    # 1. Top-right arc: 0 -> pi/2
-    n_q = n_pts // 6
-    n_s = n_pts // 6
-    for i in range(n_q):
-        a = (i / n_q) * (math.pi / 2.0)
-        pts.append((x_arc + r * math.cos(a), y_flat + r * math.sin(a)))
-    # Top straight if x_arc > 0
-    if x_arc > 1e-4:
-        pts.append((0.0, half_h))
-    # 2. Top-left arc: pi/2 -> pi
-    for i in range(n_q):
-        a = math.pi / 2.0 + (i / n_q) * (math.pi / 2.0)
-        pts.append((-x_arc + r * math.cos(a), y_flat + r * math.sin(a)))
-    # 3. Left flank: +y_flat -> -y_flat
-    for i in range(n_s):
-        t = i / n_s
-        pts.append((-half_w, y_flat * (1.0 - 2.0 * t)))
-    # 4. Bottom-left arc: pi -> 3pi/2
-    for i in range(n_q):
-        a = math.pi + (i / n_q) * (math.pi / 2.0)
-        pts.append((-x_arc + r * math.cos(a), -y_flat + r * math.sin(a)))
-    if x_arc > 1e-4:
-        pts.append((0.0, -half_h))
-    # 5. Bottom-right arc: 3pi/2 -> 2pi
-    for i in range(n_q):
-        a = 1.5 * math.pi + (i / n_q) * (math.pi / 2.0)
-        pts.append((x_arc + r * math.cos(a), -y_flat + r * math.sin(a)))
-    # 6. Right flank: -y_flat -> +y_flat
-    for i in range(n_s):
-        t = i / n_s
-        pts.append((half_w, -y_flat * (1.0 - 2.0 * t)))
-
+    hw, hh = w / 2.0, h / 2.0
+    r = min(end_r, hw - 1e-3)
+    xs, ys = hw - r, hh - r
+    quarter = 0.5 * math.pi * r
+    seg = [quarter, 2 * xs, quarter, 2 * ys, quarter, 2 * xs, quarter, 2 * ys]
+    centres = [(xs, ys), None, (-xs, ys), None, (-xs, -ys), None, (xs, -ys), None]
+    total = sum(seg)
+    pts = []
+    for k in range(n_pts):
+        s = total * k / n_pts
+        i = 0
+        while s >= seg[i] and i < 7:
+            s -= seg[i]
+            i += 1
+        if i % 2 == 0:  # corner arc
+            a0 = (i // 2) * 0.5 * math.pi
+            a = a0 + s / r
+            c = centres[i]
+            pts.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a)))
+        elif i == 1:  # top, right -> left
+            pts.append((xs - s, hh))
+        elif i == 3:  # left flank, down
+            pts.append((-hw, ys - s))
+        elif i == 5:  # bottom, left -> right
+            pts.append((-xs + s, -hh))
+        else:  # right flank, up
+            pts.append((hw, -ys + s))
+    r_side = hw
     arr = np.asarray(pts, dtype=np.float64)
-    # Apply smooth global kidney bend: x_shift(y) = -shift_left * cos^3(pi * y / h)
-    # At y = 0 (waist), shifts -shift_left; at y = +-half_h (tips), shifts 0.
-    # Using cos^3 concentrates the bend in the waist so upper/lower lobes stay wide
-    # and the concave waist is clearly visible.
-    bend = -shift_left * (np.cos(math.pi * arr[:, 1] / h) ** 3)
-    arr[:, 0] = arr[:, 0] + bend
-    # Normalize X span to exact [cx - w/2, cx + w/2] so overall_width == w
-    xmin = float(arr[:, 0].min())
-    xmax = float(arr[:, 0].max())
-    cur_w = xmax - xmin
-    cur_cx = (xmin + xmax) / 2.0
-    arr[:, 0] = cx + (arr[:, 0] - cur_cx) * (w / cur_w)
-    arr[:, 1] = arr[:, 1] + cy
+    g = np.exp(-((arr[:, 1] / waist_sigma) ** 2))
+    side = arr[:, 0] / r_side  # -1 on the left flank, +1 on the right flank
+    right = np.clip(side, 0.0, 1.0) ** 2
+    left = np.clip(-side, 0.0, 1.0) ** 2
+    arr[:, 0] += -waist_depth * g * right - left_bulge * g * left
+    xmin, xmax = float(arr[:, 0].min()), float(arr[:, 0].max())
+    arr[:, 0] = (arr[:, 0] - xmax) * (w / (xmax - xmin)) + x_right
+    arr[:, 1] += cy
     return arr
+
+
+def radial_project_to_rrect(
+    pts: np.ndarray, cx: float, cy: float, x0: float, y0: float, x1: float, y1: float, rr: float
+) -> np.ndarray:
+    """For each point, the point on a rounded rectangle hit by the ray from (cx, cy) toward it."""
+    out = np.empty_like(pts)
+    for i, (px, py) in enumerate(pts):
+        dx, dy = px - cx, py - cy
+        lo, hi = 0.0, 1.0
+        for _ in range(48):  # bisection on the ray parameter (rect is convex and contains the centre)
+            t = 0.5 * (lo + hi)
+            qx, qy = cx + dx * t, cy + dy * t
+            ex = max(x0 + rr - qx, 0.0, qx - (x1 - rr))
+            ey = max(y0 + rr - qy, 0.0, qy - (y1 - rr))
+            inside = qx >= x0 and qx <= x1 and qy >= y0 and qy <= y1 and math.hypot(ex, ey) <= rr
+            lo, hi = (t, hi) if inside else (lo, t)
+        out[i] = (cx + dx * lo, cy + dy * lo)
+    return out
 
 
 def inset_polygon_radial(
@@ -180,96 +184,79 @@ def main() -> None:
 
     board_w = bf["board_w"]
     board_h = bf["board_h"]
-    board_t = bf["board_t"]
-    env_w = bf["env_w"]
-    env_h = bf["env_h"]
-    corner_r = bf["corner_r"]
     front_origin = bf["front_origin"]
     clearance = float(spec["enclosure"]["clearance_floor_mm"])
 
     ox, oy, oz = front_origin
-    env_cx = ox + env_w / 2.0  # 6.0
-    env_cy = oy - env_h / 2.0  # -12.0
 
-    max_bot_h = float(spec["board"]["max_component_height_mm"]["bottom"])  # 1.7
-    max_top_h = float(spec["board"]["max_component_height_mm"]["top"])     # 1.4
     bat = bf["purchased"]["battery"]
     bat_x0, bat_y0, bat_z0 = bat["position_mm"]
     bat_w, bat_h, bat_d = bat["dims_mm"]
-    bat_z1 = bat_z0 + bat_d  # 4.75
+    bat_z1 = bat_z0 + bat_d  # 4.40
 
-    z_rear = -2.45
-    z_cav_bot = -1.76  # clears pcba (-1.7395) with 0.69 mm SLA floor (>= 0.60 mm)
+    # ---- Z stack (thinnest the locked stack-up and DFM minimums allow) ----
+    # Rear: the 0.80 mm CNC window (min CNC wall) sits directly on U3's face (-1.645, pcba may_touch window).
+    win_t = 0.80
+    z_rear = -1.645 - win_t + 0.005  # -2.44
+    z_cav_bot = -1.76  # 0.02 under the bottom-side inductors (-1.739); 0.68 mm SLA floor (>= 0.60)
     z_parting_lower = 1.85
-    z_parting_cap = 1.87  # balanced parting line matching reference side profile
-    z_cap_inner_top = bat_z1 - 0.10  # 4.30 (0.10 mm may_touch with battery)
-    z_front = 5.24  # 7.69 mm total depth (0.94 mm CNC cap apex >= 0.80 mm DFM, within envelope 7.75 mm)
+    z_parting_cap = 1.87
+    cap_wall = 0.80  # CNC minimum wall over the cell
+    z_cap_inner_top = bat_z1  # cap pocket rests on the cell (battery is may_touch for outer_cap)
+    z_front = z_cap_inner_top + cap_wall  # 5.20 -> 7.64 mm overall
 
-    kidney_cx = env_cx - 0.25
-    kidney_cy = env_cy - 0.50  # -12.50: centered on battery Y=-22.5..-2.5
-    kidney_pts = make_kidney_polygon(
-        cx=kidney_cx,
-        cy=kidney_cy,
-        w=15.90,   # within fidelity.dims (15.0 +/- 1.0) and mech.meshes (+1.0 mm)
-        h=28.40,   # within fidelity.dims (28.0 +/- 1.0) and mech.meshes (+1.0 mm)
-        r=6.8,     # smooth end radius within envelope.corner_radius_mm=7.0
-        shift_left=0.78,
-    )
+    # ---- Planform: bean with a pronounced concave right waist ----
+    bean_w = 15.95  # fidelity.dims 15.0 +/- 1.0
+    bean_h = 28.40  # fidelity.dims 28.0 +/- 1.0
+    bean_cy = bat_y0 + bat_h / 2.0  # -12.5: centred on the cell
+    waist_depth = 1.30
+    # Right extreme placed so the deepest point of the waist keeps >= 0.80 mm SLA wall outside the PCB pocket.
+    cav_clear = clearance + 0.02
+    x_right = board_w + cav_clear + 0.82 + waist_depth
+    bean = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=0.30)
+    bean_cx = float(bean[:, 0].min() + bean[:, 0].max()) / 2.0
+
+    def inset(d: float) -> np.ndarray:
+        return inset_polygon_radial(bean, bean_cx, bean_cy, d)
 
     feats = {f["id"]: f for f in spec["fidelity"]["must_match"]}
     f1, f2, f3, f4 = feats["F1"], feats["F2"], feats["F3"], feats["F4"]
-
-    f1_x, f1_y = feature_world_xy(f1, front_origin, env_w)
+    f1_x, f1_y = feature_world_xy(f1, front_origin, bf["env_w"])
     f1_w, f1_h = f1["size_mm"]
-
-    f2_x, f2_y = feature_world_xy(f2, front_origin, env_w)
+    f2_x, f2_y = feature_world_xy(f2, front_origin, bf["env_w"])
     f2_d = float(f2["size_mm"][0])
-
-    f3_x = ox + float(f3["center_mm"][0])
-    f3_z = oz - float(f3["center_mm"][1])
-    f3_d = float(f3["size_mm"][0])
-
-    f4_x = ox + float(f4["center_mm"][0])
-    f4_z = oz - float(f4["center_mm"][1])
-    f4_d = float(f4["size_mm"][0])
+    f3_x, f3_z = ox + float(f3["center_mm"][0]), oz - float(f3["center_mm"][1])
+    f4_x, f4_z = ox + float(f4["center_mm"][0]), oz - float(f4["center_mm"][1])
+    pin_d = float(f3["size_mm"][0])
 
     # 1. LOWER SHELL (SLA matte charcoal-black)
+    # Soft elliptical rear edge (1.2 mm across x 1.5 mm up) so the band reads slimmer and pebble-like, as in the
+    # reference side views, then a straight band and a 0.35 mm rounded top lip under the cap.
     lower_rings: list[tuple[float, np.ndarray]] = []
-    r_bot = 0.85
-    n_bot = 12
+    r_lat, r_up = 1.20, 1.50
+    n_bot = 16
     for i in range(n_bot + 1):
         a = (i / n_bot) * (math.pi / 2.0)
-        z_i = z_rear + r_bot * (1.0 - math.cos(a))
-        inset_i = r_bot * (1.0 - math.sin(a))
-        lower_rings.append((z_i, inset_polygon_radial(kidney_pts, kidney_cx, kidney_cy, inset_i)))
-    # Crisp top rim bevel (0.15 mm) so the full-width black rim uniformly frames the silver cap in front view
-    r_top_rim = 0.15
-    r_top_z = 0.20
-    n_top_rim = 6
-    for i in range(n_top_rim + 1):
-        a = (i / n_top_rim) * (math.pi / 2.0)
-        z_i = (z_parting_lower - r_top_z) + r_top_z * math.sin(a)
-        inset_i = r_top_rim * (1.0 - math.cos(a))
-        lower_rings.append((z_i, inset_polygon_radial(kidney_pts, kidney_cx, kidney_cy, inset_i)))
-    lower_outer_solid = loft_rings_manifold(lower_rings, kidney_cx, kidney_cy)
+        lower_rings.append((z_rear + r_up * (1.0 - math.cos(a)), inset(r_lat * (1.0 - math.sin(a)))))
+    r_top = 0.35
+    n_top = 8
+    for i in range(n_top + 1):
+        a = (i / n_top) * (math.pi / 2.0)
+        z_i = (z_parting_lower - r_top) + r_top * math.sin(a)
+        lower_rings.append((z_i, inset(r_top * (1.0 - math.cos(a)) + 1e-4 * i)))
+    lower_outer_solid = loft_rings_manifold(lower_rings, bean_cx, bean_cy)
     lower_shell = lower_outer_solid
 
-    # Hollow out PCB cavity (12.0 x 24.0, r=5.5 + 0.17 clearance)
-    cav_clear = clearance + 0.02
     board_r = float(spec["board"]["corner_radius_mm"])
-    cav_w = board_w + 2.0 * cav_clear
-    cav_h = board_h + 2.0 * cav_clear
-    cav_r = board_r + cav_clear
     pcb_cavity = cad.rounded_box(
-        cav_w,
-        cav_h,
+        board_w + 2.0 * cav_clear,
+        board_h + 2.0 * cav_clear,
         (z_parting_lower - z_cav_bot) + 2.0,
-        r=cav_r,
+        r=board_r + cav_clear,
         at=(-cav_clear, -board_h - cav_clear, z_cav_bot),
     )
     lower_shell = lower_shell - pcb_cavity
 
-    # Clear battery rectangular corners above PCB top
     bat_cav_lower = cad.box(
         bat_w + 2.0 * cav_clear,
         bat_h + 2.0 * cav_clear,
@@ -278,77 +265,92 @@ def main() -> None:
     )
     lower_shell = lower_shell - bat_cav_lower
 
-    # Cut F1 optical window opening
-    fit_gap = 0.05
-    win_cut = cad.slot(
-        f1_x,
-        f1_y,
-        w=f1_w + 2.0 * fit_gap,
-        h=f1_h + 2.0 * fit_gap,
-        depth=2.0,
-        r=0.6 + fit_gap,
-        z0=z_rear - 0.5,
-    )
+    # F1 optical window: 0.015 mm bonded seat. The old 0.05 mm gap ring let the light bottom-side inductor behind
+    # the window's +X edge show through as a bright sliver in the rear view.
+    win_gap = 0.015
+    win_cut = cad.slot(f1_x, f1_y, w=f1_w + 2 * win_gap, h=f1_h + 2 * win_gap, depth=2.0, r=0.6 + win_gap,
+                       z0=z_rear - 0.5)
     lower_shell = lower_shell - win_cut
 
-    # Cut F2 thermal disc bore with a 1.15 mm tall inner bonding collar (clears U5 & U4 at Z=-1.105)
-    disc_collar = cad.cylinder(r=2.15, h=1.15, at=(f2_x, f2_y, z_rear), axis="z")
-    lower_shell = lower_shell + disc_collar
-    disc_cut = cad.hole(f2_x, f2_y, d=f2_d + 0.02, depth=2.0, z0=z_rear - 0.5)
-    lower_shell = lower_shell - disc_cut
+    # F2 thermal disc bore with a 1.15 mm inner bonding collar (clears U5/U4 at Z=-1.105).
+    lower_shell = lower_shell + cad.cylinder(r=2.15, h=1.15, at=(f2_x, f2_y, z_rear), axis="z")
+    lower_shell = lower_shell - cad.hole(f2_x, f2_y, d=f2_d + 0.02, depth=2.0, z0=z_rear - 0.5)
 
-    # Compute outer Y at F3 and F4 so pogo pins sit flush with the bottom rim
-    lower_pts = kidney_pts[kidney_pts[:, 1] < env_cy]
-    order = np.argsort(lower_pts[:, 0])
-    lower_pts = lower_pts[order]
-    y_outer_f3 = float(np.interp(f3_x, lower_pts[:, 0], lower_pts[:, 1]))
-    y_outer_f4 = float(np.interp(f4_x, lower_pts[:, 0], lower_pts[:, 1]))
+    # F3/F4 pogo contacts: pins slide in from outside (+Y) through a ~2.5 mm keyhole bore in the bottom wall and
+    # on along a U-channel cradle moulded up from the cavity floor. Each pin ends in a 0.9 x 0.82 mm tail under
+    # the board whose flat top seats on the bottom-side J1/J2 pad (soldered / conductive epoxy). The wall bore and
+    # cradle carry the charger clip's side and down loads and the captured PCBA backs the pin, so the pad joint
+    # is not the only thing holding it. The bore is keyhole-shaped so the tail can pass; the contact face itself stays round.
+    pad_z = -0.135  # J1/J2 pad face
+    tail_y1 = -22.05  # pads span Y -23.3..-21.8
+    pin_y0 = -27.5
+    pin_full_y1 = -24.0  # full round shank stops outside the board's rounded corner
+    tail_hw, tail_z0 = 0.45, -0.95
 
-    # Cut F3 & F4 pogo contact bores on bottom rim (-Y) (>= 2.5 mm deep for mech.openings)
-    pin_len = 1.15
-    pin_protrude = 0.0
-    pogo_fit_gap = 0.02
-    pogo_bore_len = 4.5
-    pogo_bore_y0 = -27.0
-    bore_f3 = cad.cylinder(r=f3_d / 2.0 + pogo_fit_gap, h=pogo_bore_len, at=(f3_x, pogo_bore_y0, f3_z), axis="y")
-    bore_f4 = cad.cylinder(r=f4_d / 2.0 + pogo_fit_gap, h=pogo_bore_len, at=(f4_x, pogo_bore_y0, f4_z), axis="y")
-    lower_shell = lower_shell - bore_f3 - bore_f4
+    def pin_profile(fx: float, fz: float, y0: float, y1: float, grow: float = 0.0) -> m3d.Manifold:
+        rod = cad.cylinder(r=pin_d / 2.0 + grow, h=y1 - y0, at=(fx, y0, fz), axis="y")
+        key = cad.box(2 * (tail_hw + grow), y1 - y0, (fz - (fz + tail_z0)) + grow,
+                      at=(fx - tail_hw - grow, y0, fz + tail_z0 - grow))
+        return rod + key
 
-    # 2. OPTICAL WINDOW (F1: 6.0 x 4.0 mm, CNC dark-tinted acrylic, 0.80 mm thick; clears U3 at Z=-1.7395 with <=0.10 mm may_touch)
-    optical_window = cad.slot(f1_x, f1_y, w=f1_w, h=f1_h, depth=0.80, r=0.6, z0=z_rear)
+    for fx, fz in ((f3_x, f3_z), (f4_x, f4_z)):
+        cradle = cad.box(2.6, tail_y1 + 0.15 - (-24.6), (-0.30) - (z_cav_bot - 0.05),
+                         at=(fx - 1.3, -24.6, z_cav_bot - 0.05))
+        lower_shell = lower_shell + cradle
+        lower_shell = lower_shell - pin_profile(fx, fz, pin_y0, tail_y1 + 0.2, grow=0.02)
 
-    # 3. THERMAL DISC (F2: 3.0 mm dia, CNC brushed 316L/Cu, 1.30 mm thick; clears B.Cu at Y=-5.8)
+    # 2. OPTICAL WINDOW (F1: 6.0 x 4.0 mm dark-tinted acrylic, 0.80 mm, flush with the back)
+    optical_window = cad.slot(f1_x, f1_y, w=f1_w, h=f1_h, depth=win_t, r=0.6, z0=z_rear)
+
+    # 3. THERMAL DISC (F2: 3.0 mm brushed metal, 1.30 mm, flush with the back)
     thermal_disc = cad.hole(f2_x, f2_y, d=f2_d, depth=1.30, z0=z_rear)
 
-    # 4. POGO CONTACTS (F3 & F4: 1.8 mm dia gold-plated brass pins, contoured flush with outer lower_shell
-    # surface and extending inward to PCB bottom edge at Y=-24.0)
-    pin_r = f3_d / 2.0
-    pin_y0 = -27.0
-    pin_y1 = -23.95
-    pin_f3 = cad.cylinder(r=pin_r, h=pin_y1 - pin_y0, at=(f3_x, pin_y0, f3_z), axis="y") ^ lower_outer_solid
-    pin_f4 = cad.cylinder(r=pin_r, h=pin_y1 - pin_y0, at=(f4_x, pin_y0, f4_z), axis="y") ^ lower_outer_solid
-    pogo_contacts = pin_f3 + pin_f4
+    # 4. POGO CONTACTS (F3/F4: 1.8 mm gold-plated brass, face contoured flush with the bottom rim)
+    pins = []
+    for fx, fz in ((f3_x, f3_z), (f4_x, f4_z)):
+        shank = cad.cylinder(r=pin_d / 2.0, h=pin_full_y1 - pin_y0, at=(fx, pin_y0, fz), axis="y") ^ lower_outer_solid
+        tail = cad.box(2 * tail_hw, tail_y1 - pin_full_y1 + 0.05, pad_z - tail_z0,
+                       at=(fx - tail_hw, pin_full_y1 - 0.05, fz + tail_z0))
+        pins.append(shank + tail)
+    pogo_contacts = pins[0] + pins[1]
 
-    # 5. OUTER CAP (CNC 6061-T6 Aluminium, bead-blasted silver smooth continuous dome)
-    # 0.70 mm rim inset exposes a uniform ~0.7 mm black lower-shell rim around the cap in front view
-    # while keeping smooth continuous pebble curvature and clearing the 10x20x3 mm battery.
-    cap_rings: list[tuple[float, np.ndarray]] = []
-    cap_rim_inset = 0.65
-    crown_end_inset = 5.80
+    # 5. OUTER CAP (CNC 6061-T6, bead-blasted) - smooth pillow dome.
+    # Rings blend from the cap rim (0.45 mm inside the bean: a slim black outline in front view, small step onto
+    # the band) to a bean-shaped crown contour ~1.8 mm further in, along a superellipse profile: a short
+    # near-vertical skirt at the parting line rolling into a large-radius shoulder that lands tangent on the
+    # crown. The crown follows the bean (not the cell's rectangle, which read as a boxy flat panel) and only
+    # bulges out where the cell's corners/waist side need the 0.80 mm CNC wall over the cell.
+    cap_rim_inset = 0.45
+    rim = inset(cap_rim_inset)
+    bat_cx = bat_x0 + bat_w / 2.0
+    delta = 0.45
+    bat_ring = radial_project_to_rrect(
+        rim, bat_cx, bean_cy, bat_x0 - delta, bat_y0 - delta, bat_x0 + bat_w + delta, bat_y0 + bat_h + delta, delta
+    )
+    shoulder = 1.80
+    soft = inset(cap_rim_inset + shoulder)
+    rad = lambda pts: np.hypot(pts[:, 0] - bat_cx, pts[:, 1] - bean_cy)  # noqa: E731
+    r_rim, r_bat, r_soft = rad(rim), rad(bat_ring), rad(soft)
+    r_need = np.maximum(r_bat, r_soft)
+    r_crown = r_need.copy()
+    k = 22  # circular smoothing so cell-corner bulges blend into the bean contour (re-clamped to stay outside)
+    for _ in range(40):
+        r_crown = np.maximum(r_need, np.convolve(np.r_[r_crown[-k:], r_crown, r_crown[:k]], np.ones(2 * k + 1) /
+                                                  (2 * k + 1), mode="same")[k:-k])
+    r_crown = np.minimum(r_crown, r_rim - 0.9)  # keep >= 0.9 mm of roll everywhere
+    dirs = (rim - [bat_cx, bean_cy]) / r_rim[:, None]
+    crown = np.column_stack([bat_cx + dirs[:, 0] * r_crown, bean_cy + dirs[:, 1] * r_crown])
     dome_h = z_front - z_parting_cap
-    n_dome = 50
+    q = 2.2  # superellipse exponent: 2 = circular roll, higher = squarer shoulder
+    cap_rings: list[tuple[float, np.ndarray]] = []
+    n_dome = 56
     for i in range(n_dome + 1):
-        s = i / n_dome
-        theta = s * (math.pi / 2.0)
-        inset_i = cap_rim_inset + (crown_end_inset - cap_rim_inset) * ((1.0 - math.cos(theta)) ** 2.5)
-        v = math.sin(theta) ** 0.70
-        z_i = z_parting_cap + dome_h * v
-        cap_rings.append((z_i, inset_polygon_radial(kidney_pts, kidney_cx, kidney_cy, inset_i)))
+        phi = (i / n_dome) * (math.pi / 2.0)
+        u = 1.0 - abs(math.cos(phi)) ** (2.0 / q)  # lateral fraction of the roll
+        v = abs(math.sin(phi)) ** (2.0 / q)  # height fraction
+        cap_rings.append((z_parting_cap + dome_h * v, rim + (crown - rim) * u))
+    outer_cap = loft_rings_manifold(cap_rings, bean_cx, bean_cy)
 
-    outer_cap = loft_rings_manifold(cap_rings, kidney_cx, kidney_cy)
-
-    # Hollow out outer_cap over the battery (battery is in may_touch for outer_cap)
-    # ANT1 (0.4 mm tall on 0.4 mm PCB top = Z=0.80 mm) clears z_parting_cap=1.87 without cutting outer_cap.
     bat_cap_clear = 0.02
     bat_cav = cad.box(
         bat_w + 2.0 * bat_cap_clear,
@@ -356,14 +358,7 @@ def main() -> None:
         (z_cap_inner_top - z_parting_cap) + 0.5,
         at=(bat_x0 - bat_cap_clear, bat_y0 - bat_cap_clear, z_parting_cap - 0.5),
     )
-    # Clear F.Cu components (e.g. Q2) that extend past battery X=11.0 up to Z=1.895 + clearance
-    pcb_top_cav = cad.box(
-        0.90,
-        4.20,
-        (2.25 - z_parting_cap) + 0.5,
-        at=(10.90, -20.50, z_parting_cap - 0.5),
-    )
-    outer_cap = outer_cap - bat_cav - pcb_top_cav
+    outer_cap = outer_cap - bat_cav
 
     out_dir = Path("case/out")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -372,7 +367,7 @@ def main() -> None:
     cad.export(thermal_disc, out_dir / "thermal_disc.stl")
     cad.export(pogo_contacts, out_dir / "pogo_contacts.stl")
     cad.export(outer_cap, out_dir / "outer_cap.stl")
-    print("Exported 5 enclosure STLs to case/out/")
+    print(f"Exported 5 enclosure STLs to case/out/ (overall depth {z_front - z_rear:.2f} mm)")
 
 
 if __name__ == "__main__":

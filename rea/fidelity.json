@@ -1,74 +1,24 @@
-{
-  "overall_score": 5,
-  "form_score": 7,
-  "feature_score": 8,
-  "requirements_score": 5,
-  "threshold": 7,
-  "requirements": [
-    {
-      "id": "R1",
-      "verdict": "partial",
-      "owner": "mechanical",
-      "note": "Kidney/bean 2-piece enclosure matches the silhouette, but actual built dimensions in rea/spec.yaml and case/generate_case.py are 15.90 x 28.40 x 7.75 mm (+19.2% over 6.5 mm target, exceeding the 15% 7.475 mm cap despite claiming 7.45 mm)."
-    },
-    {
-      "id": "R2",
-      "verdict": "partial",
-      "owner": "electrical",
-      "note": "MAX30101EFD+T (U3) is aligned behind the 6.0x4.0 mm dark-tinted window in render-actuators.png, but optical-wellness-pod-drc.rpt shows U3/U4 0.045 mm clearance errors on B.Cu and /power/VBAT disconnected from U7 (3.6 V VLED boost)."
-    },
-    {
-      "id": "R3",
-      "verdict": "partial",
-      "owner": "electrical",
-      "note": "LIS2DW12TR (U4) is placed on B.Cu, but optical-wellness-pod-drc.rpt lists I2C1_SCL, I2C1_SDA, and ACC_INT2 as unconnected and flags 0.045 mm clearance violations against U3."
-    },
-    {
-      "id": "R4",
-      "verdict": "met",
-      "note": "TMP117AIDRVR (U5) is placed on B.Cu at world Y=-5.8 mm directly behind the 3.0 mm flush metal thermal disc (F2)."
-    },
-    {
-      "id": "R5",
-      "verdict": "partial",
-      "owner": "electrical",
-      "note": "nRF52832, 2450AT42A100E antenna, and W25Q64JWUUIQ 64 Mbit flash are present, but optical-wellness-pod-drc.rpt lists SPI_MISO, DEC1/DEC2/DEC4, and SWDIO/SWDCLK as unconnected."
-    },
-    {
-      "id": "R6",
-      "verdict": "partial",
-      "owner": "electrical",
-      "note": "40 mAh LP301020 and charger/protection ICs meet the power budget on paper, but DRC lists BUCK_SW, VBAT, U8_TS, and U8_PRETERM as unconnected, and the 1.15 mm pogo pins in case/generate_case.py stop short of PCB pads J1/J2."
-    }
-  ],
-  "features": [
-    {
-      "id": "F1",
-      "verdict": "ok",
-      "note": "Flush 6.0x4.0 mm dark-tinted rectangular optical PPG window is centered on the lower half of the rear face directly over U3 (MAX30101)."
-    },
-    {
-      "id": "F2",
-      "verdict": "ok",
-      "note": "Flush 3.0 mm circular brushed metal thermal contact disc is centered on the upper half of the rear face directly over U5 (TMP117)."
-    },
-    {
-      "id": "F3",
-      "verdict": "approximate",
-      "owner": "mechanical",
-      "note": "1.8 mm circular gold VBUS pogo contact is visible facing outward in render-ports.png, but recessed 0.25 mm inside the bottom bore rather than flush with the outer surface and too short (1.15 mm) to reach PCB pad J1."
-    },
-    {
-      "id": "F4",
-      "verdict": "approximate",
-      "owner": "mechanical",
-      "note": "1.8 mm circular gold GND pogo contact is visible facing outward in render-ports.png, but recessed 0.25 mm inside the bottom bore rather than flush with the outer surface and too short (1.15 mm) to reach PCB pad J2."
-    }
-  ],
-  "top_differences": [
-    "PCB has 509 DRC violations in optical-wellness-pod-drc.rpt, including unconnected nets across power (BUCK_SW, VBAT, U8_TS, U8_PRETERM), sensors/storage (I2C1_SCL/SDA, ACC_INT2, SPI_MISO), and MCU decoupling (DEC1/2/4), plus U3/U4 clearance errors.",
-    "Built enclosure thickness is 7.75 mm (15.90 x 28.40 x 7.75 mm), exceeding the 15% maximum growth limit (7.475 mm) over the 6.5 mm target despite R1 claiming 7.45 mm.",
-    "Bottom gold pogo contacts (F3, F4) are recessed 0.25 mm inside the lower shell bores instead of flush with the outer wall as in 07_bottom.jpg/08_ports.jpg, and their 1.15 mm length stops short of PCB pads J1/J2.",
-    "Front view (render-front.png) shows almost no visible black lower-shell rim framing the silver cap compared to the crisp uniform rim in 02_front.jpg, and the cap dome has steeper shoulder chamfers."
-  ]
-}
+{"overall_score": 6, "form_score": 7, "feature_score": 8, "requirements_score": 6, "threshold": 7,
+ "requirements": [
+  {"id": "R1", "verdict": "partial", "owner": "mechanical", "note": "Bean planform reads correctly (concave right, rounded ~7 mm ends, ~15:28 proportion), but the left edge in the front render is nearly straight rather than gently convex, and the cap reads as a flat face with rolled shoulders rather than a soft ~2.5 mm dome. Thickness 7.45 mm (+14.6%) sits just under the 15% cap; the decision is recorded (3.0 mm LP301020 cell plus 0.8 mm 6-layer board). Weight <6 g claimed, not shown."},
+  {"id": "R2", "verdict": "met", "note": "MAX30101 (green/red/IR, ALC, internal barrier) sits on the skin-facing side directly behind the 6x4 mm window; the actuator view confirms the window is aligned over U3."},
+  {"id": "R3", "verdict": "met", "note": "LIS2DW12 with 32-level FIFO and INT1/INT2 wired to the nRF52832 covers 25-100 Hz motion capture."},
+  {"id": "R4", "verdict": "met", "note": "TMP117 (±0.1 °C) is aligned under the 3.0 mm thermal disc at the same Y position with via/pad coupling; the rear render shows the disc flush on the upper half."},
+  {"id": "R5", "verdict": "partial", "owner": "scope", "note": "BLE 5.x via nRF52832 plus chip antenna at the top end is fine. The 64 Mbit (8 MB) flash cannot hold 48 h of raw data: 3-channel 18-bit PPG at 100 Hz plus IMU plus temp is ~1 kB/s, about 180 MB per 48 h, so 8 MB lasts roughly 2-3 h. The design shrank from the 128 Mbit part to save area. It needs the largest flash that fits, plus a documented decimation/compression scheme that proves 48 h."},
+  {"id": "R6", "verdict": "met", "note": "40 mAh LP301020, MCP73831 charger at ~28 mA, DW01A/FS8205A protection, PPTC, reverse-polarity FET and ESD; ~0.9 mA claimed average gives over 24 h. Two flush 1.8 mm pogo contacts at 4.5 mm pitch."},
+  {"id": "R7", "verdict": "partial", "owner": "electrical", "note": "The brief asks for a JLCPCB standard 4-layer board; the design moved to a 0.8 mm 6-layer board with via-in-pad and 0.09 mm trace/space. That costs more and adds ~0.2 mm of thickness that pushes the envelope toward the 15% limit. The 0/0/0 DRC result is claimed but not verified from the renders."},
+  {"id": "R8", "verdict": "partial", "owner": "mechanical", "note": "Colours, rim and rear features match the concept. The cap profile is a flat face with a hard-ish shoulder rather than the soft continuous dome, and the left edge lacks the convex bulge seen in the hero/front views."}
+ ],
+ "features": [
+  {"id": "F1", "verdict": "ok", "note": "Flush dark rectangular window centred on the lower half of the back, with the sensor visible through it as in the reference."},
+  {"id": "F2", "verdict": "ok", "note": "Flush 3.0 mm metal disc centred on the upper half, ~5 mm above the window."},
+  {"id": "F3", "verdict": "ok", "note": "Gold contact disc on the bottom edge faces outward through its opening in the ports view; the PCB pad is behind it. No exterior bottom render was provided to confirm it is flush."},
+  {"id": "F4", "verdict": "ok", "note": "Second gold contact at 4.5 mm pitch, facing outward, on the bottom edge."}
+ ],
+ "top_differences": [
+  "64 Mbit flash holds only ~2-3 h of raw PPG+IMU, far from the required >=48 h buffer (scope)",
+  "Left edge is nearly straight instead of gently convex, which weakens the kidney/bean silhouette",
+  "Cap is a flat face with rolled shoulders rather than a soft ~2.5 mm continuous dome",
+  "6-layer 0.8 mm PCB replaces the requested JLCPCB standard 4-layer board, adding cost and thickness",
+  "Thickness 7.45 mm is +14.6%, right at the 15% growth limit (recorded in decisions)"
+ ]}

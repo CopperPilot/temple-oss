@@ -19,3 +19,27 @@ kicad.drc is 0 violations / 0 unconnected / 0 parity, and `gates --stage electri
 To close the last net, BUCK_SW (U2 pin 2 to L1), C24 moved to the free 0402 slot (153.5,108.7) and BUCK_SW now
 leaves through a via inside U2 pad 2. It runs on In4 to a second via at (144.4,112.2), then on In3 to L1.
 Nothing is blocked for electrical.
+
+# Review round (2026-12-19): R6 / R7 need owner or case decisions, not board edits
+## R7: 4-layer, JLCPCB standard rules (reviewer: not_met)
+- `rea/spec.yaml` is locked. It sets `fab.layers: 6`, 0.8 mm, In1 GND / In2 +1V8 and four signal layers. Its own decision
+  log upgraded 4 -> 6 layers because the 12x24 mm 4-layer route had 40 unconnected items. board.stackup checks the board
+  against that spec, so a 4-layer board in hardware/ would break the locked contract. This is an owner/spec decision.
+- Rules today: 0.09 mm track/space and 0.15 mm drill / 0.25 mm vias (112 vias). Those values are the multilayer minimums in
+  fab/jlcpcb.yaml, so kicad.rules passes. They are tighter than the profile's *recommended* 0.15/0.15 mm and 0.3/0.6 mm vias.
+- Mismatch to fix whichever way the owner decides: the locked spec's `fab.rules` says min_via_drill 0.20 / min_via_pad
+  0.40, but the routed vias are 0.15/0.25. Moving to 0.20/0.40 vias means re-routing the whole board, because the
+  bottom-side U1/U2 escapes have no room for larger vias.
+- To meet R7 as written: change the spec to 4 layers and accept a larger board (or fewer parts / a module).
+  Reverting to 4 layers at 12x24 mm is not routable.
+## R6: pogo contact retention (reviewer: partial)
+- The case pins (case/generate_case.py, F3/F4) are 1.8 mm brass cylinders on the board mid-plane (Z=0) along +Y. They end at
+  the board's bottom edge (Y=-23.95) and never lie on a pad.
+- J1/J2 are 1.5 mm B.Cu pads whose nearest edge is 0.39 mm from the board edge. The copper-to-edge rule is 0.30 mm,
+  so the land can only grow 0.09 mm. A board-only change cannot make a joint.
+- Fix needed in case/ (mechanical phase). Give each pin a flat tail that runs ~1.5 mm under the board onto the J1/J2
+  B.Cu land (pin axis lowered by ~0.9 mm, or a stepped pin). Solder it there, or add a spring finger, and keep the
+  adhesive in the bore. Castellated board-edge contacts would also work, but they are an extra-cost fab option, against
+  R7, and change the outline in the contract.
+- Battery isolation and retention (Kapton + adhesive, leads to BT1) are in the spec assembly steps. They are a
+  case/render item; the board has nothing to change.

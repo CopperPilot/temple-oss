@@ -129,8 +129,8 @@ electrical:
       purpose: "3-axis MEMS accelerometer (SPI/I2C with FIFO/INT) and ±0.1 C digital skin temperature sensor coupled to 3.0 mm metal disc"
       key_parts: [LIS2DW12TR, TMP117AIDRVR]
     - id: storage
-      purpose: "64 Mbit 1.8 V SPI/QSPI NOR flash in compact USON-8 (3x4 mm) for >=48h store-and-forward sensor buffering"
-      key_parts: [W25Q64JWUUIQ]
+      purpose: "512 Mbit (64 MiB) 1.8 V SPI/QSPI NOR flash (WSON-8 6x8 mm, 4-byte addressing) for >=48h store-and-forward sensor buffering using the documented tiered decimation + lossless delta/Rice compression scheme (worst case <=321 B/s -> >=56 h)"
+      key_parts: [W25Q512NWEIQ]
     - id: power_charging
       purpose: "5 V pogo ESD protection, <=0.45 ohm PPTC + P-MOSFET RPP, 27.8 mA linear LiPo charger (2.08 mA termination), 1S LiPo protection, 1.8 V buck (2.2 uH), fixed 3.6 V VLED boost (2.2 uH, >=24.8 uF COUT), VBAT ADC divider"
       key_parts: [MCP73831T-2ACI/OT, DW01A, FS8205A, TPS62740DSSR, TPS610995DRVR, ESD5Z5.0, BSMD0603-075-6V, SI2301CDS-T1-GE3]
@@ -190,6 +190,13 @@ board:
       rot_deg: 0
       feature: F4
       tolerance_mm: 0.5
+    - ref: U6
+      role: nor_flash
+      side: top
+      x_mm: 6.0
+      y_mm: 17.0
+      rot_deg: 90
+      tolerance_mm: 1.5
   max_component_height_mm:
     top: 1.4
     bottom: 1.7
@@ -221,9 +228,9 @@ bom:
     description: "High-accuracy digital I2C temperature sensor WDFN-6"
   - refs: [U6]
     role: nor_flash
-    mpn: W25Q64JWUUIQ
-    lcsc: C6604692
-    description: "64 Mbit 1.8 V SPI/QSPI NOR flash USON-8 3x4mm"
+    mpn: W25Q512NWEIQ
+    lcsc: C5830893
+    description: "512 Mbit (64 MiB) 1.65-1.95 V SPI/QSPI NOR flash WSON-8 6x8mm, 0.75 mm max height (alternate: GD25LB512MEYIGR, LCSC C3202803, same WSON-8 6x8 pinout)"
   - refs: [U2]
     role: buck_1v8
     mpn: TPS62740DSSR
@@ -380,8 +387,8 @@ requirements:
     quantity: "1 Hz, ±0.1 C"
   - id: R5
     text: "Local non-volatile buffering for >=48h and BLE 5.x wireless streaming"
-    how_met: "W25Q64JWUUIQ 64 Mbit (8 MB) 1.8 V SPI NOR flash (USON-8 3x4mm) + nRF52832 BLE 5.x SoC with ANT016008LCS2442MA1 chip antenna"
-    quantity: "64 Mbit flash, BLE 5.x"
+    how_met: "W25Q512NWEIQ 512 Mbit (64 MiB, 65.0 MB usable after 3% metadata/wear reserve) 1.8 V SPI NOR flash (WSON-8 6x8mm, F.Cu under battery) + nRF52832 BLE 5.x SoC with ANT016008LCS2442MA1 chip antenna. Raw capture (3x18-bit PPG @100 Hz + 3x16-bit IMU @50 Hz + temp @1 Hz) is ~977 B/s = ~169 MB/48 h, so firmware stores via a documented tiered scheme: Tier 0 (default, lossless): PPG 3 ch @100 Hz with 2nd-order delta + adaptive Rice coding (~7 bit/sample typ, 262 B/s), IMU decimated 50->25 Hz with delta/Rice (~56 B/s), temp 2 B/s, 3% page framing/CRC -> ~330 B/s = ~57 MB/48 h (~54.7 h capacity). Tier 1 (rate governor fallback, fixed-width, entropy-independent worst case): green 50 Hz x16 bit (100 B/s) + red/IR 25 Hz x16 bit (100 B/s) + IMU 25 Hz 3x12-bit packed (112.5 B/s) + temp 2 B/s + 2% framing = 321 B/s -> 55.4 MB/48 h, i.e. >=56.2 h guaranteed. Firmware projects fill rate per 4 KB sector and switches Tier 0->1 if projected capacity < 50 h. BLE offload of buffered data while connected."
+    quantity: "512 Mbit flash, >=48 h buffer (>=56 h worst case, ~55 h typ lossless), BLE 5.x"
   - id: R6
     text: ">=24h continuous logging per charge (<=1.5-1.8 mA avg) and safe 5 V pogo charging"
     how_met: "40 mAh LP301020 cell + 1.8 V TPS62740 buck (2.2 uH) + MCP73831T-2ACI/OT 27.8 mA charger (2.08 mA termination) + BSMD0603-075-6V PPTC + SI2301CDS-T1-GE3 P-MOSFET RPP + DW01A/FS8205A protection + 2x 1.8 mm flush gold pogo contacts"
@@ -437,3 +444,6 @@ decisions:
   - question: "Owner fidelity & metadata sync: Restore >=7/10 enclosure fidelity and sync ANT1/L1/L2 MPNs"
     choice: "Maintain exact 8/10 enclosure appearance in fidelity/enclosure/R8; update ANT1 to ANT016008LCS2442MA1 (LCSC C76585) and set L1/L2 to explicit 2.2 uH MPN MLZ1608A2R2WT000 (LCSC C76797)"
     reason: "Preserves the verified bead-blasted silver CNC Al dome, ~1 mm matte black resin rim, flush rear optical window/thermal disc, and flush bottom pogo contacts without protrusions, while aligning spec.yaml MPNs with power.kicad_sch and TPS62740/TPS610995 2.2 uH datasheet specs."
+  - question: "Reviewer R5: 64 Mbit (8 MB) U6 holds only ~2-3 h of raw PPG+IMU+temp (~977 B/s, ~169 MB per 48 h); how is the >=48 h buffer met?"
+    choice: "Replace U6 W25Q64JWUUIQ (USON-8 3x4 mm, 64 Mbit) with W25Q512NWEIQ (WSON-8 6x8 mm, 512 Mbit / 64 MiB, LCSC C5830893, 1215 in stock; alternate GD25LB512MEYIGR C3202803), placed on F.Cu under the battery (board.placement U6 top x=6.0 y=17.0 rot 90, +/-1.5 mm), and adopt a documented tiered decimation/compression storage scheme"
+    reason: "Largest in-stock 1.8 V SPI NOR that fits: 1 Gbit parts are unavailable on LCSC, 512 Mbit BGA options (W25Q512NWBIQ, S26KS512) have zero stock, and 256 Mbit (W25Q256JWPIQ 5x6) would give only 188 B/s for 48 h, forcing IMU below the R3 25 Hz floor. WSON-8 6x8 (48 mm^2, 0.75 mm max height) fits on F.Cu below the LP301020 cell (<= +1.25 mm F.Cu limit) away from the ANT1 4 mm keep-out; same 8-pin SPI pinout so U6.CLK/DI/DO/CS nets are unchanged. Storage proof (64 MiB x 0.97 usable = 65.0 MB): Tier 0 lossless (PPG 3x100 Hz 2nd-order delta+Rice ~7 bit, IMU 25 Hz delta+Rice, temp 1 Hz, 3% framing) ~330 B/s -> 57.0 MB/48 h (54.7 h); Tier 1 fixed-width worst case (green 50 Hz/16 bit, red+IR 25 Hz/16 bit, IMU 25 Hz 3x12 bit, temp, 2% framing) 321 B/s -> 55.4 MB/48 h (56.2 h) regardless of signal entropy; a rate governor switches to Tier 1 if projected capacity < 50 h. Flash power: one 256 B page program per ~0.8 s plus one 4 KB sector erase per ~12 s averages <= 0.1 mA, unchanged from the existing power budget (R6 still >= 24 h). Board stays 6-layer here; the 4-layer request is tracked separately."

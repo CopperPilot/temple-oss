@@ -86,16 +86,22 @@
           "verdict": "PASS",
           "failing": [],
           "errors": 0
+        },
+        {
+          "t": 9872.3,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
         }
       ],
-      "agent_turns": 9,
-      "tool_calls": 224,
-      "tokens": 112572696,
+      "agent_turns": 10,
+      "tool_calls": 242,
+      "tokens": 117818195,
       "start_s": 8.9,
       "billed_input_tokens": 0,
       "billed_output_tokens": 0,
       "billed_reports": 0,
-      "agent_seconds": 9192.8,
+      "agent_seconds": 9416.1,
       "effort": null,
       "schematic_reviews": [
         {
@@ -129,11 +135,23 @@
       "seconds": 9438.5
     },
     "mechanical": {
-      "rounds": [],
-      "agent_turns": 0,
-      "tool_calls": 0,
-      "tokens": 0,
-      "verdict": "PASS (resumed)"
+      "rounds": [
+        {
+          "t": 10648.5,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 1,
+      "tool_calls": 50,
+      "tokens": 13328591,
+      "verdict": "PASS",
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 1004.8,
+      "effort": null
     },
     "integration": {
       "rounds": [
@@ -150,8 +168,62 @@
       "start_s": 9447.4,
       "verdict": "PASS",
       "seconds": 58.9
+    },
+    "package": {
+      "rounds": [],
+      "agent_turns": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "start_s": 9506.3,
+      "seconds": 74.5
+    },
+    "judge": {
+      "rounds": [
+        {
+          "t": 9624.1,
+          "verdict": "FAIL",
+          "failing": [
+            "fidelity.judge"
+          ],
+          "errors": 2
+        },
+        {
+          "t": 10701.4,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        },
+        {
+          "t": 10824.9,
+          "verdict": "FAIL",
+          "failing": [
+            "fidelity.judge"
+          ],
+          "errors": 1
+        },
+        {
+          "t": 10959.0,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 3,
+      "tool_calls": 11,
+      "tokens": 2904300,
+      "start_s": 9580.8,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 226.3,
+      "effort": null,
+      "scores": [
+        6,
+        6
+      ],
+      "score": 6
     }
   },
   "status": "running",
-  "elapsed_s": 9506.3
+  "elapsed_s": 10959.0
 }
