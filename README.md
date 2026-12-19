@@ -4,7 +4,7 @@ Compact kidney-shaped skin-adhesive optical wearable pod capturing raw multi-wav
 
 > **Open-source release.** This is the full design of a small skin-adhesive optical wearable pod (PPG, motion, skin temperature, BLE data logger), generated end to end by [CopperPilot Builder](https://builder.copperpilot.ai) from a text prompt and eight concept images (`inputs/`). It is released as it stands after the last build (12 Dec 2026), **including its open issues**: 4 of 58 gates still fail (27 unconnected PCB items, one design-review P1, schematic drawing review findings, one visual-fidelity miss), see Verification below. Treat it as a starting point, not a fab-ready board.
 >
-> Not affiliated with or endorsed by Temple or any other company. Hobbyist wellness data-logger, not a medical device. Hardware licensed under [CERN-OHL-P-2.0](LICENSE).
+> Not affiliated with or endorsed by any other company or brand. Hobbyist wellness data-logger, not a medical device. Hardware licensed under [CERN-OHL-P-2.0](LICENSE).
 
 ## What's here
 
