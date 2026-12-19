@@ -20,6 +20,7 @@ test:  ## Run the generated pytest suite (one test per gate)
 
 fab:  ## Gerbers, drill, BOM + CPL (fab format), STEP, schematic PDF -> fab/
 	$(RHW) fab .
+	cd fab/mech && rm -f outer_cap.step.zip && zip -q -9 outer_cap.step.zip outer_cap.step
 
 renders:  ## Stills and reference-photo comparisons -> docs/
 	$(RHW) render .
