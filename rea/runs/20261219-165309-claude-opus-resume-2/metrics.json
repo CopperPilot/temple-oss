@@ -56,15 +56,46 @@
       "seconds": 0.9
     },
     "electrical": {
-      "rounds": [],
-      "agent_turns": 4,
-      "tool_calls": 104,
-      "tokens": 42466879,
+      "rounds": [
+        {
+          "t": 5171.8,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 1
+        },
+        {
+          "t": 6329.2,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 1
+        },
+        {
+          "t": 7087.5,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 1
+        },
+        {
+          "t": 9445.8,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 9,
+      "tool_calls": 224,
+      "tokens": 112572696,
       "start_s": 8.9,
       "billed_input_tokens": 0,
       "billed_output_tokens": 0,
       "billed_reports": 0,
-      "agent_seconds": 2937.4,
+      "agent_seconds": 9192.8,
       "effort": null,
       "schematic_reviews": [
         {
@@ -78,8 +109,24 @@
           "P0": 0,
           "P1": 4,
           "P2": 7
+        },
+        {
+          "verdict": "FAIL",
+          "P0": 0,
+          "P1": 4,
+          "P2": 7
         }
-      ]
+      ],
+      "verdict": "PASS",
+      "reviews": [
+        {
+          "verdict": "ERROR",
+          "p0": null,
+          "p1": null,
+          "p2": null
+        }
+      ],
+      "seconds": 9438.5
     },
     "mechanical": {
       "rounds": [],
@@ -87,8 +134,24 @@
       "tool_calls": 0,
       "tokens": 0,
       "verdict": "PASS (resumed)"
+    },
+    "integration": {
+      "rounds": [
+        {
+          "t": 9506.3,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "start_s": 9447.4,
+      "verdict": "PASS",
+      "seconds": 58.9
     }
   },
   "status": "running",
-  "elapsed_s": 2960.5
+  "elapsed_s": 9506.3
 }

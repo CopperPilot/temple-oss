@@ -13,3 +13,9 @@ However, `mech.assembly` fails on a direct collision between two locked/external
 
 ## Required Resolution (Electrical / Spec Owner)
 - Either move tall `F.Cu` components (`U8`, `Q2`, etc.) out from under the battery footprint (`X = 1.0..11.0, Y = -22.5..-2.5`) or onto `B.Cu` / keep `F.Cu` under the battery `<= +1.25 mm` world Z (per `envelope.derivation`), **or** update `purchased.battery.position_mm[2]` / thickness in `rea/spec.yaml` to clear `Z = 2.052 mm + 0.15 mm = 2.202 mm` (note: raising the battery above `Z = 1.40 mm` would also require increasing `envelope.depth_mm` accordingly to preserve the `>= 0.80 mm` `outer_cap` CNC wall).
+
+# Electrical routing status (kicad.drc, 2026-12-19, round 4): RESOLVED
+kicad.drc is 0 violations / 0 unconnected / 0 parity, and `gates --stage electrical,sourcing` passes.
+To close the last net, BUCK_SW (U2 pin 2 to L1), C24 moved to the free 0402 slot (153.5,108.7) and BUCK_SW now
+leaves through a via inside U2 pad 2. It runs on In4 to a second via at (144.4,112.2), then on In3 to L1.
+Nothing is blocked for electrical.
