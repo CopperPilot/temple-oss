@@ -167,8 +167,56 @@
       "start_s": 6350.1,
       "verdict": "PASS",
       "seconds": 37.0
+    },
+    "package": {
+      "rounds": [],
+      "agent_turns": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "start_s": 6387.2,
+      "seconds": 205.4
+    },
+    "judge": {
+      "rounds": [
+        {
+          "t": 6635.5,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 1,
+      "tool_calls": 1,
+      "tokens": 468958,
+      "start_s": 6592.5,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 41.5,
+      "effort": null,
+      "scores": [
+        7
+      ],
+      "score": 7,
+      "verdict": "PASS",
+      "seconds": 42.9
+    },
+    "quote": {
+      "rounds": [],
+      "agent_turns": 1,
+      "tool_calls": 54,
+      "tokens": 5416053,
+      "start_s": 6635.5,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 208.8,
+      "effort": null,
+      "total": 661.8,
+      "basis": "model+review",
+      "seconds": 210.4
     }
   },
   "status": "running",
-  "elapsed_s": 6387.2
+  "elapsed_s": 6845.8
 }
