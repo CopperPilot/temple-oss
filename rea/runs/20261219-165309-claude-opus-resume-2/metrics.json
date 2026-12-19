@@ -298,6 +298,7 @@
       "seconds": 167.1
     }
   },
-  "status": "running",
-  "elapsed_s": 12595.5
+  "status": "fail",
+  "elapsed_s": 12595.6,
+  "finished": "2026-12-19T20:23:04"
 }
