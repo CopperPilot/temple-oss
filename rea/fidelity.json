@@ -1,24 +1,24 @@
-{"overall_score": 6, "form_score": 7, "feature_score": 8, "requirements_score": 6, "threshold": 7,
+{"overall_score": 6, "form_score": 7, "feature_score": 9, "requirements_score": 6, "threshold": 7,
  "requirements": [
-  {"id": "R1", "verdict": "partial", "owner": "mechanical", "note": "Bean planform reads correctly (concave right, rounded ~7 mm ends, ~15:28 proportion), but the left edge in the front render is nearly straight rather than gently convex, and the cap reads as a flat face with rolled shoulders rather than a soft ~2.5 mm dome. Thickness 7.45 mm (+14.6%) sits just under the 15% cap; the decision is recorded (3.0 mm LP301020 cell plus 0.8 mm 6-layer board). Weight <6 g claimed, not shown."},
-  {"id": "R2", "verdict": "met", "note": "MAX30101 (green/red/IR, ALC, internal barrier) sits on the skin-facing side directly behind the 6x4 mm window; the actuator view confirms the window is aligned over U3."},
-  {"id": "R3", "verdict": "met", "note": "LIS2DW12 with 32-level FIFO and INT1/INT2 wired to the nRF52832 covers 25-100 Hz motion capture."},
-  {"id": "R4", "verdict": "met", "note": "TMP117 (±0.1 °C) is aligned under the 3.0 mm thermal disc at the same Y position with via/pad coupling; the rear render shows the disc flush on the upper half."},
-  {"id": "R5", "verdict": "partial", "owner": "scope", "note": "BLE 5.x via nRF52832 plus chip antenna at the top end is fine. The 64 Mbit (8 MB) flash cannot hold 48 h of raw data: 3-channel 18-bit PPG at 100 Hz plus IMU plus temp is ~1 kB/s, about 180 MB per 48 h, so 8 MB lasts roughly 2-3 h. The design shrank from the 128 Mbit part to save area. It needs the largest flash that fits, plus a documented decimation/compression scheme that proves 48 h."},
-  {"id": "R6", "verdict": "met", "note": "40 mAh LP301020, MCP73831 charger at ~28 mA, DW01A/FS8205A protection, PPTC, reverse-polarity FET and ESD; ~0.9 mA claimed average gives over 24 h. Two flush 1.8 mm pogo contacts at 4.5 mm pitch."},
-  {"id": "R7", "verdict": "partial", "owner": "electrical", "note": "The brief asks for a JLCPCB standard 4-layer board; the design moved to a 0.8 mm 6-layer board with via-in-pad and 0.09 mm trace/space. That costs more and adds ~0.2 mm of thickness that pushes the envelope toward the 15% limit. The 0/0/0 DRC result is claimed but not verified from the renders."},
-  {"id": "R8", "verdict": "partial", "owner": "mechanical", "note": "Colours, rim and rear features match the concept. The cap profile is a flat face with a hard-ish shoulder rather than the soft continuous dome, and the left edge lacks the convex bulge seen in the hero/front views."}
+  {"id": "R1", "verdict": "met", "owner": "mechanical", "note": "Bean planform with convex left and concave right edges and rounded ends matches. Thickness is 7.45 mm (+14.6%), inside the 15% ceiling, and the decision log records why: the 3.0 mm 40 mAh LP301020 cell stacks over the PCB. Weight < 6 g is claimed but no mass breakdown was checked."},
+  {"id": "R2", "verdict": "met", "owner": "electrical", "note": "MAX30101 (green/red/IR, ALC, internal barrier) sits on the skin side directly behind the 6x4 mm window. The actuator view confirms it lines up with the window."},
+  {"id": "R3", "verdict": "met", "owner": "electrical", "note": "LIS2DW12 with FIFO and INT lines meets the 25-100 Hz motion ask."},
+  {"id": "R4", "verdict": "met", "owner": "electrical", "note": "TMP117 sits behind the 3.0 mm disc. The disc is a solid slug in the exploded view and the sensor is aligned with it."},
+  {"id": "R5", "verdict": "partial", "owner": "scope", "note": "The brief asks for 48 h of raw PPG+IMU+temp. Raw data (~169 MB/48 h) does not fit the 64 MiB flash. 48 h needs entropy-dependent Rice compression (Tier 0), and the guaranteed fallback (Tier 1) is lossy: red/IR drop to 25 Hz and green to 50 Hz, below the 100 Hz floor. The NOR flash needs more capacity, or the brief needs an explicit compression decision."},
+  {"id": "R6", "verdict": "met", "owner": "electrical", "note": "40 mAh cell, ~0.9 mA claimed average (~44 h), MCP73831 at ~28 mA, DW01A/FS8205A protection, PPTC, reverse-polarity FET, two pogo contacts. Meets the brief."},
+  {"id": "R7", "verdict": "partial", "owner": "electrical", "note": "The brief specifies one 4-layer PCB on JLCPCB standard rules. The design uses 6 layers with 0.09 mm trace/space and via-in-pad, which is a heavier process than asked. The spec itself says the 4-layer request is tracked separately, so it is still open."},
+  {"id": "R8", "verdict": "partial", "owner": "mechanical", "note": "Back face, window, disc and contact layout match the concept. In the iso the cap reads as a flat-topped mesa with a steep shoulder instead of a gentle continuous dome, and the silver band takes up much of the side height. In the reference the black lower shell is the dominant side band, with a soft dome above it."}
  ],
  "features": [
-  {"id": "F1", "verdict": "ok", "note": "Flush dark rectangular window centred on the lower half of the back, with the sensor visible through it as in the reference."},
-  {"id": "F2", "verdict": "ok", "note": "Flush 3.0 mm metal disc centred on the upper half, ~5 mm above the window."},
-  {"id": "F3", "verdict": "ok", "note": "Gold contact disc on the bottom edge faces outward through its opening in the ports view; the PCB pad is behind it. No exterior bottom render was provided to confirm it is flush."},
-  {"id": "F4", "verdict": "ok", "note": "Second gold contact at 4.5 mm pitch, facing outward, on the bottom edge."}
+  {"id": "F1", "verdict": "ok", "owner": "mechanical", "note": "Flush dark 6x4 mm rounded-rectangle window, centred on the lower half of the back. The sensor shows faintly through it, as in the reference. A thin sliver on its left edge is a minor artifact."},
+  {"id": "F2", "verdict": "ok", "owner": "mechanical", "note": "Flush 3 mm metallic disc centred on the upper half, about 5 mm above the window, as in the reference."},
+  {"id": "F3", "verdict": "ok", "owner": "mechanical", "note": "Gold circular contact on the bottom edge in the black shell zone. The port view shows the contact face-on."},
+  {"id": "F4", "verdict": "ok", "owner": "mechanical", "note": "Second gold contact at 4.5 mm pitch, symmetric about the bottom edge centre."}
  ],
  "top_differences": [
-  "64 Mbit flash holds only ~2-3 h of raw PPG+IMU, far from the required >=48 h buffer (scope)",
-  "Left edge is nearly straight instead of gently convex, which weakens the kidney/bean silhouette",
-  "Cap is a flat face with rolled shoulders rather than a soft ~2.5 mm continuous dome",
-  "6-layer 0.8 mm PCB replaces the requested JLCPCB standard 4-layer board, adding cost and thickness",
-  "Thickness 7.45 mm is +14.6%, right at the 15% growth limit (recorded in decisions)"
+  "Outer cap profile is a flat plateau with a sharp shoulder, not the reference's soft continuous dome; the silver cap also takes too much of the side height compared with the black lower shell band",
+  "48 h buffering only holds with lossless compression; the guaranteed fallback decimates PPG below 100 Hz, so raw 48 h storage is not assured (flash capacity / scope)",
+  "PCB is 6-layer with fine-pitch rules instead of the requested JLCPCB standard 4-layer",
+  "Overall thickness grew to 7.45 mm (+14.6%), documented but close to the 15% ceiling, which makes the pod look chunkier than the reference",
+  "No inside/harness view or mass breakdown was available to verify battery lead routing and the < 6 g weight"
  ]}

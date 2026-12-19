@@ -43,3 +43,27 @@ Nothing is blocked for electrical.
   R7, and change the outline in the contract.
 - Battery isolation and retention (Kapton + adhesive, leads to BT1) are in the spec assembly steps. They are a
   case/render item; the board has nothing to change.
+
+# Spec amendment (U6 -> W25Q512NWEIQ, WSON-8 6x8, top, x=6.0 y=17.0 rot 90): cannot be built as amended
+Tried 2026-12-19, then reverted so hardware/ stays consistent and the integration gates pass.
+- What was done: installed C5830893 (`rea_hardware lcsc-part`: lcsc:WSON-8_L8.0-W6.0-P1.27-TL-EP, symbol, STEP); these
+  library files are still in hardware/. Swapped U6 in schematic and PCB at (148.5,110.5) rot 90, inside the +/-1.5 mm
+  tolerance. Moved 8 displaced 0402s (C9 C10 C18 R11 R18 R19 C27 C32) and re-routed to 0 violations / 14 unconnected.
+  The staged board is kept at /tmp/u6_attempt_14unconn.kicad_pcb.
+- Blocker: integration.assembly FAILS with "pcba intersects battery by 0.15 mm" over U6.
+  - The exported PCBA puts the board top at Z = 0.795; the spec text's -0.40..+0.40 is not what the assembly uses.
+  - The LP301020 bottom is at Z = 1.40, so top-side parts under the cell get 0.605 mm.
+  - The WSON-8 6x8 STEP is 0.751 mm tall, the typical WSON 6x8 package height. The old USON-8 was 0.551 mm and fits.
+  - The cell covers the whole top except 1 mm side strips and the antenna and bottom-edge strips, so no top-side spot fits a 6x8 part.
+- Second problem with the WSON: its 4.65 x 5.2 mm GND exposed pad sits over U1's bottom-row pins and U3. 28 signal vias
+  had to leave that area. Routable in principle (14 unconnected after one pass), but costly.
+- Owner decision needed. Options:
+  1. U6 on the bottom side. This conflicts with the amended placement (side: top), and the bottom has no free 6x8 area
+     without moving the U3/U5/J1/J2 window and contact parts.
+  2. Lift the cell by >=0.15 mm. That pushes the depth from 7.45 mm past the 7.475 mm (15%) limit.
+  3. A 0.6 mm 4-layer board, as the reviewer asked for R7. That adds 0.2 mm of headroom, and the 0.751 mm part would clear
+     by ~0.05 mm. It was not routable at 4 layers before, and the WSON pad makes it harder.
+  4. A storage part <=0.60 mm tall that meets >=48 h, if one exists in stock. It must be checked live with `rea_hardware parts`.
+- Until then the board keeps U6 = W25Q64JWUUIQ (USON-8). This does not match the amended spec for R5, and the
+  sourcing/kicad gates still check the old BOM.
+## R7 (4-layer standard board): unchanged. The amended spec explicitly keeps 6 layers ("the 4-layer request is tracked separately").

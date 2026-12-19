@@ -24,14 +24,15 @@ def make_bean_polygon(
     waist_depth: float = 1.25,
     left_bulge: float = 0.30,
     waist_sigma: float = 5.2,
+    left_sigma: float = 9.0,
     end_r: float = 7.0,
     n_pts: int = 240,
 ) -> np.ndarray:
     """Return a smooth (N, 2) CCW bean planform.
 
     Base is a rounded rectangle with ~7 mm end radii (envelope.corner_radius_mm), i.e. round lobes with a short,
-    gently curved run across each end. A Gaussian waist term pushes the left flank slightly outward (gently
-    convex, as in the hero shot) and pulls the right flank inward by `waist_depth` mm, giving the pronounced
+    gently curved run across each end. A broad Gaussian bows the whole left flank outward (one gently convex
+    arc, as in the hero/front shots) and a narrower waist term pulls the right flank inward by `waist_depth` mm, giving the pronounced
     concave right edge between two round lobes. The result is scaled to exact overall width `w` with its right
     extreme at `x_right`.
     """
@@ -65,10 +66,11 @@ def make_bean_polygon(
     r_side = hw
     arr = np.asarray(pts, dtype=np.float64)
     g = np.exp(-((arr[:, 1] / waist_sigma) ** 2))
+    g_left = np.exp(-((arr[:, 1] / left_sigma) ** 2))  # broad: the whole left flank reads as one convex arc
     side = arr[:, 0] / r_side  # -1 on the left flank, +1 on the right flank
     right = np.clip(side, 0.0, 1.0) ** 2
     left = np.clip(-side, 0.0, 1.0) ** 2
-    arr[:, 0] += -waist_depth * g * right - left_bulge * g * left
+    arr[:, 0] += -waist_depth * g * right - left_bulge * g_left * left
     xmin, xmax = float(arr[:, 0].min()), float(arr[:, 0].max())
     arr[:, 0] = (arr[:, 0] - xmax) * (w / (xmax - xmin)) + x_right
     arr[:, 1] += cy
@@ -178,6 +180,12 @@ def feature_world_xy(feat: dict, front_origin: list[float], env_w: float) -> tup
     return wx, wy
 
 
+LEFT_BULGE = 1.10
+# Rise of the cap's centre above the plane 0.80 mm over the cell. Without it the 10 x 20 mm cell forces a dead-flat
+# face (the reviewer's "flat face with rolled shoulders"); each 0.1 mm here adds 0.1 mm to overall thickness.
+CROWN_H = 0.0  # mm of outward bow at the middle of the left flank (hero/front views)
+
+
 def main() -> None:
     bf = cad.board_frame("rea/spec.yaml")
     spec = bf["spec"]
@@ -203,7 +211,8 @@ def main() -> None:
     z_parting_cap = 1.87
     cap_wall = 0.80  # CNC minimum wall over the cell
     z_cap_inner_top = bat_z1  # cap pocket rests on the cell (battery is may_touch for outer_cap)
-    z_front = z_cap_inner_top + cap_wall  # 5.20 -> 7.64 mm overall
+    z_flat = z_cap_inner_top + cap_wall  # 5.20: cap surface over the cell's whole footprint
+    z_front = z_flat + CROWN_H  # apex of the soft crown
 
     # ---- Planform: bean with a pronounced concave right waist ----
     bean_w = 15.95  # fidelity.dims 15.0 +/- 1.0
@@ -213,7 +222,7 @@ def main() -> None:
     # Right extreme placed so the deepest point of the waist keeps >= 0.80 mm SLA wall outside the PCB pocket.
     cav_clear = clearance + 0.02
     x_right = board_w + cav_clear + 0.82 + waist_depth
-    bean = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=0.30)
+    bean = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=LEFT_BULGE)
     bean_cx = float(bean[:, 0].min() + bean[:, 0].max()) / 2.0
 
     def inset(d: float) -> np.ndarray:
@@ -340,7 +349,7 @@ def main() -> None:
     r_crown = np.minimum(r_crown, r_rim - 0.9)  # keep >= 0.9 mm of roll everywhere
     dirs = (rim - [bat_cx, bean_cy]) / r_rim[:, None]
     crown = np.column_stack([bat_cx + dirs[:, 0] * r_crown, bean_cy + dirs[:, 1] * r_crown])
-    dome_h = z_front - z_parting_cap
+    dome_h = z_flat - z_parting_cap
     q = 2.2  # superellipse exponent: 2 = circular roll, higher = squarer shoulder
     cap_rings: list[tuple[float, np.ndarray]] = []
     n_dome = 56
@@ -349,7 +358,15 @@ def main() -> None:
         u = 1.0 - abs(math.cos(phi)) ** (2.0 / q)  # lateral fraction of the roll
         v = abs(math.sin(phi)) ** (2.0 / q)  # height fraction
         cap_rings.append((z_parting_cap + dome_h * v, rim + (crown - rim) * u))
-    outer_cap = loft_rings_manifold(cap_rings, bean_cx, bean_cy)
+    # Continuous crown inside the shoulder: z = z_flat + CROWN_H * (1 - sigma^2) as the crown contour shrinks
+    # toward the centre, so the face keeps curving all the way across instead of going flat.
+    if CROWN_H > 0:
+        ctr = np.array([bat_cx, bean_cy])
+        n_crown = 24
+        for i in range(1, n_crown + 1):
+            sigma = 1.0 - 0.97 * (i / n_crown) ** 0.8
+            cap_rings.append((z_flat + CROWN_H * (1.0 - sigma**2), ctr + (crown - ctr) * sigma))
+    outer_cap = loft_rings_manifold(cap_rings, bat_cx, bean_cy)
 
     bat_cap_clear = 0.02
     bat_cav = cad.box(

@@ -1,7 +1,7 @@
 part,files,process,material,finish,qty,bbox_mm,volume_cm3,mass_g,service
-lower_shell,lower_shell.stl,sla,Matte charcoal-black SLA resin (JLC3DP),Smooth matte charcoal-black skin-safe finish,1,15.9x28.4x4.3,0.67,0.8,JLC3DP SLA resin
+lower_shell,lower_shell.stl,sla,Matte charcoal-black SLA resin (JLC3DP),Smooth matte charcoal-black skin-safe finish,1,15.9x28.4x4.3,0.65,0.8,JLC3DP SLA resin
 optical_window,optical_window.stl optical_window.step,cnc,Dark-tinted clear optical acrylic/PMMA,"Polished optical faces, dark smoke tint (low visible transmittance ~25-35% to conceal internal PCB while passing green/red/IR PPG), flush with rear surface",1,6.0x4.0x0.8,0.02,0.0,JLCCNC 3-axis milling
 thermal_disc,thermal_disc.stl thermal_disc.step,cnc,Brushed 316L stainless steel / nickel-plated copper,"Circular brushed metallic finish, flush with rear surface",1,3.0x3.0x1.3,0.01,0.0,JLCCNC 3-axis milling
-pogo_contacts,pogo_contacts.stl pogo_contacts.step,cnc,Gold-plated brass,"Bright gold plating, completely flush (0.0 mm protrusion) with bottom rim",1,6.3x4.6x1.8,0.02,0.0,JLCCNC 3-axis milling
-outer_cap,outer_cap.stl outer_cap.step,cnc,6061-T6 Aluminium (JLCCNC),"Bead-blasted silver matte anodised, smooth continuous domed profile",1,15.1x27.5x3.3,0.66,1.8,JLCCNC 3-axis milling
+pogo_contacts,pogo_contacts.stl pogo_contacts.step,cnc,Gold-plated brass,"Bright gold plating, completely flush (0.0 mm protrusion) with bottom rim",1,6.3x4.7x1.8,0.02,0.0,JLCCNC 3-axis milling
+outer_cap,outer_cap.stl outer_cap.step,cnc,6061-T6 Aluminium (JLCCNC),"Bead-blasted silver matte anodised, smooth continuous domed profile",1,15.1x27.5x3.3,0.64,1.7,JLCCNC 3-axis milling
 battery,,purchased,LP301020 3.7V 40mAh,,1,10.0x20.0x3.0,,,https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec
