@@ -1,1697 +1,190 @@
-(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "a1b2c3d4-2222-4000-8000-000000000002") (paper "A3") (title_block (title "Optical Wellness Data-Logger Pod - MCU & BLE RF")) (lib_symbols 
-
-(symbol "lcsc:NRF52832-QFAA-R" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) 
-
-(property "Reference" "U" (id 0) (at 0 35.56 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "NRF52832-QFAA-R" (id 1) (at 0 -35.56 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lib:QFN-48_L6.0-W6.0-P0.40-BL-EP3.8" (id 2) (at 0 -38.1 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://lcsc.com/product-detail/RF-Transceiver-ICs_NORDIC_NRF52832-QFAA-R_nRF52832-QFAA-R_C77540.html" (id 3) (at 0 -40.64 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Manufacturer" "NORDIC" (id 4) (at 0 -43.18 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "NRF52832-QFAA-R" (id 5) (at 0 -45.72 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "LCSC Part" "C77540" (id 6) (at 0 -48.26 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "ki_keywords" "RF Transceiver ICs" (id 8) (at 0 -50.8 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(symbol "NRF52832-QFAA-R_0_1" 
-
-(rectangle (start -29.21 33.02) (end 29.21 -33.02) (stroke (width 0) (type default)) (fill (type background))) (circle (center -27.94 31.75) (radius 0.38) (stroke (width 0) (type default)) (fill (type none))) (pin unspecified line (at -31.75 27.94 0) (length 2.54) (name "DEC1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 25.4 0) (length 2.54) (name "P0.00/XL1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 22.86 0) (length 2.54) (name "P0.01/XL2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 20.32 0) (length 2.54) (name "P0.02/AIN0" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 17.78 0) (length 2.54) (name "P0.03/AIN1" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 15.24 0) (length 2.54) (name "P0.04/AIN2" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 12.7 0) (length 2.54) (name "P0.05/AIN3" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 10.16 0) (length 2.54) (name "P0.06" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 7.62 0) (length 2.54) (name "P0.07" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 5.08 0) (length 2.54) (name "P0.08" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 2.54 0) (length 2.54) (name "P0.09/NFC1" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -0.0 0) (length 2.54) (name "P0.10/NFC2" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -2.54 0) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -5.08 0) (length 2.54) (name "P0.11" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -7.62 0) (length 2.54) (name "P0.12" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -10.16 0) (length 2.54) (name "P0.13" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -12.7 0) (length 2.54) (name "P0.14/TRACE3" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -15.24 0) (length 2.54) (name "P0.15/TRACE2" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -17.78 0) (length 2.54) (name "P0.16/TRACE1" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -20.32 0) (length 2.54) (name "P0.17" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -22.86 0) (length 2.54) (name "P0.18/TRACEDATA[0]/SWO" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -25.4 0) (length 2.54) (name "P0.19" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -27.94 0) (length 2.54) (name "P0.20/TRACECLK" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -30.48 0) (length 2.54) (name "P0.21/RESET" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -30.48 180) (length 2.54) (name "SWDCLK" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -27.94 180) (length 2.54) (name "SWDIO" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -25.4 180) (length 2.54) (name "P0.22" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -22.86 180) (length 2.54) (name "P0.23" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -20.32 180) (length 2.54) (name "P0.24" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -17.78 180) (length 2.54) (name "ANT" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -15.24 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -12.7 180) (length 2.54) (name "DEC2" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -10.16 180) (length 2.54) (name "DEC3" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -7.62 180) (length 2.54) (name "XC1" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -5.08 180) (length 2.54) (name "XC2" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -2.54 180) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -0.0 180) (length 2.54) (name "P0.25" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 2.54 180) (length 2.54) (name "P0.26" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 5.08 180) (length 2.54) (name "P0.27" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 7.62 180) (length 2.54) (name "P0.28/AIN4" (effects (font (size 1.27 1.27)))) (number "40" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 10.16 180) (length 2.54) (name "P0.29/AIN5" (effects (font (size 1.27 1.27)))) (number "41" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 12.7 180) (length 2.54) (name "P0.30/AIN6" (effects (font (size 1.27 1.27)))) (number "42" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 15.24 180) (length 2.54) (name "P0.31/AIN7" (effects (font (size 1.27 1.27)))) (number "43" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 17.78 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "44" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 20.32 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "45" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 22.86 180) (length 2.54) (name "DEC4" (effects (font (size 1.27 1.27)))) (number "46" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 25.4 180) (length 2.54) (name "DCC" (effects (font (size 1.27 1.27)))) (number "47" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 27.94 180) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "48" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 30.48 180) (length 2.54) (name "EP" (effects (font (size 1.27 1.27)))) (number "49" (effects (font (size 1.27 1.27))))))) 
-
-(symbol "lcsc:X322532MOB4SI" (pin_names (offset 0.254)) (in_bom yes) (on_board yes) 
-
-(property "Reference" "X" (id 0) (at 0 7.62 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "X322532MOB4SI" (id 1) (at 0 -7.62 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lib:CRYSTAL-SMD_4P-L3.2-W2.5-BL" (id 2) (at 0 -10.16 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://lcsc.com/product-detail/SMD-Crystals_YSX321SL-32MHZ-12PF-10PPM-40-85_C9009.html" (id 3) (at 0 -12.7 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Manufacturer" "YXC(扬兴晶振)" (id 4) (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "X322532MOB4SI" (id 5) (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "LCSC Part" "C9009" (id 6) (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "ki_keywords" "Crystals" (id 8) (at 0 -22.86 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "ki_description" "YSX321SL 32MHZ 12PF 10PPM -40~+85" (id 9) (at 0 -25.4 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(symbol "X322532MOB4SI_0_1" 
-
-(rectangle (start -10.16 5.08) (end 10.16 -5.08) (stroke (width 0) (type default)) (fill (type background))) 
-
-(polyline (pts 
-
-(xy -1.27 -1.02) 
-
-(xy -1.27 1.02)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0.76 -1.78) 
-
-(xy -0.76 -1.78)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 1.27 -1.02) 
-
-(xy 1.27 1.02)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy -0.76 -1.78) 
-
-(xy -0.76 1.78) 
-
-(xy 0.76 1.78) 
-
-(xy 0.76 -1.78)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 4.57 2.54) 
-
-(xy 2.54 2.54) 
-
-(xy 2.54 -0.0) 
-
-(xy 1.52 -0.0)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy -4.57 -2.54) 
-
-(xy -2.54 -2.54) 
-
-(xy -2.54 -0.0) 
-
-(xy -1.52 -0.0)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 1.27 -1.78) 
-
-(xy 1.27 1.78)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy -1.27 -1.78) 
-
-(xy -1.27 1.78)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0.76 1.78) 
-
-(xy 0.76 -1.78) 
-
-(xy -0.76 -1.78) 
-
-(xy -0.76 1.78) 
-
-(xy 0.76 1.78)) (stroke (width 0) (type default)) (fill (type background))) (pin unspecified line (at -12.7 2.54 0) (length 2.54) (name "GND" (effects (font (size 0.85 0.85)))) (number "4" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 12.7 -2.54 180) (length 2.54) (name "GND" (effects (font (size 0.85 0.85)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -12.7 -2.54 0) (length 2.54) (name "OSC1" (effects (font (size 0.85 0.85)))) (number "1" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 12.7 2.54 180) (length 2.54) (name "OSC2" (effects (font (size 0.85 0.85)))) (number "3" (effects (font (size 1.27 1.27))))))) 
-
-(symbol "Device:C" (pin_numbers (hide yes)) (pin_names (offset 0.254)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "C" (at 0.635 2.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "C" (at 0.635 -2.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 0.9652 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Unpolarized capacitor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "cap capacitor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_fp_filters" "C_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "C_0_1" 
-
-(polyline (pts 
-
-(xy -2.032 0.762) 
-
-(xy 2.032 0.762)) (stroke (width 0.508) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy -2.032 -0.762) 
-
-(xy 2.032 -0.762)) (stroke (width 0.508) (type default)) (fill (type none)))) 
-
-(symbol "C_1_1" (pin passive line (at 0 3.81 270) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "Device:Crystal" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "Y" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "Crystal" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Two pin crystal" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "quartz ceramic resonator oscillator" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_fp_filters" "Crystal*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "Crystal_0_1" 
-
-(polyline (pts 
-
-(xy -2.54 0) 
-
-(xy -1.905 0)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy -1.905 -1.27) 
-
-(xy -1.905 1.27)) (stroke (width 0.508) (type default)) (fill (type none))) 
-
-(rectangle (start -1.143 2.54) (end 1.143 -2.54) (stroke (width 0.3048) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 1.905 -1.27) 
-
-(xy 1.905 1.27)) (stroke (width 0.508) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 2.54 0) 
-
-(xy 1.905 0)) (stroke (width 0) (type default)) (fill (type none)))) 
-
-(symbol "Crystal_1_1" (pin passive line (at -3.81 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "Device:R" (pin_numbers (hide yes)) (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "R" (at 2.032 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "R" (at 0 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at -1.778 0 90) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Resistor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "R res resistor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_fp_filters" "R_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "R_0_1" 
-
-(rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) 
-
-(symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "lcsc:2450AT42A100E" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) 
-
-(property "Reference" "U" (id 0) (at 0 10.16 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "2450AT42A100E" (id 1) (at 0 -10.16 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lib:ANT-SMD_L5.0-W2.0" (id 2) (at 0 -12.7 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://www.lcsc.com/datasheet/C2917719.pdf" (id 3) (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Manufacturer" "JOHANSON(约翰逊)" (id 4) (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "2450AT42A100E" (id 5) (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "LCSC Part" "C2917719" (id 6) (at 0 -22.86 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "ki_keywords" "Pre-ordered Products" (id 8) (at 0 -25.4 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(symbol "2450AT42A100E_0_1" 
-
-(polyline (pts 
-
-(xy 0.0 1.27) 
-
-(xy 0.0 5.08)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0.0 1.27) 
-
-(xy 0.0 -2.54)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 2.54 3.81) 
-
-(xy 0.0 1.27)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0.0 1.27) 
-
-(xy -2.54 3.81)) (stroke (width 0) (type default)) (fill (type none))) (pin unspecified line (at 0.0 5.08 270) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 0.0 -5.08 90) (length 2.54) (name "ANT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))))) 
-
-(symbol "Connector:TestPoint" (pin_numbers (hide yes)) (pin_names (offset 0.762) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "TP" (at 0 6.858 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "TestPoint" (at 0 5.08 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 5.08 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 5.08 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "test point" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "test point tp" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_fp_filters" "Pin* Test*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "TestPoint_0_1" (circle (center 0 3.302) (radius 0.762) (stroke (width 0) (type default)) (fill (type none)))) 
-
-(symbol "TestPoint_1_1" (pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "power:GND" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "#PWR" (at 0 -6.35 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "GND" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "GND_0_1" 
-
-(polyline (pts 
-
-(xy 0 0) 
-
-(xy 0 -1.27) 
-
-(xy 1.27 -1.27) 
-
-(xy 0 -2.54) 
-
-(xy -1.27 -1.27) 
-
-(xy 0 -1.27)) (stroke (width 0) (type default)) (fill (type none)))) 
-
-(symbol "GND_1_1" (pin power_in line (at 0 0 270) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "power:+1V8" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "#PWR" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "+1V8" (at 0 3.556 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Power symbol creates a global label with name \"+1V8\"" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "+1V8_0_1" 
-
-(polyline (pts 
-
-(xy -0.762 1.27) 
-
-(xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0 2.54) 
-
-(xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))) 
-
-(polyline (pts 
-
-(xy 0 0) 
-
-(xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))) 
-
-(symbol "+1V8_1_1" (pin power_in line (at 0 0 90) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "Device:L" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "L" (at -1.27 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "L" (at 1.905 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "Inductor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_keywords" "inductor choke coil reactor magnetic" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(symbol "L_0_1" (arc (start 0 2.54) (mid 0.6323 1.905) (end 0 1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 1.27) (mid 0.6323 0.635) (end 0 0) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 0) (mid 0.6323 -0.635) (end 0 -1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 -1.27) (mid 0.6323 -1.905) (end 0 -2.54) (stroke (width 0) (type default)) (fill (type none)))) 
-
-(symbol "L_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) 
-
-(symbol "lcsc:ANT016008LCS2442MA1" (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) 
-
-(property "Reference" "ANT" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "ANT016008LCS2442MA1" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lcsc:ANT-SMD_6P-L1.6-W0.8-P1.20-1" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2412231058_TDK-ANT016008LCS2442MA1_C76585.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "Description" "2.442 GHz SMD chip antenna 1.6x0.8x0.4mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) 
-
-(property "MPN" "ANT016008LCS2442MA1" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "LCSC" "C76585" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "Manufacturer" "TDK" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) 
-
-(property "LCSC Part" "C76585" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (embedded_fonts no) 
-
-(symbol "ANT016008LCS2442MA1_1_1" (pin passive line (at -10.16 0.0 0) (length 2.54) (name "FEED" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 2.54 180) (length 2.54) (name "RAD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 0.0 180) (length 2.54) (name "DUMMY1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "DUMMY2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -5.08 180) (length 2.54) (name "DUMMY3" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -7.62 180) (length 2.54) (name "DUMMY4" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) 
-
-(symbol "ANT016008LCS2442MA1_0_1" 
-
-(rectangle (start -7.62 5.08) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))))) 
-
-(wire (pts 
-
-(xy 266.7 110.49) 
-
-(xy 266.7 101.6)) (stroke (width 0) (type default)) (uuid f9c99edd-20a7-4756-9e8a-4b5243c55904)) 
-
-(wire (pts 
-
-(xy 292.1 101.6) 
-
-(xy 292.1 110.49)) (stroke (width 0) (type default)) (uuid 4610e6cc-4a72-4c6c-809e-9f5db251a57b)) 
-
-(wire (pts 
-
-(xy 292.1 101.6) 
-
-(xy 304.8 101.6)) (stroke (width 0) (type default)) (uuid 2b9b90b1-556e-4103-a17e-160b20d917f8)) 
-
-(wire (pts 
-
-(xy 304.8 101.6) 
-
-(xy 304.8 106.68)) (stroke (width 0) (type default)) (uuid 5989f279-24c7-4e0b-8be6-29cc53af282b)) 
-
-(junction (at 292.1 101.6) (diameter 0) (color 0 0 0 0) (uuid 2ac6b5b3-e2c3-4326-b9f5-2209fdf409d1)) (hierarchical_label "VBAT_ADC" (shape input) (at 133.35 119.38 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 3818aadb-f956-43e9-9d1f-038ae375c45c)) (hierarchical_label "PPG_INT_N" (shape input) (at 133.35 121.92 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid d111e767-8bfe-4f24-a8f1-cb1103fb2507)) (hierarchical_label "ACC_INT1" (shape input) (at 133.35 124.46 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 37a218ef-3199-40ff-8bbc-f8b462448e0f)) (hierarchical_label "ACC_INT2" (shape input) (at 133.35 127.0 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid e43fc0e4-00c2-452d-8842-2998fc1f1960)) (hierarchical_label "TEMP_ALERT_N" (shape input) (at 133.35 129.54 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid c3b24b27-17c9-4e29-93a5-082ba6be38b3)) (hierarchical_label "CHG_STAT_N" (shape input) (at 133.35 132.08 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 6350db1a-c624-40de-b171-0ed18dc09611)) (hierarchical_label "I2C0_SCL" (shape output) (at 214.63 165.1 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid 1a9bb56b-6620-493c-bb7b-74071119b81e)) (hierarchical_label "I2C0_SDA" (shape bidirectional) (at 214.63 162.56 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid f09881f6-219c-41c1-becb-603c2e97d2b2)) (hierarchical_label "I2C1_SCL" (shape output) (at 133.35 144.78 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid adcd5245-b255-4c34-94a1-5f917b9094f9)) (hierarchical_label "I2C1_SDA" (shape bidirectional) (at 133.35 147.32 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 6b2d5893-454c-4675-bb0f-a6dd02993c9f)) (hierarchical_label "VLED_EN" (shape output) (at 133.35 149.86 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 109f6704-ee62-462a-b1c6-31b120a17e3d)) (hierarchical_label "SPI_CLK" (shape output) (at 133.35 152.4 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 567ea6ba-564f-478e-84a8-a64d35f8c822)) (hierarchical_label "SPI_MOSI" (shape output) (at 133.35 154.94 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 19ec0f6e-34a2-4e88-a95f-42bf00fd0561)) (hierarchical_label "SPI_MISO" (shape input) (at 133.35 157.48 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 7665664d-7959-4edc-970b-ed7fa03bdb3c)) (hierarchical_label "FLASH_CS_N" (shape output) (at 133.35 160.02 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 319d2b95-0d08-4d95-8d8b-f60e8a128539)) (no_connect (at 146.05 162.56) (uuid fc34b489-0c88-412f-a1fa-e0ebe9781706)) (no_connect (at 146.05 165.1) (uuid 4f2f9a84-90a6-4182-a822-c15abee8d6b5)) (no_connect (at 146.05 167.64000000000001) (uuid f38082ef-83ad-4087-9cf6-ac434e6aba67)) (no_connect (at 209.55 160.02) (uuid fb815325-9b97-459b-bb7c-61753ba39880)) (no_connect (at 209.55 139.7) (uuid 3d9ea31b-f653-4206-a5c3-523435eaae15)) (no_connect (at 209.55 137.16) (uuid 39fe0cf2-c1aa-4825-be9b-e2a0856f0846)) (no_connect (at 209.55 134.62) (uuid e8948c3f-a2e7-4575-849a-cc54962cd3a4)) (no_connect (at 209.55 132.08) (uuid b303602e-f782-4c6f-ae48-2e681805e77f)) (no_connect (at 209.55 129.54) (uuid 77507033-12d3-4c2a-9def-5fb6338b2463)) (no_connect (at 209.55 127.0) (uuid b6e05097-18fc-4423-9670-11ac1437429b)) (no_connect (at 209.55 124.46000000000001) (uuid 97ed63a8-7c7f-4a14-9ca0-2e0564393c82)) (no_connect (at 209.55 121.92) (uuid 89564194-4984-42bc-9fc2-752a3bdc4b24)) (no_connect (at 209.55 114.3) (uuid 28565eee-f5e7-4b8d-bf78-499fa39e08ae)) 
-
-(text "LDO mode (DCC NC); 32 MHz CL=12 pF (C9=C10=18 pF); 32.768 kHz CL=12.5 pF (C11=C12=22 pF); SWD pads TP1-TP5" (at 76.2 50.8 0.0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 366487ff-d0b4-4b64-9f2d-d6cbe79232ed)) 
-
-(text "MCU & BLE RF" (at 76.2 45.72 0.0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid 09a34dc7-f105-4419-9836-82f937d66d3b)) 
-
-(wire (pts 
-
-(xy 266.7 101.6) 
-
-(xy 275.59000000000003 101.6)) (stroke (width 0) (type default)) (uuid 6f56a846-8b15-4c08-af2a-785605a47b31)) 
-
-(wire (pts 
-
-(xy 283.21 101.6) 
-
-(xy 292.1 101.6)) (stroke (width 0) (type default)) (uuid d3168d6b-61e1-402f-91b3-141ea46ec599)) 
-
-(symbol (lib_id "lcsc:NRF52832-QFAA-R") (at 177.8 139.7 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "2140aa2b-9292-4e74-bbae-d09dff6d6e9c") 
-
-(property "Reference" "U1" (at 177.8 175.76 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "NRF52832-QFAA-R" (at 177.8 178.3 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lcsc:QFN-48_L6.0-W6.0-P0.40-BL-EP3.8" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://lcsc.com/product-detail/RF-Transceiver-ICs_NORDIC_NRF52832-QFAA-R_nRF52832-QFAA-R_C77540.html" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "e21ecd36-46f9-40f2-863d-654cc297c791")) (pin "2" (uuid "d454345d-94c9-4d3b-b265-a7024f2555b9")) (pin "3" (uuid "0dc525df-6900-426b-854b-8c9751aebe34")) (pin "4" (uuid "531c6470-7057-4d39-baa5-58c9fdecb73d")) (pin "5" (uuid "90356dd5-9f51-44ba-8f99-aee770626069")) (pin "6" (uuid "549451e8-83f6-46fd-b501-b90fa9fd0c76")) (pin "7" (uuid "9a059452-4885-469b-ba7f-dc38164b69d9")) (pin "8" (uuid "3b29a9c3-749d-4d1d-9bd0-1238f803d3ae")) (pin "9" (uuid "6fc93166-a21f-48c9-9129-3d69f0f8fdec")) (pin "10" (uuid "d57d7fb5-4794-4c74-8268-01347941d000")) (pin "11" (uuid "eda7bc81-55f6-4d61-867c-77ba24d2cc39")) (pin "12" (uuid "3f7c4108-4ccf-42a3-996a-247820ea4f9c")) (pin "13" (uuid "acb68779-6f0d-43cf-b482-0cb46671c22a")) (pin "14" (uuid "506fb4b3-0e78-4dad-a7a0-4dc7fb1b1995")) (pin "15" (uuid "42517c8b-1ea6-46b2-9a50-3448e0fecddd")) (pin "16" (uuid "bdcd41af-8ac7-437e-9678-9d4ad2005533")) (pin "17" (uuid "c2e65800-fc79-4988-b010-a55ff89ce963")) (pin "18" (uuid "e2d2e8b3-88a0-4d2b-aef9-ac507ac1e75a")) (pin "19" (uuid "e6bc1229-b788-4849-a7ed-f3d448145d6c")) (pin "20" (uuid "518dd87e-968f-4187-aad1-44a812060825")) (pin "21" (uuid "d2f98be7-2cb3-4dcd-80ad-4488134ad188")) (pin "22" (uuid "7d40d256-5310-4bb1-9539-4db7dc4177da")) (pin "23" (uuid "c2f0c73a-1c6f-40d5-8add-f397bcbeebe9")) (pin "24" (uuid "fb4ef922-f8ad-497a-802b-0f60e9182f09")) (pin "25" (uuid "9627dc7d-f56d-4753-aabf-0055c200f5b0")) (pin "26" (uuid "2a77f3e4-a38c-4e3d-88e2-1e8cd125f105")) (pin "27" (uuid "ece65394-52ad-431f-9705-c301a62c0511")) (pin "28" (uuid "8433c9dc-c4d3-437b-8feb-c84a47c60574")) (pin "29" (uuid "c4f98028-ac49-4523-b9d5-56d572495b0c")) (pin "30" (uuid "e7e6db12-be42-486c-ae49-20a9acb59ce6")) (pin "31" (uuid "cd392b59-1624-4d05-a231-81d621465748")) (pin "32" (uuid "f4848ed5-4158-41ed-a3ab-88e1bf5a5663")) (pin "33" (uuid "4c7032e4-06dc-458b-9126-b148ef43d5c3")) (pin "34" (uuid "7137203d-16ca-48ea-8886-67b8656e2f74")) (pin "35" (uuid "27ac13db-2e66-45b3-9f0c-04f63aed1495")) (pin "36" (uuid "72345da8-5a79-430d-a816-30189ba99b08")) (pin "37" (uuid "0b7d42f3-8abe-4eff-84fe-5f698a0393c3")) (pin "38" (uuid "326c75cc-d294-4f86-b2a2-35e27b1e8e2f")) (pin "39" (uuid "9e57e4d9-334f-47fc-9e1c-186d6f6b6b9d")) (pin "40" (uuid "8accf51d-f8e2-4e7f-bff0-8e6b1cf2caed")) (pin "41" (uuid "d6dccb6a-85f5-46c9-abd2-c1eb771bd3e2")) (pin "42" (uuid "76e55cc7-02f5-4979-92c9-1bc30cdb38d0")) (pin "43" (uuid "280f1e08-17b9-448e-bf0c-5e6aecd1e9b8")) (pin "44" (uuid "89638560-230a-4305-acb4-f38d9e134457")) (pin "45" (uuid "86c3969e-725c-4c2f-943f-8f33136106e0")) (pin "46" (uuid "eb607e70-b874-4cca-ad0a-6808d4951424")) (pin "47" (uuid "a31e7046-f20f-4d64-a93c-b82ef2ae2ff6")) (pin "48" (uuid "32d30e59-bc70-4c19-bcd2-ebf7f7be56e8")) (pin "49" (uuid "de2debb3-a7b8-4fa2-a5ba-287ae77f321d")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "U1") (unit 1)))) 
-
-(property "LCSC" "C77540" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "lcsc:X322532MOB4SI") (at 276.86 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "eaae4cad-bf58-4200-813f-a09c53eeda20") 
-
-(property "Reference" "Y1" (at 276.86 188.46 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "32MHz 12pF" (at 276.86 191.0 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL" (at 276.86 180.34 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://lcsc.com/product-detail/SMD-Crystals_YSX321SL-32MHZ-12PF-10PPM-40-85_C9009.html" (at 276.86 180.34 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "YSX321SL 32MHZ 12PF 10PPM -40~+85" (at 276.86 180.34 0) (effects (font (size 1.27 1.27)) hide)) (pin "4" (uuid "640c3fd8-9657-4dba-88f0-dce6717804f4")) (pin "2" (uuid "3017b38b-ae0b-4ee5-abaa-98f7498eead2")) (pin "1" (uuid "d012fb08-83d1-49b3-9807-391fe68e5296")) (pin "3" (uuid "ce5e6e51-3ea6-4d58-8780-cf7d3064f35c")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "Y1") (unit 1)))) 
-
-(property "LCSC" "C9009" (at 276.86 180.34 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 264.16 198.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "745432d6-0da6-4a5e-9fb8-26d890eecaac") 
-
-(property "Reference" "C9" (at 267.5 196.85 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "18pF" (at 267.5 199.39 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 264.16 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 264.16 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 264.16 198.12 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "7ba8268a-a921-483c-8ad3-ee4a5a4e467a")) (pin "2" (uuid "a98d226a-f1b7-4514-b5cf-4f4dcecd3240")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C9") (unit 1)))) 
-
-(property "LCSC" "C1549" (at 264.16 198.12 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 289.56 198.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "a83fa7ea-3b01-4510-8591-9ff03334108a") 
-
-(property "Reference" "C10" (at 292.9 196.85 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "18pF" (at 292.9 199.39 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 289.56 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 289.56 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 289.56 198.12 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "2bb94c22-42f0-4a29-a8f5-17cbd91584da")) (pin "2" (uuid "08bf4aac-b16d-47b4-84cc-9facbe1aa9c1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C10") (unit 1)))) 
-
-(property "LCSC" "C1549" (at 289.56 198.12 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:Crystal") (at 101.6 71.12 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "c20038e5-7290-4707-afd3-c19bd9d1451d") 
-
-(property "Reference" "Y2" (at 101.6 76.7 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "32.768kHz 12.5pF" (at 101.6 64.77 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "15109d23-3355-4020-94e7-79d996cafd3b")) (pin "2" (uuid "828e0b27-1155-414c-9f37-b31044a86953")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "Y2") (unit 1)))) 
-
-(property "LCSC" "C32346" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 91.44 80.01 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "9c68c7af-ac2b-4038-9454-8d443e275f0e") 
-
-(property "Reference" "C11" (at 86.36 78.74 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Value" "22pF" (at 86.36 81.28 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 91.44 80.01 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 91.44 80.01 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 91.44 80.01 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "c6f301a4-e819-4141-ac5a-a8fcf04ac4c3")) (pin "2" (uuid "6f26a774-d898-4b79-8165-3779ef9d01dd")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C11") (unit 1)))) 
-
-(property "LCSC" "C1555" (at 91.44 80.01 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 111.76 85.09 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "ce352253-11f6-45d2-8422-786dc3b37f52") 
-
-(property "Reference" "C12" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "22pF" (at 114.3 86.36 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 111.76 85.09 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 111.76 85.09 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 111.76 85.09 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "1c52109b-e21a-4768-94c4-6512da3387e7")) (pin "2" (uuid "6c7fbeb1-11bb-490c-aefe-96fd308d42e4")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C12") (unit 1)))) 
-
-(property "LCSC" "C1555" (at 111.76 85.09 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 109.22 146.05 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "02af9743-4fc8-465d-8b03-c9b64d0ef854") 
-
-(property "Reference" "C13" (at 106.68 144.78 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Value" "100nF" (at 106.68 147.32 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9fe162f4-cb7d-45f9-bd32-a32ffe0418e0")) (pin "2" (uuid "f866dd7e-8083-40b2-9740-d9411f3939a4")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C13") (unit 1)))) 
-
-(property "LCSC" "C1525" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 226.06 132.08 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "304f0012-c5f4-4208-a3f0-50c3dda2abf4") 
-
-(property "Reference" "C14" (at 229.4 130.81 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "100nF" (at 229.4 133.35 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 132.08 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 132.08 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 132.08 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "730878b5-292f-4a15-a270-18034e39fa69")) (pin "2" (uuid "3e848823-c85e-4078-8a5f-b38f915f8ec1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C14") (unit 1)))) 
-
-(property "LCSC" "C1525" (at 226.06 132.08 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 226.06 115.57 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "73bfd21f-6b14-408f-ad33-df2e7cb41ebd") 
-
-(property "Reference" "C15" (at 228.092 114.3 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "100nF" (at 224.0 114.3 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 223.52 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 223.52 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 223.52 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "72de388f-d60f-48ad-8290-248419f61d1c")) (pin "2" (uuid "bbb127d3-d457-4e8c-84a2-3d31bee6bbdc")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C15") (unit 1)))) 
-
-(property "LCSC" "C1525" (at 223.52 115.57 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 234.95 115.57 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "6ef32747-7f3b-46c9-89af-e2edfe0b891c") 
-
-(property "Reference" "C16" (at 236.982 114.3 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "4.7uF" (at 236.982 116.84 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 236.22 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 236.22 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 236.22 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9f6891e8-2da0-430e-b4e1-273e69c5a709")) (pin "2" (uuid "ee9de83f-97ae-4b0d-84ab-e4c7a562c654")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C16") (unit 1)))) 
-
-(property "LCSC" "C23733" (at 236.22 115.57 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 135.89 109.22 270.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "71c7732b-72ca-4840-81fd-8ff7d56887a0") 
-
-(property "Reference" "C17" (at 132.08 106.68 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "100nF" (at 139.7 106.68 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 135.89 104.14 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 135.89 104.14 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 135.89 104.14 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "39b4624a-4c50-45ba-af17-e9a2f758760b")) (pin "2" (uuid "12349625-4792-4e09-a84c-df41728def65")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C17") (unit 1)))) 
-
-(property "LCSC" "C1525" (at 135.89 104.14 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 236.22 171.45 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "4dc84e49-f6fa-4c0f-83c9-2d70b82f55cd") 
-
-(property "Reference" "C18" (at 239.0 169.5 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "100nF" (at 230.0 172.72 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 166.37 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 166.37 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 166.37 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "85d663ef-f154-4d4c-b8c0-d8ee0e8d26e2")) (pin "2" (uuid "bde5a646-2fd6-4daf-b2b1-cfda2a56350b")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C18") (unit 1)))) 
-
-(property "LCSC" "C1525" (at 226.06 166.37 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 236.22 153.67 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "86a3c9eb-2c84-43d6-b330-a58cc56150b9") 
-
-(property "Reference" "C19" (at 239.0 151.8 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "100pF" (at 232.41 154.94 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 153.67 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 153.67 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 153.67 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "57881893-4eee-4376-9dcb-3eadeb843254")) (pin "2" (uuid "4531e42f-31e0-4dfb-a41f-565823017455")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C19") (unit 1)))) 
-
-(property "LCSC" "C1546" (at 226.06 153.67 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "0402CG101J500NT" (at 226.06 153.67 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 241.3 133.35 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "92f8f199-00f6-4eca-99d3-36ab619b5c7a") 
-
-(property "Reference" "C20" (at 244.475 132.08 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "1uF" (at 244.475 134.62 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 248.92 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 248.92 115.57 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 248.92 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "366af240-cc40-416d-81a5-e780dae1109e")) (pin "2" (uuid "4d1fd25b-33f1-47d6-ba95-2aba4e876446")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C20") (unit 1)))) 
-
-(property "LCSC" "C52923" (at 248.92 115.57 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 266.7 114.3 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "a5574e4c-1003-446d-88d7-fb168160f666") 
-
-(property "Reference" "C21" (at 270.04 113.03 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "0.8pF" (at 270.04 115.57 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 266.7 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 266.7 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 266.7 114.3 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "cd15290b-57dd-4549-a9c5-fa7721e466d4")) (pin "2" (uuid "27567157-8b20-4ef0-b12b-1cffc1a28186")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C21") (unit 1)))) 
-
-(property "LCSC" "C88902" (at 266.7 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "GJM1555C1HR80WB01D" (at 266.7 114.3 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Device:C") (at 292.1 114.3 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "854b7733-f691-4486-8bbd-3d0f515ebd41") 
-
-(property "Reference" "C22" (at 286.0 113.03 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Value" "DNP (0.8pF)" (at 289.56 115.57 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 292.1 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 292.1 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 292.1 114.3 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "830bb952-2fdc-4df7-bd6f-22ddb5f36ffd")) (pin "2" (uuid "31529c21-67ff-45ae-9e2c-99d3d09edc99")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C22") (unit 1)))) 
-
-(property "LCSC" "C88902" (at 292.1 114.3 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "GJM1555C1HR80WB01D" (at 292.1 114.3 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Connector:TestPoint") (at 175.26 198.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "776aade5-0257-414c-ad1a-8a08fa04ba18") 
-
-(property "Reference" "TP1" (at 178.6 193.55 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "SWDIO" (at 163.83 198.12 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 175.26 198.12 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 175.26 198.12 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5bc9e67b-0098-40c5-9baa-3b32f02eedda")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP1") (unit 1)))) 
-
-(property "exclude_from_bom" "yes" (at 175.26 198.12 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Connector:TestPoint") (at 175.26 208.28 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "07fa9d09-524c-48d7-b9df-5d1a5812047e") 
-
-(property "Reference" "TP2" (at 178.6 203.71 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "SWDCLK" (at 168.91 208.28 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 208.28 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 175.26 208.28 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 175.26 208.28 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5fadaa48-2bda-442f-b4f8-1b74b7955bfb")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP2") (unit 1)))) 
-
-(property "exclude_from_bom" "yes" (at 175.26 208.28 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Connector:TestPoint") (at 175.26 218.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "bfa47f42-35dd-4bf8-961a-9c24c660af1d") 
-
-(property "Reference" "TP3" (at 178.6 213.87 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "RESET_N" (at 167.64 218.44 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 218.44 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 175.26 218.44 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 175.26 218.44 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "40e213b8-8f0e-4bcb-8368-0e1a65b34622")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP3") (unit 1)))) 
-
-(property "exclude_from_bom" "yes" (at 175.26 218.44 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Connector:TestPoint") (at 175.26 228.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "910dc6e5-1153-460f-9ec0-a885e323b540") 
-
-(property "Reference" "TP4" (at 178.6 224.03 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "+1V8" (at 168.91 228.6 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 228.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 175.26 228.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 175.26 228.6 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "bea42c16-4050-4477-8c3c-a762d9a2ddb2")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP4") (unit 1)))) 
-
-(property "exclude_from_bom" "yes" (at 175.26 228.6 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "Connector:TestPoint") (at 175.26 238.76 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "facae4a0-9b9e-4ba4-a367-67209a1b0894") 
-
-(property "Reference" "TP5" (at 178.6 234.19 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "GND" (at 178.6 236.73 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 238.76 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 175.26 238.76 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 175.26 238.76 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5e1e7c3d-693f-4022-801f-d9c1f9880e68")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP5") (unit 1)))) 
-
-(property "exclude_from_bom" "yes" (at 175.26 238.76 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(symbol (lib_id "power:GND") (at 91.44 83.82 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "42a83d86-28e1-4aa3-8321-09d78aa86c90") 
-
-(property "Reference" "#PWR031" (at 94.78 83.82 0.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 93.98 83.82 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 91.44 83.82 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 91.44 83.82 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 91.44 83.82 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "48865048-c494-4046-ad5f-9ea13dbf5adf")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR031") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 111.76 88.9 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "374d62a6-d4f8-46ad-a93c-e7b5ea8e0992") 
-
-(property "Reference" "#PWR032" (at 115.1 88.9 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 114.3 88.9 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 111.76 88.9 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 111.76 88.9 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 111.76 88.9 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "daf1c5d1-f687-4884-89c8-b566628e9f00")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR032") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 261.62 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "6d21f4e0-c3c2-4959-b63c-56920d010123") 
-
-(property "Reference" "#PWR033" (at 266.23 179.07 90.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 261.62 175.26 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 261.62 177.8 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 261.62 177.8 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 261.62 177.8 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "d006ffb4-dc50-467c-aa96-d8f2bdf35fcc")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR033") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 292.1 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "217648b3-c9d1-4fb3-8c61-9817d7ff39e3") 
-
-(property "Reference" "#PWR034" (at 294.17 184.15 90.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 294.64 185.42 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 292.1 185.42 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 292.1 185.42 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 292.1 185.42 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9d34305d-bd26-4dcc-af53-073ad1f722bd")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR034") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 264.16 201.93 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "d9b09339-4524-40b0-925e-f82f44029e3e") 
-
-(property "Reference" "#PWR035" (at 267.5 201.93 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 267.5 204.47 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 264.16 201.93 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 264.16 201.93 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 264.16 201.93 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5180607e-9c02-45c4-b71a-44f9bcbdb368")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR035") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 289.56 201.93 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "91029d47-963a-4b22-899b-8c0fc88cd060") 
-
-(property "Reference" "#PWR036" (at 292.9 201.93 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 292.9 204.47 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 289.56 201.93 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 289.56 201.93 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 289.56 201.93 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "1bfb5432-3c14-4e71-9714-e1933cfa93e7")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR036") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 266.7 118.11 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "dedb8329-2f21-4f36-8417-4badfde3966c") 
-
-(property "Reference" "#PWR037" (at 270.04 118.11 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 270.04 120.64999999999999 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 266.7 118.11 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 266.7 118.11 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 266.7 118.11 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "3a50da01-f715-418b-b324-4bee0ad73b39")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR037") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 292.1 118.11 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "9f4e3096-00c5-4156-9433-6237972300a2") 
-
-(property "Reference" "#PWR038" (at 295.44 118.11 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 295.44 120.64999999999999 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 292.1 118.11 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 292.1 118.11 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 292.1 118.11 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "6e3896af-2e42-4975-87fa-255954b98c49")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR038") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 226.06 135.89 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "e6efb55c-ee3a-4fef-a6a8-8a6c0fc3c722") 
-
-(property "Reference" "#PWR042" (at 229.4 135.89 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 229.4 138.43 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 226.06 135.89 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 135.89 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 135.89 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "0beeb77f-a2ec-4617-b72e-507082e68601")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR042") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 226.06 119.38 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "bb6ffe35-22ad-4375-8914-749404f36564") 
-
-(property "Reference" "#PWR043" (at 226.86 119.38 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 226.06 123.19 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 223.52 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 223.52 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 223.52 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "8d3910f9-918d-4c15-b716-705a109f3539")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR043") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 234.95 119.38 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "5384dd22-4567-4c39-8f3b-9b06ad87c7c1") 
-
-(property "Reference" "#PWR044" (at 239.56 119.38 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 234.95 123.19 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 236.22 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 236.22 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 236.22 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5fad6419-35e5-49d7-92fd-88d87a0cee42")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR044") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 129.54 109.22 270.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "8786fa51-969e-4904-b055-ebb55a10978d") 
-
-(property "Reference" "#PWR045" (at 126.2 104.14 0.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 125.73 109.22 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 129.54 104.14 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 129.54 104.14 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 129.54 104.14 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "45baec84-e5b2-488b-8dee-13fc6275e71f")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR045") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 236.22 175.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "b5652301-8406-40ad-b464-9e1d885ffaf3") 
-
-(property "Reference" "#PWR046" (at 229.4 170.18 0.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 236.22 179.07 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 226.06 170.18 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 170.18 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 170.18 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "e515f22d-c00c-4648-922e-948cf44c25f8")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR046") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 236.22 157.48 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "08c4922a-3321-4a33-bd62-26dd7d41aae3") 
-
-(property "Reference" "#PWR047" (at 229.4 157.48 0.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 226.06 157.48 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 157.48 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 157.48 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "6f64b7e6-7bfc-481f-b97d-6ca18fd96790")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR047") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 241.3 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "df4c7780-4a70-4f73-9df1-fc08fa26dc2e") 
-
-(property "Reference" "#PWR048" (at 239.56 137.16 0.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 241.3 140.97 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 248.92 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 248.92 119.38 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 248.92 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "0af0cacc-a752-4a4f-8b0a-bb447234f230")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR048") (unit 1))))) 
-
-(symbol (lib_id "power:+1V8") (at 226.06 128.27 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "4ca1e341-2e81-40e0-889d-b9d044fa7f22") 
-
-(property "Reference" "#PWR050" (at 230.67 127.0 90.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "+1V8" (at 223.52 127.0 0.0) (effects (font (size 1.27 1.27)) (justify right))) 
-
-(property "Footprint" "" (at 226.06 128.27 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 226.06 128.27 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 226.06 128.27 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "be67cb1c-6c23-4aba-a964-b17d1bde5d83")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR050") (unit 1))))) 
-
-(symbol (lib_id "power:+1V8") (at 226.06 107.95 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "be7649d3-893d-4769-807c-1310e081e8fd") 
-
-(property "Reference" "#PWR051" (at 228.13 106.68 90.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "+1V8" (at 226.06 104.14 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 223.52 107.95 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 223.52 107.95 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 223.52 107.95 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "d1e28aaa-a540-40d0-8d4e-42903b419a9b")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR051") (unit 1))))) 
-
-(symbol (lib_id "power:+1V8") (at 180.34 228.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "ecd71d14-d810-473e-86bc-e014cf7798a6") 
-
-(property "Reference" "#PWR052" (at 183.68 226.06 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "+1V8" (at 183.68 228.6 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 180.34 228.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 180.34 228.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 180.34 228.6 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "2b9348f6-86cb-413a-ae64-b05bf992f74f")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR052") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 214.63 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "2897029b-0ac0-4bd9-8edd-d78be3fe3ea6") 
-
-(property "Reference" "#PWR053" (at 219.24 157.48 90.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "142d5a12-6480-43cd-84e9-8fb5814accf9")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR053") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 214.63 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "a0f0daa0-e5c9-478c-9c9f-d3f62af22c6c") 
-
-(property "Reference" "#PWR054" (at 214.63 123.19 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 214.63 127.0 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 217.17 124.46 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 217.17 124.46 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 217.17 124.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "aad5f4c3-8416-469d-b904-bac75e5d4d23")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR054") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 213.36 102.87 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "b65b4240-7086-4123-862f-1505cc6b4a07") 
-
-(property "Reference" "#PWR055" (at 188.76 93.98 90.0) (effects (font (size 1.27 1.27)) hide (justify left))) 
-
-(property "Value" "GND" (at 213.36 106.68 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "f4f61411-4e73-4e85-8518-34ed06169439")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR055") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 180.34 238.76 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "76bfa4da-a19e-41d3-a74a-96cd3fc724bb") 
-
-(property "Reference" "#PWR056" (at 183.68 238.76 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 183.68 241.3 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "" (at 180.34 238.76 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 180.34 238.76 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 180.34 238.76 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "0aadcafb-0820-4a3c-8de5-37ce916a6716")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR056") (unit 1))))) 
-
-(symbol (lib_id "Device:L") (at 279.4 101.6 90.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "68230164-a84d-4c6c-b0fd-422455c6f3a5") 
-
-(property "Reference" "L3" (at 279.4 96.52 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Value" "3.9nH" (at 279.4 106.68 0.0) (effects (font (size 1.27 1.27)) (justify left))) 
-
-(property "Footprint" "Inductor_SMD:L_0402_1005Metric" (at 279.4 101.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 279.4 101.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 279.4 101.6 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "73c0d90b-cca6-42a3-a16d-7da8bc17f2bf")) (pin "2" (uuid "fdd6feca-28fd-44b8-86d7-11d9f085da97")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "L3") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "L3") (unit 1)))) 
-
-(property "LCSC" "C76775" (at 279.4 101.6 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "MLG1005S3N9BT000" (at 279.4 101.6 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(wire (pts 
-
-(xy 209.55 149.86) 
-
-(xy 236.22 149.86)) (stroke (width 0) (type default)) (uuid "6b9110fd-5f03-40fe-b2aa-81ab03087c2d")) 
-
-(wire (pts 
-
-(xy 209.55 152.4) 
-
-(xy 220.98 152.4)) (stroke (width 0) (type default)) (uuid "d67fb359-8523-45cb-b5e7-eba3070b19da")) 
-
-(wire (pts 
-
-(xy 220.98 152.4) 
-
-(xy 220.98 167.64)) (stroke (width 0) (type default)) (uuid "65ea6ebb-dad6-4ba6-8678-7a1ecf1c679b")) 
-
-(junction (at 271.78 110.49) (diameter 0) (color 0 0 0 0) (uuid "f6f350bd-89fa-4a2c-940f-740152ad4d87")) 
-
-(wire (pts 
-
-(xy 146.05 119.38) 
-
-(xy 133.35 119.38)) (stroke (width 0) (type default)) (uuid "5d20662e-6119-49e5-b40f-297d0fd6f54c")) 
-
-(wire (pts 
-
-(xy 146.05 121.92) 
-
-(xy 133.35 121.92)) (stroke (width 0) (type default)) (uuid "8faaa1d9-47de-4110-ac18-f24fc4dea0d7")) 
-
-(wire (pts 
-
-(xy 146.05 124.46) 
-
-(xy 133.35 124.46)) (stroke (width 0) (type default)) (uuid "247ade45-438c-4a9c-abd1-939417b8d985")) 
-
-(wire (pts 
-
-(xy 146.05 127.0) 
-
-(xy 133.35 127.0)) (stroke (width 0) (type default)) (uuid "6f41f92e-9664-409d-b310-617a551debd2")) 
-
-(wire (pts 
-
-(xy 146.05 129.54) 
-
-(xy 133.35 129.54)) (stroke (width 0) (type default)) (uuid "34d5f6b4-ae71-4c54-96f4-0ddf4613557c")) 
-
-(wire (pts 
-
-(xy 146.05 132.08) 
-
-(xy 133.35 132.08)) (stroke (width 0) (type default)) (uuid "159a49d9-9682-4da6-bff9-3510a7136f1b")) 
-
-(wire (pts 
-
-(xy 146.05 144.78) 
-
-(xy 133.35 144.78)) (stroke (width 0) (type default)) (uuid "a13d258e-edad-432d-ac4d-3ab0b690282c")) 
-
-(wire (pts 
-
-(xy 146.05 147.32) 
-
-(xy 133.35 147.32)) (stroke (width 0) (type default)) (uuid "0a334f5e-8d13-4dd9-a2d4-b825bb2f4129")) 
-
-(wire (pts 
-
-(xy 146.05 149.86) 
-
-(xy 133.35 149.86)) (stroke (width 0) (type default)) (uuid "a9b8a2fa-931a-429f-aba0-c25698853769")) 
-
-(wire (pts 
-
-(xy 146.05 152.4) 
-
-(xy 133.35 152.4)) (stroke (width 0) (type default)) (uuid "28d973ba-0bc0-498e-984f-4829cc8f0e50")) 
-
-(wire (pts 
-
-(xy 146.05 154.94) 
-
-(xy 133.35 154.94)) (stroke (width 0) (type default)) (uuid "c2fb4dfb-46f2-4097-b919-551f95bb6bd0")) 
-
-(wire (pts 
-
-(xy 146.05 157.48) 
-
-(xy 133.35 157.48)) (stroke (width 0) (type default)) (uuid "17954119-682f-455d-8d34-3756d0b17883")) 
-
-(wire (pts 
-
-(xy 146.05 160.02) 
-
-(xy 133.35 160.02)) (stroke (width 0) (type default)) (uuid "6064b507-611e-4601-b353-cc58a08bd74d")) 
-
-(wire (pts 
-
-(xy 146.05 170.18) 
-
-(xy 133.35 170.18)) (stroke (width 0) (type default)) (uuid "9cde1d45-0e69-450a-b328-1b221b0be35c")) 
-
-(label "RESET_N" (at 133.35 170.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f92933a7-ae12-4389-82dc-7e111e0e133e")) 
-
-(wire (pts 
-
-(xy 209.55 142.24) 
-
-(xy 218.44 142.24)) (stroke (width 0) (type default)) (uuid "788301e0-8957-4efb-9e10-82bed2bb6d61")) 
-
-(wire (pts 
-
-(xy 218.44 142.24) 
-
-(xy 218.44 128.27)) (stroke (width 0) (type default)) (uuid "91f7b30c-7e31-4e88-88f0-4e74d3b2a4e3")) 
-
-(wire (pts 
-
-(xy 218.44 128.27) 
-
-(xy 226.06 128.27)) (stroke (width 0) (type default)) (uuid "37040f9c-d3e1-46b4-895e-1084f0d3e7f7")) 
-
-(wire (pts 
-
-(xy 236.22 111.76) 
-
-(xy 241.3 111.76)) (stroke (width 0) (type default)) (uuid "5ebcfd04-3cb4-4a63-abe0-34e3a248c60f")) 
-
-(wire (pts 
-
-(xy 209.55 111.76) 
-
-(xy 236.22 111.76)) (stroke (width 0) (type default)) (uuid "0ece77c9-f7e4-497f-9a86-f92e7d1414c0")) 
-
-(junction (at 223.52 111.76) (diameter 0) (color 0 0 0 0) (uuid "9ea172a1-6103-4264-a342-071ce2bd6047")) 
-
-(wire (pts 
-
-(xy 209.55 119.38) 
-
-(xy 214.63 119.38)) (stroke (width 0) (type default)) (uuid "3e252c0e-3196-4941-8b4d-b294f2159098")) 
-
-(wire (pts 
-
-(xy 214.63 119.38) 
-
-(xy 214.63 123.19)) (stroke (width 0) (type default)) (uuid "186d6c3b-7ae9-4a87-b779-94facbacd02b")) 
-
-(wire (pts 
-
-(xy 209.55 154.94) 
-
-(xy 214.63 154.94)) (stroke (width 0) (type default)) (uuid "9ef92a86-64c4-4462-b253-dab76f5ec65e")) 
-
-(junction (at 266.7 110.49) (diameter 0) (color 0 0 0 0) (uuid "4d98c193-553f-44cc-82d4-39467a2c2e8d")) 
-
-(label "NRF_ANT" (at 233.68 187.96 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "02d94a6d-c346-4975-a23e-488ba01aca84")) 
-
-(text "1. 32.768 KHZ RTC CRYSTAL" (exclude_from_sim no) (at 76.2 55.88 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "bc503793-8135-4f12-8819-99e1fd79991f")) 
-
-(text "2. NRF52832 BLE SOC & DECOUPLING" (exclude_from_sim no) (at 152.4 95.25 0.0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "ee552ced-bd45-4c05-b256-8182e0bde19f")) 
-
-(rectangle (start 257.81 167.64) (end 302.26 210.82) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "360b5dfa-264e-45ca-b34f-c55f06b258bb")) 
-
-(text "3. 32 MHZ HFXO CRYSTAL" (exclude_from_sim no) (at 266.7 163.83 0.0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "53309ebb-f7d6-44b9-9625-345f6eb54a5b")) 
-
-(rectangle (start 256.54 86.36) (end 335.28 133.35) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "203eea4a-b359-4922-b490-a037e1e74927")) 
-
-(text "4. 2.4 GHZ RF MATCH & ANTENNA" (exclude_from_sim no) (at 256.54 83.82 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "5d170bc0-abc2-48c3-baa3-e65de28f5533")) 
-
-(rectangle (start 152.4 187.96) (end 205.74 248.92) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "178abfd8-31d2-4b9b-8c50-82e6dbda4b1f")) 
-
-(text "5. SWD DEBUG PADS" (exclude_from_sim no) (at 152.4 185.42 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "518ae463-c33b-4b33-9cdc-4ba8d3ba3d30")) (hierarchical_label "+1V8" (shape input) (at 241.3 111.76 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f75048d2-c23c-49d3-83c4-5a8a1775fa83")) 
-
-(wire (pts 
-
-(xy 91.44 76.2) 
-
-(xy 127.0 76.2)) (stroke (width 0) (type default)) (uuid "21e484ec-96d0-4baf-8c6b-f99f7c646744")) 
-
-(wire (pts 
-
-(xy 127.0 76.2) 
-
-(xy 127.0 114.3)) (stroke (width 0) (type default)) (uuid "d4fa780f-d9a1-4431-a717-511bbdf1a9db")) 
-
-(wire (pts 
-
-(xy 127.0 114.3) 
-
-(xy 146.05 114.3)) (stroke (width 0) (type default)) (uuid "56c406d1-e2b9-49ef-b025-74d3b8ac8593")) 
-
-(junction (at 91.44 76.2) (diameter 0) (color 0 0 0 0) (uuid "480852df-ee14-426e-81ea-1d70efc29bcf")) 
-
-(wire (pts 
-
-(xy 105.41 71.12) 
-
-(xy 111.76 71.12)) (stroke (width 0) (type default)) (uuid "92ba5d81-1fbe-43bc-98bd-372334b557ca")) 
-
-(wire (pts 
-
-(xy 111.76 71.12) 
-
-(xy 111.76 81.28)) (stroke (width 0) (type default)) (uuid "0f50f1d4-d91d-4d05-a67e-2be3470d80fb")) 
-
-(wire (pts 
-
-(xy 111.76 80.01) 
-
-(xy 124.46 80.01)) (stroke (width 0) (type default)) (uuid "3feccd48-2dae-4273-9d72-15c905739712")) 
-
-(wire (pts 
-
-(xy 124.46 80.01) 
-
-(xy 124.46 116.84)) (stroke (width 0) (type default)) (uuid "8f3f36f4-6bf4-4717-b5fc-7a018a029ac3")) 
-
-(wire (pts 
-
-(xy 124.46 116.84) 
-
-(xy 146.05 116.84)) (stroke (width 0) (type default)) (uuid "68c06fef-5746-4c33-800e-607ac618903e")) 
-
-(junction (at 111.76 80.01) (diameter 0) (color 0 0 0 0) (uuid "b95cbec9-6ff5-4ec1-a40c-542ce7c53ecc")) 
-
-(wire (pts 
-
-(xy 220.98 167.64) 
-
-(xy 236.22 167.64)) (stroke (width 0) (type default)) (uuid "13287f50-984a-41d8-a966-a80649e5b329")) 
-
-(junction (at 289.56 190.5) (diameter 0) (color 0 0 0 0) (uuid "d8724f63-ad2c-4357-b8bc-d93a155aba1a")) 
-
-(wire (pts 
-
-(xy 209.55 167.64) 
-
-(xy 213.36 167.64)) (stroke (width 0) (type default)) (uuid "f001ced9-f931-4e4c-859a-15413352e0e5")) 
-
-(wire (pts 
-
-(xy 213.36 167.64) 
-
-(xy 213.36 198.12)) (stroke (width 0) (type default)) (uuid "dbed762f-fa8d-422e-a862-9d48481e962d")) 
-
-(wire (pts 
-
-(xy 213.36 198.12) 
-
-(xy 175.26 198.12)) (stroke (width 0) (type default)) (uuid "51f4cb60-2202-4a54-962c-b5c00e878372")) 
-
-(wire (pts 
-
-(xy 209.55 170.18) 
-
-(xy 210.82 170.18)) (stroke (width 0) (type default)) (uuid "5bf595cc-5e21-45a7-8559-9545dc09ab9d")) 
-
-(wire (pts 
-
-(xy 210.82 170.18) 
-
-(xy 210.82 208.28)) (stroke (width 0) (type default)) (uuid "a9ad3ed3-619d-463d-a37b-73f9c9636bf3")) 
-
-(wire (pts 
-
-(xy 210.82 208.28) 
-
-(xy 175.26 208.28)) (stroke (width 0) (type default)) (uuid "7afab6b0-e04e-4285-933b-72eb16fbb1bf")) 
-
-(wire (pts 
-
-(xy 175.26 218.44) 
-
-(xy 180.34 218.44)) (stroke (width 0) (type default)) (uuid "3ecbd681-0309-414d-9978-f3ce0f3f9af1")) 
-
-(label "RESET_N" (at 182.88 218.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "20416a1f-342f-4d41-be5c-b1c1ae1173a9")) 
-
-(wire (pts 
-
-(xy 175.26 228.6) 
-
-(xy 180.34 228.6)) (stroke (width 0) (type default)) (uuid "23557d7a-0087-4a5a-908e-0953269f4c7d")) 
-
-(wire (pts 
-
-(xy 175.26 238.76) 
-
-(xy 180.34 238.76)) (stroke (width 0) (type default)) (uuid "85f1d911-e40b-48a5-b786-c9f1ed3e831c")) 
-
-(wire (pts 
-
-(xy 209.55 157.48) 
-
-(xy 217.17 157.48)) (stroke (width 0) (type default)) (uuid "e9494ba9-3b33-4bca-9225-14d8a78ae9f6")) 
-
-(wire (pts 
-
-(xy 217.17 157.48) 
-
-(xy 217.17 187.96)) (stroke (width 0) (type default)) (uuid "81a823b7-f50a-4d16-9d20-1a877cd84ffe")) 
-
-(wire (pts 
-
-(xy 217.17 187.96) 
-
-(xy 250.19 187.96)) (stroke (width 0) (type default)) (uuid "20f111c3-5f49-4b58-b0ce-3175dd8a5a2f")) 
-
-(wire (pts 
-
-(xy 250.19 187.96) 
-
-(xy 250.19 137.16)) (stroke (width 0) (type default)) (uuid "ebbcdba5-f914-4b7a-814c-5483312d0e92")) 
-
-(wire (pts 
-
-(xy 250.19 137.16) 
-
-(xy 261.62 137.16)) (stroke (width 0) (type default)) (uuid "ba306fbc-df10-4827-9f45-e4e52a987bb4")) 
-
-(wire (pts 
-
-(xy 261.62 137.16) 
-
-(xy 261.62 110.49)) (stroke (width 0) (type default)) (uuid "2658d77c-f8c2-414f-8069-5c4a67df097b")) 
-
-(wire (pts 
-
-(xy 261.62 110.49) 
-
-(xy 266.7 110.49)) (stroke (width 0) (type default)) (uuid "eaec27c5-615c-4659-b2c9-6a00e89c3631")) 
-
-(wire (pts 
-
-(xy 209.55 147.32) 
-
-(xy 242.57 147.32)) (stroke (width 0) (type default)) (uuid "4a37fe7b-afda-461e-a2d7-d006b87fdcec")) 
-
-(wire (pts 
-
-(xy 242.57 147.32) 
-
-(xy 242.57 185.42)) (stroke (width 0) (type default)) (uuid "50d4e930-1dfe-4a9d-aba7-e1bb184da468")) 
-
-(wire (pts 
-
-(xy 242.57 185.42) 
-
-(xy 264.16 185.42)) (stroke (width 0) (type default)) (uuid "069d9188-8487-4abe-aff6-9a7421d98311")) 
-
-(wire (pts 
-
-(xy 264.16 182.88) 
-
-(xy 264.16 185.42)) (stroke (width 0) (type default)) (uuid "37366bd9-0dbb-4bc4-883c-1ef37a0791ca")) 
-
-(wire (pts 
-
-(xy 264.16 185.42) 
-
-(xy 264.16 194.31)) (stroke (width 0) (type default)) (uuid "9076d0e0-fb3e-4c0d-af95-1b5ebead1950")) 
-
-(wire (pts 
-
-(xy 209.55 144.78) 
-
-(xy 245.11 144.78)) (stroke (width 0) (type default)) (uuid "11eebf26-2493-4312-a122-6bd67a3fc027")) 
-
-(wire (pts 
-
-(xy 245.11 144.78) 
-
-(xy 245.11 171.45)) (stroke (width 0) (type default)) (uuid "2dc5b527-aa6e-425c-b0ec-b76fafac9dd8")) 
-
-(wire (pts 
-
-(xy 245.11 171.45) 
-
-(xy 289.56 171.45)) (stroke (width 0) (type default)) (uuid "6dd681ca-5148-4e90-a609-d97dda7c2406")) 
-
-(wire (pts 
-
-(xy 289.56 171.45) 
-
-(xy 289.56 177.8)) (stroke (width 0) (type default)) (uuid "290d1828-550c-4314-a304-7619f7c05128")) 
-
-(wire (pts 
-
-(xy 289.56 177.8) 
-
-(xy 297.18 177.8)) (stroke (width 0) (type default)) (uuid "24c11f20-20b1-434b-adf6-abbb55c3cce2")) 
-
-(wire (pts 
-
-(xy 297.18 177.8) 
-
-(xy 297.18 190.5)) (stroke (width 0) (type default)) (uuid "0e64ccfb-9240-4f69-a42a-e311dd7e84d4")) 
-
-(wire (pts 
-
-(xy 297.18 190.5) 
-
-(xy 289.56 190.5)) (stroke (width 0) (type default)) (uuid "1a1de093-a240-4df8-ba1a-855645ca0a8d")) 
-
-(wire (pts 
-
-(xy 289.56 190.5) 
-
-(xy 289.56 194.31)) (stroke (width 0) (type default)) (uuid "73ba0692-3061-4c45-b135-accd2f292b8f")) 
-
-(wire (pts 
-
-(xy 264.16 177.8) 
-
-(xy 261.62 177.8)) (stroke (width 0) (type default)) (uuid "79de1142-56b7-4ba9-a9e1-a1ee43bd7a8e")) 
-
-(wire (pts 
-
-(xy 289.56 182.88) 
-
-(xy 292.1 182.88)) (stroke (width 0) (type default)) (uuid "ed2e5198-31a1-4ff1-b4bb-c73bdcf8ff95")) 
-
-(wire (pts 
-
-(xy 292.1 182.88) 
-
-(xy 292.1 185.42)) (stroke (width 0) (type default)) (uuid "181e1d17-10d9-4c02-997e-b340f897007c")) 
-
-(junction (at 264.16 185.42) (diameter 0) (color 0 0 0 0) (uuid "084888ac-f36a-4311-acb3-196c79a2e790")) 
-
-(junction (at 289.56 177.8) (diameter 0) (color 0 0 0 0) (uuid "8e1c5dee-d6eb-42cd-b531-00cbdfdf74df")) 
-
-(junction (at 266.7 110.49) (diameter 0) (color 0 0 0 0) (uuid "e3b82e8b-2c36-48b1-a5b0-f39cbfd9723b")) (sheet_instances (path "/" (page "1"))) (embedded_fonts no) 
-
-(label "XL1" (at 146.05 114.3 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid 7d1cd8cf-64a8-4f1e-89b1-b82bd4c4a109)) 
-
-(label "XL2" (at 146.05 116.84 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid cac0b805-696b-4578-a762-4fc60c6ade83)) 
-
-(label "DEC2" (at 212.09 152.4 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid e0b3903b-32b9-4d2d-bcf7-0b61123cf6a3)) 
-
-(label "DEC3" (at 212.09 149.86 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 91ada394-77ed-4237-a8f9-4b310980bc62)) 
-
-(junction (at 236.22 111.76) (diameter 0) (color 0 0 0 0) (uuid "6473082f-3fa8-4912-aa4c-e83bb4c6aef6")) 
-
-(wire (pts 
-
-(xy 91.44 76.2) 
-
-(xy 91.44 71.12)) (stroke (width 0) (type default)) (uuid 95e9e4ca-25b5-4345-b2d8-fec588722c9f)) 
-
-(wire (pts 
-
-(xy 91.44 71.12) 
-
-(xy 97.79 71.12)) (stroke (width 0) (type default)) (uuid 9a01c902-b003-4f21-bcbe-99248c01b49c)) 
-
-(wire (pts 
-
-(xy 91.44 76.2) 
-
-(xy 91.44 76.2)) (stroke (width 0) (type default)) (uuid e48c8acc-40ec-41a4-9d6b-53f7336b6884)) 
-
-(wire (pts 
-
-(xy 97.79 71.12) 
-
-(xy 97.79 71.12)) (stroke (width 0) (type default)) (uuid 4b19ff7a-990d-498d-b4dc-1d23dcf643d9)) 
-
-(rectangle (start 76.2 58.42) (end 129.54 91.44) (stroke (width 0.1524) (type dash)) (fill (type none)) (uuid 8cc381df-15ce-4521-bae4-1c477519a8c4)) (no_connect (at 146.05 134.62) (uuid c895398c-e86e-4694-bcd2-9628286c44c7)) 
-
-(wire (pts 
-
-(xy 139.7 109.22) 
-
-(xy 146.05 109.22)) (stroke (width 0) (type default)) (uuid 38dbad96-5b29-45fc-b2b7-4937e9f783b2)) 
-
-(wire (pts 
-
-(xy 146.05 109.22) 
-
-(xy 146.05 111.76)) (stroke (width 0) (type default)) (uuid 56bf41f6-4aac-4cfc-9f92-e50940f18bbc)) 
-
-(wire (pts 
-
-(xy 146.05 111.76) 
-
-(xy 146.05 111.76)) (stroke (width 0) (type default)) (uuid dcaa744f-301c-447b-a795-5db49ebcba25)) 
-
-(label "ANT_FEED" (at 283.21 101.6 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid f59ee221-54fc-4a2e-8f55-862f22fd72ae)) 
-
-(wire (pts 
-
-(xy 139.7 109.22) 
-
-(xy 142.24 109.22)) (stroke (width 0) (type default)) (uuid "376c920c-3e70-4f9c-9503-0625d01a6939")) 
-
-(wire (pts 
-
-(xy 142.24 109.22) 
-
-(xy 142.24 111.76)) (stroke (width 0) (type default)) (uuid "6f69b6f8-2992-4a6f-9991-366998e5d2c6")) 
-
-(wire (pts 
-
-(xy 142.24 111.76) 
-
-(xy 146.05 111.76)) (stroke (width 0) (type default)) (uuid "cf319297-562e-472a-ae50-fa1e32b0eb85")) 
-
-(wire (pts 
-
-(xy 132.08 109.22) 
-
-(xy 129.54 109.22)) (stroke (width 0) (type default)) (uuid "0e8f7fb1-00d9-400d-ac72-b3b0c7992fb5")) 
-
-(label "DEC1" (at 142.24 109.22 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc2b0be4-14f6-4478-9564-7628fc25b808")) 
-
-(wire (pts 
-
-(xy 209.55 116.84) 
-
-(xy 219.71 116.84)) (stroke (width 0) (type default)) (uuid "30337d3e-a263-4e6a-b8ee-75b3602e65f1")) 
-
-(wire (pts 
-
-(xy 219.71 116.84) 
-
-(xy 219.71 125.73)) (stroke (width 0) (type default)) (uuid "30337d3e-a263-4e6a-b8ee-75b3602e65f2")) 
-
-(wire (pts 
-
-(xy 219.71 125.73) 
-
-(xy 241.3 125.73)) (stroke (width 0) (type default)) (uuid "30337d3e-a263-4e6a-b8ee-75b3602e65f3")) 
-
-(label "DEC4" (at 212.09 116.84 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "324784b3-3e80-46ab-87e2-56425e08c290")) 
-
-(wire (pts 
-
-(xy 180.34 218.44) 
-
-(xy 182.88 218.44)) (stroke (width 0) (type default)) (uuid "e1189614-20f3-4b99-ac50-559f0453382c")) 
-
-(junction (at 234.95 111.76) (diameter 0) (color 0 0 0 0) (uuid "c8b5024d-830e-4d24-9709-0dd7fd319b8d")) 
-
-(label "SWDIO" (at 175.26 198.12 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 1625cf76-6de2-41b9-9cb7-0a6a5e181e39)) 
-
-(label "SWDCLK" (at 175.26 208.28 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 66eccd32-d3fe-4f24-a1b8-1b953316b8b9)) 
-
-(label "XC1" (at 262.89 185.42 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid 01c0a352-8b25-4a2a-bb33-a98a2e15f545)) 
-
-(label "XC2" (at 271.78 171.45 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid df395297-315f-4060-9891-c09e45532e4c)) 
-
-(symbol (lib_id "lcsc:ANT016008LCS2442MA1") (at 317.5 116.84 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "adbfaf5d-c535-42de-8e5e-583ff12a5a7b") 
-
-(property "Reference" "ANT1" (at 317.5 109.22 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Value" "ANT016008LCS2442MA1" (at 317.5 129.54 0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "lcsc:ANT-SMD_6P-L1.6-W0.8-P1.20-1" (at 317.5 116.84 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2412231058_TDK-ANT016008LCS2442MA1_C76585.pdf" (at 317.5 116.84 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 317.5 116.84 0) (effects (font (size 1.27 1.27)) hide)) (pin "4" (uuid "8b677a71-2b82-4b73-8e7e-40281441c641")) (pin "1" (uuid "634b668e-f24d-474c-b6e5-b46645bfce46")) (pin "2" (uuid "4a51e72e-cd0e-4e5b-9464-31e2348956f1")) (pin "3" (uuid "160e8bd5-f307-4add-ad05-8b0f1982979c")) (pin "5" (uuid "b4dcb7ea-7115-4dbf-bea4-bf2516466476")) (pin "6" (uuid "72b0eb39-f3c3-48c1-bfb4-63e0a1bee5f6")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "ANT1") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "ANT1") (unit 1)))) 
-
-(property "LCSC" "C76585" (at 317.5 116.84 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "MPN" "ANT016008LCS2442MA1" (at 317.5 116.84 0) (effects (font (size 1.27 1.27)) hide))) 
-
-(wire (pts 
-
-(xy 304.8 106.68) 
-
-(xy 304.8 116.84)) (stroke (width 0) (type default)) (uuid bc96baf7-8c11-4923-97f8-9a1d4a26e181)) 
-
-(wire (pts 
-
-(xy 304.8 116.84) 
-
-(xy 307.34 116.84)) (stroke (width 0) (type default)) (uuid 3fedfff7-0c83-49d5-8ce0-63bfde342c71)) (no_connect (at 327.66 114.3) (uuid e7fd3692-dfbb-4866-a401-fd81179470a9)) (no_connect (at 327.66 116.84) (uuid 375ce006-2ffe-4b64-ba1a-45898d78a335)) (no_connect (at 327.66 119.38) (uuid 416804b4-9d0d-47fb-a6d1-273e2541a2b9)) (no_connect (at 327.66 121.92) (uuid c84bcaf3-7863-431f-acb7-2aaae2fa2d45)) (no_connect (at 327.66 124.46) (uuid 434801b7-95e7-4240-acbe-30986aef2182)) (no_connect (at 146.05 137.16) (uuid 21c851bc-f7d2-4f6e-9792-223c0dad5041)) (no_connect (at 146.05 139.7) (uuid 84e1826c-13c8-4769-a73e-2fe04db5a00c)) 
-
-(wire (pts 
-
-(xy 241.3 125.73) 
-
-(xy 241.3 129.54)) (stroke (width 0) (type default)) (uuid "95a6b10f-0072-4b50-8c3d-b7903c61a9b3")) 
-
-(wire (pts 
-
-(xy 209.55 165.1) 
-
-(xy 214.63 165.1)) (stroke (width 0) (type default)) (uuid "8647f5dc-6e48-454f-aab9-74e3e6e9de81")) 
-
-(wire (pts 
-
-(xy 209.55 162.56) 
-
-(xy 214.63 162.56)) (stroke (width 0) (type default)) (uuid "993fedc1-dd2e-4284-a05d-4b09205706b5")) 
-
-(wire (pts 
-
-(xy 213.36 102.87) 
-
-(xy 209.55 102.87)) (stroke (width 0) (type default)) (uuid 3b470f44-932c-428e-a180-0cc9efb06328)) 
-
-(wire (pts 
-
-(xy 209.55 102.87) 
-
-(xy 209.55 109.22)) (stroke (width 0) (type default)) (uuid 23446923-cacc-407b-88e9-5fb3c621e6c4)) 
-
-(junction (at 226.06 111.76) (diameter 0) (color 0 0 0 0) (uuid bd89e8d3-f35e-4677-ac18-42ae8fdc9199)) 
-
-(rectangle (start 99.06 97.79) (end 248.92000000000002 180.34) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid 58177b03-75b6-49d8-93e2-0365015c8edc)) 
-
-(wire (pts 
-
-(xy 226.06 111.76) 
-
-(xy 226.06 107.95)) (stroke (width 0) (type default)) (uuid 55ed2f3b-4abf-4fed-99a1-9f4b0dcb1c8f)) 
-
-(wire (pts 
-
-(xy 109.22 142.24) 
-
-(xy 146.05 142.24)) (stroke (width 0) (type default)) (uuid 388d9272-bdaf-46f2-9e4a-058f2afe9090)) 
-
-(wire (pts 
-
-(xy 109.22 142.24) 
-
-(xy 109.22 142.24)) (stroke (width 0) (type default)) (uuid 7c1e2198-e197-43e4-b551-a8be4e28667e)) 
-
-(wire (pts 
-
-(xy 146.05 142.24) 
-
-(xy 146.05 142.24)) (stroke (width 0) (type default)) (uuid 99dca5f6-2233-48fb-8232-ad8f0abc2c5c)) 
-
-(symbol (lib_id "power:+1V8") (at 109.22 142.24 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "7f90a0f5-34aa-409e-9fc0-d3315d945fde") 
-
-(property "Reference" "#PWR049" (at 112.56 139.7 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "+1V8" (at 109.22 138.43 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9f4d5d57-4595-4a9b-8022-9352685a12c7")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "#PWR049") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR049") (unit 1))))) 
-
-(symbol (lib_id "power:GND") (at 109.22 149.86 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "9d1fbf92-d327-4ab5-a685-266c03d1ada2") 
-
-(property "Reference" "#PWR041" (at 112.56 149.85999999999999 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) 
-
-(property "Value" "GND" (at 109.22 154.0 0.0) (effects (font (size 1.27 1.27)))) 
-
-(property "Footprint" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Datasheet" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) 
-
-(property "Description" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "679738a4-bfdc-4898-9b37-3a1ea6783663")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "#PWR041") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR041") (unit 1))))))
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "a1b2c3d4-2222-4000-8000-000000000002")
+  (paper "A3")
+  (title_block (title "Optical Wellness Data-Logger Pod - MCU & BLE RF"))
+  (lib_symbols (symbol "lcsc:NRF52832-QFAA-R" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (id 0) (at 0 35.56 0) (effects (font (size 1.27 1.27)))) (property "Value" "NRF52832-QFAA-R" (id 1) (at 0 -35.56 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lib:QFN-48_L6.0-W6.0-P0.40-BL-EP3.8" (id 2) (at 0 -38.1 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://lcsc.com/product-detail/RF-Transceiver-ICs_NORDIC_NRF52832-QFAA-R_nRF52832-QFAA-R_C77540.html" (id 3) (at 0 -40.64 0) (effects (font (size 1.27 1.27)) hide)) (property "Manufacturer" "NORDIC" (id 4) (at 0 -43.18 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "NRF52832-QFAA-R" (id 5) (at 0 -45.72 0) (effects (font (size 1.27 1.27)) hide)) (property "LCSC Part" "C77540" (id 6) (at 0 -48.26 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "RF Transceiver ICs" (id 8) (at 0 -50.8 0) (effects (font (size 1.27 1.27)) hide)) (symbol "NRF52832-QFAA-R_0_1" (rectangle (start -29.21 33.02) (end 29.21 -33.02) (stroke (width 0) (type default)) (fill (type background))) (circle (center -27.94 31.75) (radius 0.38) (stroke (width 0) (type default)) (fill (type none))) (pin unspecified line (at -31.75 27.94 0) (length 2.54) (name "DEC1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 25.4 0) (length 2.54) (name "P0.00/XL1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 22.86 0) (length 2.54) (name "P0.01/XL2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 20.32 0) (length 2.54) (name "P0.02/AIN0" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 17.78 0) (length 2.54) (name "P0.03/AIN1" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 15.24 0) (length 2.54) (name "P0.04/AIN2" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 12.7 0) (length 2.54) (name "P0.05/AIN3" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 10.16 0) (length 2.54) (name "P0.06" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 7.62 0) (length 2.54) (name "P0.07" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 5.08 0) (length 2.54) (name "P0.08" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 2.54 0) (length 2.54) (name "P0.09/NFC1" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -0.0 0) (length 2.54) (name "P0.10/NFC2" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -2.54 0) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -5.08 0) (length 2.54) (name "P0.11" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -7.62 0) (length 2.54) (name "P0.12" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -10.16 0) (length 2.54) (name "P0.13" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -12.7 0) (length 2.54) (name "P0.14/TRACE3" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -15.24 0) (length 2.54) (name "P0.15/TRACE2" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -17.78 0) (length 2.54) (name "P0.16/TRACE1" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -20.32 0) (length 2.54) (name "P0.17" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -22.86 0) (length 2.54) (name "P0.18/TRACEDATA[0]/SWO" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -25.4 0) (length 2.54) (name "P0.19" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -27.94 0) (length 2.54) (name "P0.20/TRACECLK" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -31.75 -30.48 0) (length 2.54) (name "P0.21/RESET" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -30.48 180) (length 2.54) (name "SWDCLK" (effects (font (size 1.27 1.27)))) (number "25" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -27.94 180) (length 2.54) (name "SWDIO" (effects (font (size 1.27 1.27)))) (number "26" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -25.4 180) (length 2.54) (name "P0.22" (effects (font (size 1.27 1.27)))) (number "27" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -22.86 180) (length 2.54) (name "P0.23" (effects (font (size 1.27 1.27)))) (number "28" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -20.32 180) (length 2.54) (name "P0.24" (effects (font (size 1.27 1.27)))) (number "29" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -17.78 180) (length 2.54) (name "ANT" (effects (font (size 1.27 1.27)))) (number "30" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -15.24 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "31" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -12.7 180) (length 2.54) (name "DEC2" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -10.16 180) (length 2.54) (name "DEC3" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -7.62 180) (length 2.54) (name "XC1" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -5.08 180) (length 2.54) (name "XC2" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -2.54 180) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 -0.0 180) (length 2.54) (name "P0.25" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 2.54 180) (length 2.54) (name "P0.26" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 5.08 180) (length 2.54) (name "P0.27" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 7.62 180) (length 2.54) (name "P0.28/AIN4" (effects (font (size 1.27 1.27)))) (number "40" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 10.16 180) (length 2.54) (name "P0.29/AIN5" (effects (font (size 1.27 1.27)))) (number "41" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 12.7 180) (length 2.54) (name "P0.30/AIN6" (effects (font (size 1.27 1.27)))) (number "42" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 15.24 180) (length 2.54) (name "P0.31/AIN7" (effects (font (size 1.27 1.27)))) (number "43" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 17.78 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "44" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 20.32 180) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "45" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 22.86 180) (length 2.54) (name "DEC4" (effects (font (size 1.27 1.27)))) (number "46" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 25.4 180) (length 2.54) (name "DCC" (effects (font (size 1.27 1.27)))) (number "47" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 27.94 180) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "48" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 31.75 30.48 180) (length 2.54) (name "EP" (effects (font (size 1.27 1.27)))) (number "49" (effects (font (size 1.27 1.27))))))) (symbol "lcsc:X322532MOB4SI" (pin_names (offset 0.254)) (in_bom yes) (on_board yes) (property "Reference" "X" (id 0) (at 0 7.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "X322532MOB4SI" (id 1) (at 0 -7.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lib:CRYSTAL-SMD_4P-L3.2-W2.5-BL" (id 2) (at 0 -10.16 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://lcsc.com/product-detail/SMD-Crystals_YSX321SL-32MHZ-12PF-10PPM-40-85_C9009.html" (id 3) (at 0 -12.7 0) (effects (font (size 1.27 1.27)) hide)) (property "Manufacturer" "YXC(扬兴晶振)" (id 4) (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "X322532MOB4SI" (id 5) (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide)) (property "LCSC Part" "C9009" (id 6) (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "Crystals" (id 8) (at 0 -22.86 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "YSX321SL 32MHZ 12PF 10PPM -40~+85" (id 9) (at 0 -25.4 0) (effects (font (size 1.27 1.27)) hide)) (symbol "X322532MOB4SI_0_1" (rectangle (start -10.16 5.08) (end 10.16 -5.08) (stroke (width 0) (type default)) (fill (type background))) (polyline (pts (xy -1.27 -1.02) (xy -1.27 1.02)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.76 -1.78) (xy -0.76 -1.78)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 -1.02) (xy 1.27 1.02)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -0.76 -1.78) (xy -0.76 1.78) (xy 0.76 1.78) (xy 0.76 -1.78)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 4.57 2.54) (xy 2.54 2.54) (xy 2.54 -0.0) (xy 1.52 -0.0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -4.57 -2.54) (xy -2.54 -2.54) (xy -2.54 -0.0) (xy -1.52 -0.0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 -1.78) (xy 1.27 1.78)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -1.27 -1.78) (xy -1.27 1.78)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.76 1.78) (xy 0.76 -1.78) (xy -0.76 -1.78) (xy -0.76 1.78) (xy 0.76 1.78)) (stroke (width 0) (type default)) (fill (type background))) (pin unspecified line (at -12.7 2.54 0) (length 2.54) (name "GND" (effects (font (size 0.85 0.85)))) (number "4" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 12.7 -2.54 180) (length 2.54) (name "GND" (effects (font (size 0.85 0.85)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at -12.7 -2.54 0) (length 2.54) (name "OSC1" (effects (font (size 0.85 0.85)))) (number "1" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 12.7 2.54 180) (length 2.54) (name "OSC2" (effects (font (size 0.85 0.85)))) (number "3" (effects (font (size 1.27 1.27))))))) (symbol "Device:C" (pin_numbers (hide yes)) (pin_names (offset 0.254)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "C" (at 0.635 2.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "C" (at 0.635 -2.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 0.9652 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Unpolarized capacitor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "cap capacitor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "C_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "C_0_1" (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "C_1_1" (pin passive line (at 0 3.81 270) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Device:Crystal" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "Y" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "Crystal" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Two pin crystal" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "quartz ceramic resonator oscillator" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Crystal*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Crystal_0_1" (polyline (pts (xy -2.54 0) (xy -1.905 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -1.905 -1.27) (xy -1.905 1.27)) (stroke (width 0.508) (type default)) (fill (type none))) (rectangle (start -1.143 2.54) (end 1.143 -2.54) (stroke (width 0.3048) (type default)) (fill (type none))) (polyline (pts (xy 1.905 -1.27) (xy 1.905 1.27)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy 2.54 0) (xy 1.905 0)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "Crystal_1_1" (pin passive line (at -3.81 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Device:R" (pin_numbers (hide yes)) (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "R" (at 2.032 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "R" (at 0 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at -1.778 0 90) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "R res resistor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "R_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "lcsc:2450AT42A100E" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "U" (id 0) (at 0 10.16 0) (effects (font (size 1.27 1.27)))) (property "Value" "2450AT42A100E" (id 1) (at 0 -10.16 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lib:ANT-SMD_L5.0-W2.0" (id 2) (at 0 -12.7 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.lcsc.com/datasheet/C2917719.pdf" (id 3) (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide)) (property "Manufacturer" "JOHANSON(约翰逊)" (id 4) (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "2450AT42A100E" (id 5) (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide)) (property "LCSC Part" "C2917719" (id 6) (at 0 -22.86 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "Pre-ordered Products" (id 8) (at 0 -25.4 0) (effects (font (size 1.27 1.27)) hide)) (symbol "2450AT42A100E_0_1" (polyline (pts (xy 0.0 1.27) (xy 0.0 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.0 1.27) (xy 0.0 -2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.54 3.81) (xy 0.0 1.27)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.0 1.27) (xy -2.54 3.81)) (stroke (width 0) (type default)) (fill (type none))) (pin unspecified line (at 0.0 5.08 270) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin unspecified line (at 0.0 -5.08 90) (length 2.54) (name "ANT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))))) (symbol "Connector:TestPoint" (pin_numbers (hide yes)) (pin_names (offset 0.762) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "TP" (at 0 6.858 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "TestPoint" (at 0 5.08 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 5.08 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 5.08 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "test point" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "test point tp" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Pin* Test*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "TestPoint_0_1" (circle (center 0 3.302) (radius 0.762) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TestPoint_1_1" (pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "power:GND" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "#PWR" (at 0 -6.35 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "GND_0_1" (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "GND_1_1" (pin power_in line (at 0 0 270) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "power:+1V8" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "#PWR" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+1V8" (at 0 3.556 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \"+1V8\"" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "+1V8_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+1V8_1_1" (pin power_in line (at 0 0 90) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Device:L" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "L" (at -1.27 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "L" (at 1.905 0 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Inductor" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "inductor choke coil reactor magnetic" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "L_0_1" (arc (start 0 2.54) (mid 0.6323 1.905) (end 0 1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 1.27) (mid 0.6323 0.635) (end 0 0) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 0) (mid 0.6323 -0.635) (end 0 -1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 -1.27) (mid 0.6323 -1.905) (end 0 -2.54) (stroke (width 0) (type default)) (fill (type none)))) (symbol "L_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "lcsc:ANT016008LCS2442MA1" (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "ANT" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "ANT016008LCS2442MA1" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "lcsc:ANT-SMD_6P-L1.6-W0.8-P1.20-1" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2412231058_TDK-ANT016008LCS2442MA1_C76585.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "2.442 GHz SMD chip antenna 1.6x0.8x0.4mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "ANT016008LCS2442MA1" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "LCSC" "C76585" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "TDK" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "LCSC Part" "C76585" (at 0 0 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (embedded_fonts no) (symbol "ANT016008LCS2442MA1_1_1" (pin passive line (at -10.16 0.0 0) (length 2.54) (name "FEED" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 2.54 180) (length 2.54) (name "RAD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 0.0 180) (length 2.54) (name "DUMMY1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "DUMMY2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -5.08 180) (length 2.54) (name "DUMMY3" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -7.62 180) (length 2.54) (name "DUMMY4" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) (symbol "ANT016008LCS2442MA1_0_1" (rectangle (start -7.62 5.08) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background))))))
+  (hierarchical_label "VBAT_ADC" (shape input) (at 133.35 119.38 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 3818aadb-f956-43e9-9d1f-038ae375c45c))
+  (hierarchical_label "PPG_INT_N" (shape input) (at 133.35 121.92 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid d111e767-8bfe-4f24-a8f1-cb1103fb2507))
+  (hierarchical_label "ACC_INT1" (shape input) (at 133.35 124.46 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 37a218ef-3199-40ff-8bbc-f8b462448e0f))
+  (hierarchical_label "ACC_INT2" (shape input) (at 133.35 127.0 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid e43fc0e4-00c2-452d-8842-2998fc1f1960))
+  (hierarchical_label "TEMP_ALERT_N" (shape input) (at 133.35 129.54 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid c3b24b27-17c9-4e29-93a5-082ba6be38b3))
+  (hierarchical_label "CHG_STAT_N" (shape input) (at 133.35 132.08 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 6350db1a-c624-40de-b171-0ed18dc09611))
+  (hierarchical_label "I2C1_SCL" (shape output) (at 133.35 144.78 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid adcd5245-b255-4c34-94a1-5f917b9094f9))
+  (hierarchical_label "I2C1_SDA" (shape bidirectional) (at 133.35 147.32 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 6b2d5893-454c-4675-bb0f-a6dd02993c9f))
+  (hierarchical_label "VLED_EN" (shape output) (at 133.35 149.86 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 109f6704-ee62-462a-b1c6-31b120a17e3d))
+  (hierarchical_label "SPI_CLK" (shape output) (at 133.35 152.4 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 567ea6ba-564f-478e-84a8-a64d35f8c822))
+  (hierarchical_label "SPI_MOSI" (shape output) (at 133.35 154.94 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 19ec0f6e-34a2-4e88-a95f-42bf00fd0561))
+  (hierarchical_label "SPI_MISO" (shape input) (at 133.35 157.48 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 7665664d-7959-4edc-970b-ed7fa03bdb3c))
+  (hierarchical_label "FLASH_CS_N" (shape output) (at 133.35 160.02 180.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 319d2b95-0d08-4d95-8d8b-f60e8a128539))
+  (no_connect (at 146.05 162.56) (uuid fc34b489-0c88-412f-a1fa-e0ebe9781706))
+  (no_connect (at 146.05 165.1) (uuid 4f2f9a84-90a6-4182-a822-c15abee8d6b5))
+  (no_connect (at 146.05 167.64000000000001) (uuid f38082ef-83ad-4087-9cf6-ac434e6aba67))
+  (no_connect (at 209.55 160.02) (uuid fb815325-9b97-459b-bb7c-61753ba39880))
+  (no_connect (at 209.55 139.7) (uuid 3d9ea31b-f653-4206-a5c3-523435eaae15))
+  (no_connect (at 209.55 137.16) (uuid 39fe0cf2-c1aa-4825-be9b-e2a0856f0846))
+  (no_connect (at 209.55 134.62) (uuid e8948c3f-a2e7-4575-849a-cc54962cd3a4))
+  (no_connect (at 209.55 132.08) (uuid b303602e-f782-4c6f-ae48-2e681805e77f))
+  (no_connect (at 209.55 129.54) (uuid 77507033-12d3-4c2a-9def-5fb6338b2463))
+  (no_connect (at 209.55 127.0) (uuid b6e05097-18fc-4423-9670-11ac1437429b))
+  (no_connect (at 209.55 124.46000000000001) (uuid 97ed63a8-7c7f-4a14-9ca0-2e0564393c82))
+  (no_connect (at 209.55 121.92) (uuid 89564194-4984-42bc-9fc2-752a3bdc4b24))
+  (no_connect (at 209.55 114.3) (uuid 28565eee-f5e7-4b8d-bf78-499fa39e08ae))
+  (text "LDO mode (DCC NC); 32 MHz CL=12 pF (C9=C10=18 pF); 32.768 kHz CL=12.5 pF (C11=C12=22 pF); SWD pads TP1-TP5" (at 76.2 50.8 0.0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 366487ff-d0b4-4b64-9f2d-d6cbe79232ed))
+  (text "MCU & BLE RF" (at 76.2 45.72 0.0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid 09a34dc7-f105-4419-9836-82f937d66d3b))
+  (symbol (lib_id "lcsc:NRF52832-QFAA-R") (at 177.8 139.7 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "2140aa2b-9292-4e74-bbae-d09dff6d6e9c") (property "Reference" "U1" (at 177.8 175.76 0.0) (effects (font (size 1.27 1.27)))) (property "Value" "NRF52832-QFAA-R" (at 177.8 178.3 0.0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lcsc:QFN-48_L6.0-W6.0-P0.40-BL-EP3.8" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://lcsc.com/product-detail/RF-Transceiver-ICs_NORDIC_NRF52832-QFAA-R_nRF52832-QFAA-R_C77540.html" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "e21ecd36-46f9-40f2-863d-654cc297c791")) (pin "2" (uuid "d454345d-94c9-4d3b-b265-a7024f2555b9")) (pin "3" (uuid "0dc525df-6900-426b-854b-8c9751aebe34")) (pin "4" (uuid "531c6470-7057-4d39-baa5-58c9fdecb73d")) (pin "5" (uuid "90356dd5-9f51-44ba-8f99-aee770626069")) (pin "6" (uuid "549451e8-83f6-46fd-b501-b90fa9fd0c76")) (pin "7" (uuid "9a059452-4885-469b-ba7f-dc38164b69d9")) (pin "8" (uuid "3b29a9c3-749d-4d1d-9bd0-1238f803d3ae")) (pin "9" (uuid "6fc93166-a21f-48c9-9129-3d69f0f8fdec")) (pin "10" (uuid "d57d7fb5-4794-4c74-8268-01347941d000")) (pin "11" (uuid "eda7bc81-55f6-4d61-867c-77ba24d2cc39")) (pin "12" (uuid "3f7c4108-4ccf-42a3-996a-247820ea4f9c")) (pin "13" (uuid "acb68779-6f0d-43cf-b482-0cb46671c22a")) (pin "14" (uuid "506fb4b3-0e78-4dad-a7a0-4dc7fb1b1995")) (pin "15" (uuid "42517c8b-1ea6-46b2-9a50-3448e0fecddd")) (pin "16" (uuid "bdcd41af-8ac7-437e-9678-9d4ad2005533")) (pin "17" (uuid "c2e65800-fc79-4988-b010-a55ff89ce963")) (pin "18" (uuid "e2d2e8b3-88a0-4d2b-aef9-ac507ac1e75a")) (pin "19" (uuid "e6bc1229-b788-4849-a7ed-f3d448145d6c")) (pin "20" (uuid "518dd87e-968f-4187-aad1-44a812060825")) (pin "21" (uuid "d2f98be7-2cb3-4dcd-80ad-4488134ad188")) (pin "22" (uuid "7d40d256-5310-4bb1-9539-4db7dc4177da")) (pin "23" (uuid "c2f0c73a-1c6f-40d5-8add-f397bcbeebe9")) (pin "24" (uuid "fb4ef922-f8ad-497a-802b-0f60e9182f09")) (pin "25" (uuid "9627dc7d-f56d-4753-aabf-0055c200f5b0")) (pin "26" (uuid "2a77f3e4-a38c-4e3d-88e2-1e8cd125f105")) (pin "27" (uuid "ece65394-52ad-431f-9705-c301a62c0511")) (pin "28" (uuid "8433c9dc-c4d3-437b-8feb-c84a47c60574")) (pin "29" (uuid "c4f98028-ac49-4523-b9d5-56d572495b0c")) (pin "30" (uuid "e7e6db12-be42-486c-ae49-20a9acb59ce6")) (pin "31" (uuid "cd392b59-1624-4d05-a231-81d621465748")) (pin "32" (uuid "f4848ed5-4158-41ed-a3ab-88e1bf5a5663")) (pin "33" (uuid "4c7032e4-06dc-458b-9126-b148ef43d5c3")) (pin "34" (uuid "7137203d-16ca-48ea-8886-67b8656e2f74")) (pin "35" (uuid "27ac13db-2e66-45b3-9f0c-04f63aed1495")) (pin "36" (uuid "72345da8-5a79-430d-a816-30189ba99b08")) (pin "37" (uuid "0b7d42f3-8abe-4eff-84fe-5f698a0393c3")) (pin "38" (uuid "326c75cc-d294-4f86-b2a2-35e27b1e8e2f")) (pin "39" (uuid "9e57e4d9-334f-47fc-9e1c-186d6f6b6b9d")) (pin "40" (uuid "8accf51d-f8e2-4e7f-bff0-8e6b1cf2caed")) (pin "41" (uuid "d6dccb6a-85f5-46c9-abd2-c1eb771bd3e2")) (pin "42" (uuid "76e55cc7-02f5-4979-92c9-1bc30cdb38d0")) (pin "43" (uuid "280f1e08-17b9-448e-bf0c-5e6aecd1e9b8")) (pin "44" (uuid "89638560-230a-4305-acb4-f38d9e134457")) (pin "45" (uuid "86c3969e-725c-4c2f-943f-8f33136106e0")) (pin "46" (uuid "eb607e70-b874-4cca-ad0a-6808d4951424")) (pin "47" (uuid "a31e7046-f20f-4d64-a93c-b82ef2ae2ff6")) (pin "48" (uuid "32d30e59-bc70-4c19-bcd2-ebf7f7be56e8")) (pin "49" (uuid "de2debb3-a7b8-4fa2-a5ba-287ae77f321d")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "U1") (unit 1)))) (property "LCSC" "C77540" (at 177.8 139.7 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "lcsc:X322532MOB4SI") (at 266.7 144.78 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "eaae4cad-bf58-4200-813f-a09c53eeda20") (property "Reference" "Y1" (at 266.7 152.4 0) (effects (font (size 1.27 1.27)))) (property "Value" "32MHz 12pF" (at 266.7 154.94 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL" (at 266.7 144.78 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://lcsc.com/product-detail/SMD-Crystals_YSX321SL-32MHZ-12PF-10PPM-40-85_C9009.html" (at 266.7 144.78 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "YSX321SL 32MHZ 12PF 10PPM -40~+85" (at 266.7 144.78 0) (effects (font (size 1.27 1.27)) hide)) (pin "4" (uuid "640c3fd8-9657-4dba-88f0-dce6717804f4")) (pin "2" (uuid "3017b38b-ae0b-4ee5-abaa-98f7498eead2")) (pin "1" (uuid "d012fb08-83d1-49b3-9807-391fe68e5296")) (pin "3" (uuid "ce5e6e51-3ea6-4d58-8780-cf7d3064f35c")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "Y1") (unit 1)))) (property "LCSC" "C9009" (at 266.7 144.78 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 242.57 151.13 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "745432d6-0da6-4a5e-9fb8-26d890eecaac") (property "Reference" "C9" (at 245.11 149.86 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "18pF" (at 245.11 152.4 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 242.57 151.13 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 242.57 151.13 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 242.57 151.13 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "7ba8268a-a921-483c-8ad3-ee4a5a4e467a")) (pin "2" (uuid "a98d226a-f1b7-4514-b5cf-4f4dcecd3240")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C9") (unit 1)))) (property "LCSC" "C1549" (at 242.57 151.13 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 287.02 151.13 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a83fa7ea-3b01-4510-8591-9ff03334108a") (property "Reference" "C10" (at 289.56 149.86 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "18pF" (at 289.56 152.4 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 287.02 151.13 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 287.02 151.13 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 287.02 151.13 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "2bb94c22-42f0-4a29-a8f5-17cbd91584da")) (pin "2" (uuid "08bf4aac-b16d-47b4-84cc-9facbe1aa9c1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C10") (unit 1)))) (property "LCSC" "C1549" (at 287.02 151.13 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:Crystal") (at 101.6 71.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c20038e5-7290-4707-afd3-c19bd9d1451d") (property "Reference" "Y2" (at 101.6 67.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "32.768kHz 12.5pF" (at 101.6 74.93 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "15109d23-3355-4020-94e7-79d996cafd3b")) (pin "2" (uuid "828e0b27-1155-414c-9f37-b31044a86953")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "Y2") (unit 1)))) (property "LCSC" "C32346" (at 101.6 71.12 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 88.9 80.01 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "9c68c7af-ac2b-4038-9454-8d443e275f0e") (property "Reference" "C11" (at 86.36 78.74 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "22pF" (at 86.36 81.28 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 88.9 80.01 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 88.9 80.01 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 88.9 80.01 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "c6f301a4-e819-4141-ac5a-a8fcf04ac4c3")) (pin "2" (uuid "6f26a774-d898-4b79-8165-3779ef9d01dd")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C11") (unit 1)))) (property "LCSC" "C1555" (at 88.9 80.01 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 114.3 80.01 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ce352253-11f6-45d2-8422-786dc3b37f52") (property "Reference" "C12" (at 116.84 78.74 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "22pF" (at 116.84 81.28 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 114.3 80.01 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 114.3 80.01 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 114.3 80.01 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "1c52109b-e21a-4768-94c4-6512da3387e7")) (pin "2" (uuid "6c7fbeb1-11bb-490c-aefe-96fd308d42e4")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C12") (unit 1)))) (property "LCSC" "C1555" (at 114.3 80.01 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 109.22 146.05 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "02af9743-4fc8-465d-8b03-c9b64d0ef854") (property "Reference" "C13" (at 106.68 144.78 0.0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "100nF" (at 106.68 147.32 0.0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9fe162f4-cb7d-45f9-bd32-a32ffe0418e0")) (pin "2" (uuid "f866dd7e-8083-40b2-9740-d9411f3939a4")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C13") (unit 1)))) (property "LCSC" "C1525" (at 109.22 146.05 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 226.06 133.35 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "304f0012-c5f4-4208-a3f0-50c3dda2abf4") (property "Reference" "C14" (at 228.6 132.08 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 228.6 134.62 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 133.35 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 226.06 133.35 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 226.06 133.35 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "730878b5-292f-4a15-a270-18034e39fa69")) (pin "2" (uuid "3e848823-c85e-4078-8a5f-b38f915f8ec1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C14") (unit 1)))) (property "LCSC" "C1525" (at 226.06 133.35 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 231.14 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "73bfd21f-6b14-408f-ad33-df2e7cb41ebd") (property "Reference" "C15" (at 233.68 114.3 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 233.68 116.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 228.6 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 228.6 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 228.6 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "72de388f-d60f-48ad-8290-248419f61d1c")) (pin "2" (uuid "bbb127d3-d457-4e8c-84a2-3d31bee6bbdc")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C15") (unit 1)))) (property "LCSC" "C1525" (at 228.6 115.57 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 243.84 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6ef32747-7f3b-46c9-89af-e2edfe0b891c") (property "Reference" "C16" (at 246.38 114.3 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4.7uF" (at 246.38 116.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 245.11 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 245.11 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 245.11 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9f6891e8-2da0-430e-b4e1-273e69c5a709")) (pin "2" (uuid "ee9de83f-97ae-4b0d-84ab-e4c7a562c654")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C16") (unit 1)))) (property "LCSC" "C23733" (at 245.11 115.57 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 134.62 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "71c7732b-72ca-4840-81fd-8ff7d56887a0") (property "Reference" "C17" (at 137.16 102.87 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 137.16 105.41 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 134.62 99.06 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 134.62 99.06 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 134.62 99.06 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "39b4624a-4c50-45ba-af17-e9a2f758760b")) (pin "2" (uuid "12349625-4792-4e09-a84c-df41728def65")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C17") (unit 1)))) (property "LCSC" "C1525" (at 134.62 99.06 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 281.94 120.65 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "4dc84e49-f6fa-4c0f-83c9-2d70b82f55cd") (property "Reference" "C18" (at 284.48 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 284.48 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 271.78 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 271.78 115.57 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 271.78 115.57 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "85d663ef-f154-4d4c-b8c0-d8ee0e8d26e2")) (pin "2" (uuid "bde5a646-2fd6-4daf-b2b1-cfda2a56350b")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C18") (unit 1)))) (property "LCSC" "C1525" (at 271.78 115.57 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 264.16 120.65 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "86a3c9eb-2c84-43d6-b330-a58cc56150b9") (property "Reference" "C19" (at 266.7 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100pF" (at 266.7 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 254 120.65 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 254 120.65 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 254 120.65 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "57881893-4eee-4376-9dcb-3eadeb843254")) (pin "2" (uuid "4531e42f-31e0-4dfb-a41f-565823017455")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C19") (unit 1)))) (property "LCSC" "C1546" (at 254 120.65 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "0402CG101J500NT" (at 254 120.65 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 220.98 120.65 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "92f8f199-00f6-4eca-99d3-36ab619b5c7a") (property "Reference" "C20" (at 223.52 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1uF" (at 223.52 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 228.6 102.87 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 228.6 102.87 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 228.6 102.87 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "366af240-cc40-416d-81a5-e780dae1109e")) (pin "2" (uuid "4d1fd25b-33f1-47d6-ba95-2aba4e876446")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C20") (unit 1)))) (property "LCSC" "C52923" (at 228.6 102.87 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 226.06 161.29 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a5574e4c-1003-446d-88d7-fb168160f666") (property "Reference" "C21" (at 228.6 160.02 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "0.8pF" (at 228.6 162.56 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 226.06 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 226.06 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 226.06 161.29 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "cd15290b-57dd-4549-a9c5-fa7721e466d4")) (pin "2" (uuid "27567157-8b20-4ef0-b12b-1cffc1a28186")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C21") (unit 1)))) (property "LCSC" "C88902" (at 226.06 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "GJM1555C1HR80WB01D" (at 226.06 161.29 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Device:C") (at 246.38 176.53 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "854b7733-f691-4486-8bbd-3d0f515ebd41") (property "Reference" "C22" (at 243.84 175.26 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "DNP (0.8pF)" (at 243.84 177.8 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 246.38 176.53 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 246.38 176.53 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 246.38 176.53 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "830bb952-2fdc-4df7-bd6f-22ddb5f36ffd")) (pin "2" (uuid "31529c21-67ff-45ae-9e2c-99d3d09edc99")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "C22") (unit 1)))) (property "LCSC" "C88902" (at 246.38 176.53 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "GJM1555C1HR80WB01D" (at 246.38 176.53 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Connector:TestPoint") (at 175.26 210.82 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "776aade5-0257-414c-ad1a-8a08fa04ba18") (property "Reference" "TP1" (at 178.6 206.25 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SWDIO" (at 163.83 210.82 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 210.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 175.26 210.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 175.26 210.82 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5bc9e67b-0098-40c5-9baa-3b32f02eedda")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP1") (unit 1)))) (property "exclude_from_bom" "yes" (at 175.26 210.82 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Connector:TestPoint") (at 175.26 220.98 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "07fa9d09-524c-48d7-b9df-5d1a5812047e") (property "Reference" "TP2" (at 178.6 216.41 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SWDCLK" (at 168.91 220.98 0.0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 220.98 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 175.26 220.98 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 175.26 220.98 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5fadaa48-2bda-442f-b4f8-1b74b7955bfb")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP2") (unit 1)))) (property "exclude_from_bom" "yes" (at 175.26 220.98 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Connector:TestPoint") (at 175.26 231.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "bfa47f42-35dd-4bf8-961a-9c24c660af1d") (property "Reference" "TP3" (at 178.6 226.57 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "RESET_N" (at 167.64 231.14 0.0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 231.14 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 175.26 231.14 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 175.26 231.14 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "40e213b8-8f0e-4bcb-8368-0e1a65b34622")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP3") (unit 1)))) (property "exclude_from_bom" "yes" (at 175.26 231.14 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Connector:TestPoint") (at 175.26 241.3 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "910dc6e5-1153-460f-9ec0-a885e323b540") (property "Reference" "TP4" (at 178.6 236.73 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "+1V8" (at 168.91 241.3 0.0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 241.3 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 175.26 241.3 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 175.26 241.3 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "bea42c16-4050-4477-8c3c-a762d9a2ddb2")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP4") (unit 1)))) (property "exclude_from_bom" "yes" (at 175.26 241.3 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "Connector:TestPoint") (at 175.26 251.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "facae4a0-9b9e-4ba4-a367-67209a1b0894") (property "Reference" "TP5" (at 178.6 246.89 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "GND" (at 178.6 249.43 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 175.26 251.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 175.26 251.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 175.26 251.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5e1e7c3d-693f-4022-801f-d9c1f9880e68")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "TP5") (unit 1)))) (property "exclude_from_bom" "yes" (at 175.26 251.46 0) (effects (font (size 1.27 1.27)) hide)))
+  (symbol (lib_id "power:+1V8") (at 180.34 241.3 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "ecd71d14-d810-473e-86bc-e014cf7798a6") (property "Reference" "#PWR052" (at 183.68 238.76 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "+1V8" (at 183.68 241.3 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 180.34 241.3 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 180.34 241.3 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 180.34 241.3 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "2b9348f6-86cb-413a-ae64-b05bf992f74f")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR052") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 180.34 251.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "76bfa4da-a19e-41d3-a74a-96cd3fc724bb") (property "Reference" "#PWR056" (at 183.68 251.46 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "GND" (at 183.68 254 0.0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 180.34 251.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 180.34 251.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 180.34 251.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "0aadcafb-0820-4a3c-8de5-37ce916a6716")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR056") (unit 1)))))
+  (symbol (lib_id "Device:L") (at 236.22 161.29 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "68230164-a84d-4c6c-b0fd-422455c6f3a5") (property "Reference" "L3" (at 238.76 160.02 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "3.9nH" (at 238.76 162.56 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Inductor_SMD:L_0402_1005Metric" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "73c0d90b-cca6-42a3-a16d-7da8bc17f2bf")) (pin "2" (uuid "fdd6feca-28fd-44b8-86d7-11d9f085da97")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "L3") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "L3") (unit 1)))) (property "LCSC" "C76775" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "MLG1005S3N9BT000" (at 236.22 161.29 0) (effects (font (size 1.27 1.27)) hide)))
+  (wire (pts (xy 146.05 119.38) (xy 133.35 119.38)) (stroke (width 0) (type default)) (uuid "5d20662e-6119-49e5-b40f-297d0fd6f54c"))
+  (wire (pts (xy 146.05 121.92) (xy 133.35 121.92)) (stroke (width 0) (type default)) (uuid "8faaa1d9-47de-4110-ac18-f24fc4dea0d7"))
+  (wire (pts (xy 146.05 124.46) (xy 133.35 124.46)) (stroke (width 0) (type default)) (uuid "247ade45-438c-4a9c-abd1-939417b8d985"))
+  (wire (pts (xy 146.05 127.0) (xy 133.35 127.0)) (stroke (width 0) (type default)) (uuid "6f41f92e-9664-409d-b310-617a551debd2"))
+  (wire (pts (xy 146.05 129.54) (xy 133.35 129.54)) (stroke (width 0) (type default)) (uuid "34d5f6b4-ae71-4c54-96f4-0ddf4613557c"))
+  (wire (pts (xy 146.05 132.08) (xy 133.35 132.08)) (stroke (width 0) (type default)) (uuid "159a49d9-9682-4da6-bff9-3510a7136f1b"))
+  (wire (pts (xy 146.05 144.78) (xy 133.35 144.78)) (stroke (width 0) (type default)) (uuid "a13d258e-edad-432d-ac4d-3ab0b690282c"))
+  (wire (pts (xy 146.05 147.32) (xy 133.35 147.32)) (stroke (width 0) (type default)) (uuid "0a334f5e-8d13-4dd9-a2d4-b825bb2f4129"))
+  (wire (pts (xy 146.05 149.86) (xy 133.35 149.86)) (stroke (width 0) (type default)) (uuid "a9b8a2fa-931a-429f-aba0-c25698853769"))
+  (wire (pts (xy 146.05 152.4) (xy 133.35 152.4)) (stroke (width 0) (type default)) (uuid "28d973ba-0bc0-498e-984f-4829cc8f0e50"))
+  (wire (pts (xy 146.05 154.94) (xy 133.35 154.94)) (stroke (width 0) (type default)) (uuid "c2fb4dfb-46f2-4097-b919-551f95bb6bd0"))
+  (wire (pts (xy 146.05 157.48) (xy 133.35 157.48)) (stroke (width 0) (type default)) (uuid "17954119-682f-455d-8d34-3756d0b17883"))
+  (wire (pts (xy 146.05 160.02) (xy 133.35 160.02)) (stroke (width 0) (type default)) (uuid "6064b507-611e-4601-b353-cc58a08bd74d"))
+  (wire (pts (xy 146.05 170.18) (xy 133.35 170.18)) (stroke (width 0) (type default)) (uuid "9cde1d45-0e69-450a-b328-1b221b0be35c"))
+  (label "RESET_N" (at 133.35 170.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f92933a7-ae12-4389-82dc-7e111e0e133e"))
+  (text "1. 32.768 KHZ RTC CRYSTAL" (exclude_from_sim no) (at 76.2 55.88 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "bc503793-8135-4f12-8819-99e1fd79991f"))
+  (text "2. NRF52832 BLE SOC & DECOUPLING" (exclude_from_sim no) (at 152.4 95.25 0.0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "ee552ced-bd45-4c05-b256-8182e0bde19f"))
+  (text "3. 32 MHZ HFXO CRYSTAL" (exclude_from_sim no) (at 250.19 133.35 0.0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "53309ebb-f7d6-44b9-9625-345f6eb54a5b"))
+  (text "4. 2.4 GHZ RF MATCH & ANTENNA" (exclude_from_sim no) (at 218.44 189.23 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "5d170bc0-abc2-48c3-baa3-e65de28f5533"))
+  (rectangle (start 152.4 200.66) (end 205.74 261.62) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "178abfd8-31d2-4b9b-8c50-82e6dbda4b1f"))
+  (text "5. SWD DEBUG PADS" (exclude_from_sim no) (at 152.4 198.12 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left bottom)) (uuid "518ae463-c33b-4b33-9cdc-4ba8d3ba3d30"))
+  (wire (pts (xy 175.26 231.14) (xy 180.34 231.14)) (stroke (width 0) (type default)) (uuid "3ecbd681-0309-414d-9978-f3ce0f3f9af1"))
+  (label "RESET_N" (at 182.88 231.14 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "20416a1f-342f-4d41-be5c-b1c1ae1173a9"))
+  (wire (pts (xy 175.26 241.3) (xy 180.34 241.3)) (stroke (width 0) (type default)) (uuid "23557d7a-0087-4a5a-908e-0953269f4c7d"))
+  (wire (pts (xy 175.26 251.46) (xy 180.34 251.46)) (stroke (width 0) (type default)) (uuid "85f1d911-e40b-48a5-b786-c9f1ed3e831c"))
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+  (rectangle (start 76.2 58.42) (end 134.62 91.44) (stroke (width 0.1524) (type dash)) (fill (type none)) (uuid 8cc381df-15ce-4521-bae4-1c477519a8c4))
+  (no_connect (at 146.05 134.62) (uuid c895398c-e86e-4694-bcd2-9628286c44c7))
+  (wire (pts (xy 180.34 231.14) (xy 182.88 231.14)) (stroke (width 0) (type default)) (uuid "e1189614-20f3-4b99-ac50-559f0453382c"))
+  (label "SWDIO" (at 175.26 210.82 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 1625cf76-6de2-41b9-9cb7-0a6a5e181e39))
+  (label "SWDCLK" (at 175.26 220.98 0.0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 66eccd32-d3fe-4f24-a1b8-1b953316b8b9))
+  (symbol (lib_id "lcsc:ANT016008LCS2442MA1") (at 261.62 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "adbfaf5d-c535-42de-8e5e-583ff12a5a7b") (property "Reference" "ANT1" (at 261.62 165.1 0) (effects (font (size 1.27 1.27)))) (property "Value" "ANT016008LCS2442MA1" (at 261.62 185.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "lcsc:ANT-SMD_6P-L1.6-W0.8-P1.20-1" (at 261.62 172.72 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2412231058_TDK-ANT016008LCS2442MA1_C76585.pdf" (at 261.62 172.72 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 261.62 172.72 0) (effects (font (size 1.27 1.27)) hide)) (pin "4" (uuid "8b677a71-2b82-4b73-8e7e-40281441c641")) (pin "1" (uuid "634b668e-f24d-474c-b6e5-b46645bfce46")) (pin "2" (uuid "4a51e72e-cd0e-4e5b-9464-31e2348956f1")) (pin "3" (uuid "160e8bd5-f307-4add-ad05-8b0f1982979c")) (pin "5" (uuid "b4dcb7ea-7115-4dbf-bea4-bf2516466476")) (pin "6" (uuid "72b0eb39-f3c3-48c1-bfb4-63e0a1bee5f6")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "ANT1") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "ANT1") (unit 1)))) (property "LCSC" "C76585" (at 261.62 172.72 0) (effects (font (size 1.27 1.27)) hide)) (property "MPN" "ANT016008LCS2442MA1" (at 261.62 172.72 0) (effects (font (size 1.27 1.27)) hide)))
+  (no_connect (at 146.05 137.16) (uuid 21c851bc-f7d2-4f6e-9792-223c0dad5041))
+  (no_connect (at 146.05 139.7) (uuid 84e1826c-13c8-4769-a73e-2fe04db5a00c))
+  (rectangle (start 99.06 97.79) (end 299.72 191.77) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid 58177b03-75b6-49d8-93e2-0365015c8edc))
+  (wire (pts (xy 109.22 142.24) (xy 146.05 142.24)) (stroke (width 0) (type default)) (uuid 388d9272-bdaf-46f2-9e4a-058f2afe9090))
+  (wire (pts (xy 109.22 142.24) (xy 109.22 142.24)) (stroke (width 0) (type default)) (uuid 7c1e2198-e197-43e4-b551-a8be4e28667e))
+  (wire (pts (xy 146.05 142.24) (xy 146.05 142.24)) (stroke (width 0) (type default)) (uuid 99dca5f6-2233-48fb-8232-ad8f0abc2c5c))
+  (symbol (lib_id "power:+1V8") (at 109.22 142.24 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "7f90a0f5-34aa-409e-9fc0-d3315d945fde") (property "Reference" "#PWR049" (at 112.56 139.7 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "+1V8" (at 109.22 138.43 0.0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 109.22 142.24 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "9f4d5d57-4595-4a9b-8022-9352685a12c7")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "#PWR049") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR049") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 109.22 149.86 0.0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "9d1fbf92-d327-4ab5-a685-266c03d1ada2") (property "Reference" "#PWR041" (at 112.56 149.85999999999999 0.0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "GND" (at 109.22 154.0 0.0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 109.22 149.86 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "679738a4-bfdc-4898-9b37-3a1ea6783663")) (instances (project "blank_project" (path "/a1b2c3d4-2222-4000-8000-000000000002" (reference "#PWR041") (unit 1))) (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR041") (unit 1)))))
+  (wire (pts (xy 97.79 71.12) (xy 88.9 71.12)) (stroke (width 0) (type default)) (uuid "35ba1dca-227b-4f4f-86b4-0f9154214faf"))
+  (wire (pts (xy 88.9 71.12) (xy 88.9 76.2)) (stroke (width 0) (type default)) (uuid "c56d9198-666d-4af5-ab4b-62c78a1576c3"))
+  (symbol (lib_id "power:GND") (at 88.9 83.82 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "46219163-2579-4998-b6b7-a699a332cd43") (property "Reference" "#PWR401" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 88.9 87.63 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "e2899caa-d9cf-4113-8e35-cadd6032a2b1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR401") (unit 1)))))
+  (wire (pts (xy 105.41 71.12) (xy 114.3 71.12)) (stroke (width 0) (type default)) (uuid "cf117bf8-83e9-41f9-9661-f24a1aa49aac"))
+  (wire (pts (xy 114.3 71.12) (xy 114.3 76.2)) (stroke (width 0) (type default)) (uuid "129b5a50-7411-45ca-a305-0dbd1813f5cb"))
+  (symbol (lib_id "power:GND") (at 114.3 83.82 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7e394bcd-e875-48d6-b265-f434d113b74b") (property "Reference" "#PWR402" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 114.3 87.63 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "6b5dbb18-2563-42fb-be19-17363ccfe578")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR402") (unit 1)))))
+  (junction (at 88.9 71.12) (diameter 0) (color 0 0 0 0) (uuid "fc0dd47e-10a7-4350-9849-31cc568e5ed8"))
+  (junction (at 114.3 71.12) (diameter 0) (color 0 0 0 0) (uuid "f82d659d-ca99-4fc4-b486-2ac4c0c7d52b"))
+  (wire (pts (xy 88.9 71.12) (xy 88.9 63.5)) (stroke (width 0) (type default)) (uuid "0ac68736-68a2-471e-80c0-c87f06230d09"))
+  (wire (pts (xy 88.9 63.5) (xy 129.54 63.5)) (stroke (width 0) (type default)) (uuid "ea5b3dfe-fe31-44fb-9dc7-01acbb6189aa"))
+  (wire (pts (xy 129.54 63.5) (xy 129.54 114.3)) (stroke (width 0) (type default)) (uuid "37322431-2b00-4c6d-8047-22b643060645"))
+  (wire (pts (xy 129.54 114.3) (xy 146.05 114.3)) (stroke (width 0) (type default)) (uuid "4bad71c9-6eea-4751-bdb0-42f67698a588"))
+  (wire (pts (xy 114.3 71.12) (xy 124.46 71.12)) (stroke (width 0) (type default)) (uuid "3002f2b8-0e2e-4903-b04c-545333c137e1"))
+  (wire (pts (xy 124.46 71.12) (xy 124.46 116.84)) (stroke (width 0) (type default)) (uuid "eef383d2-9a90-4931-bc2a-aa121a0be2d3"))
+  (wire (pts (xy 124.46 116.84) (xy 146.05 116.84)) (stroke (width 0) (type default)) (uuid "e5b4dc36-db69-4777-99b2-591db34b7afc"))
+  (label "XL1" (at 140.97 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4992ca12-72ba-48b6-bc08-7c7b5c906e6e"))
+  (label "XL2" (at 140.97 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "625e3baa-2bc2-4649-99ed-10b4b1b2eb7a"))
+  (wire (pts (xy 146.05 111.76) (xy 144.78 111.76)) (stroke (width 0) (type default)) (uuid "af6dd761-9a81-4893-a40e-1641dec1af83"))
+  (wire (pts (xy 144.78 111.76) (xy 144.78 100.33)) (stroke (width 0) (type default)) (uuid "d28f96c9-d7b0-483d-9590-2396952d21a0"))
+  (wire (pts (xy 144.78 100.33) (xy 134.62 100.33)) (stroke (width 0) (type default)) (uuid "8f1ba7ea-79bb-4925-a111-5d73944d5ccf"))
+  (label "DEC1" (at 137.16 100.33 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "65e074a0-3167-4549-830a-40d6277d568a"))
+  (symbol (lib_id "power:GND") (at 134.62 107.95 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "2b11d1ce-fc92-4d0f-a2f8-14b5eb3b8ac4") (property "Reference" "#PWR403" (at 134.62 107.95 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 136.525 109.855 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 134.62 107.95 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 134.62 107.95 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 134.62 107.95 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "f075ccb7-3d3b-4a22-961b-e2b05017d012")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR403") (unit 1)))))
+  (wire (pts (xy 209.55 109.22) (xy 209.55 102.87)) (stroke (width 0) (type default)) (uuid "2344fcc4-f10f-488c-a6bd-cb425c7d6333"))
+  (wire (pts (xy 209.55 102.87) (xy 213.36 102.87)) (stroke (width 0) (type default)) (uuid "73d6197b-0ca2-42a5-abc5-1d0d2d3050a2"))
+  (symbol (lib_id "power:GND") (at 213.36 102.87 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "98d74518-d452-4076-922d-7bba606086ca") (property "Reference" "#PWR404" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 213.36 106.68 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 213.36 102.87 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "126c2dbd-6d26-4f87-830a-1b905d751c7b")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR404") (unit 1)))))
+  (wire (pts (xy 209.55 111.76) (xy 254 111.76)) (stroke (width 0) (type default)) (uuid "60713285-7205-4e94-9f5f-11941279a81c"))
+  (hierarchical_label "+1V8" (shape input) (at 254 111.76 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f75048d2-c23c-49d3-83c4-5a8a1775fa83"))
+  (junction (at 231.14 111.76) (diameter 0) (color 0 0 0 0) (uuid "a51b23d8-4f4f-4852-867e-64b25a0d7f86"))
+  (junction (at 243.84 111.76) (diameter 0) (color 0 0 0 0) (uuid "a3c346bd-b5e5-49d5-abb2-d2e103907883"))
+  (symbol (lib_id "power:GND") (at 231.14 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1b469d0f-a428-45ad-b2cc-11b56e9ad7e9") (property "Reference" "#PWR405" (at 231.14 119.38 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 231.14 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 231.14 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 231.14 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 231.14 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "6657292a-a63a-4b57-a8e5-ff4e8901857a")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR405") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 243.84 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e93d1f1a-24d3-466a-8441-5b2156838083") (property "Reference" "#PWR406" (at 243.84 119.38 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 243.84 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 243.84 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 243.84 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "e2f950e2-13a5-47ca-b0b4-4317c42e8f2a")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR406") (unit 1)))))
+  (wire (pts (xy 231.14 111.76) (xy 231.14 107.95)) (stroke (width 0) (type default)) (uuid "3cd71ef4-84bf-4ab3-ab39-5a9b38505696"))
+  (symbol (lib_id "power:+1V8") (at 231.14 107.95 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "65d71b84-7d7a-4a92-9165-bed82ab601a8") (property "Reference" "#PWR407" (at 231.14 107.95 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "+1V8" (at 231.14 104.14 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 231.14 107.95 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 231.14 107.95 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 231.14 107.95 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "f2cdd04e-d769-48bf-a6cf-55655a2c21ab")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR407") (unit 1)))))
+  (wire (pts (xy 209.55 116.84) (xy 220.98 116.84)) (stroke (width 0) (type default)) (uuid "c9b99c63-f208-4f66-9096-dbb6b1667158"))
+  (label "DEC4" (at 211.455 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f1a254b2-3d6d-4dda-8cae-30d1570eb581"))
+  (symbol (lib_id "power:GND") (at 220.98 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e88ed952-bac1-4481-a579-27a9d7a7dd38") (property "Reference" "#PWR408" (at 220.98 124.46 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 219.075 126.365 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 220.98 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 220.98 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 220.98 124.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5d3d46e1-9a1a-4ed7-a9d1-2ebc8657919c")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR408") (unit 1)))))
+  (wire (pts (xy 209.55 119.38) (xy 214.63 119.38)) (stroke (width 0) (type default)) (uuid "f067bbe7-eec2-4843-b5fd-6dcfce5199cc"))
+  (symbol (lib_id "power:GND") (at 214.63 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f30b1e25-8a80-4c64-854f-24ea7fd82eb3") (property "Reference" "#PWR409" (at 214.63 119.38 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 214.63 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 214.63 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 214.63 119.38 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 214.63 119.38 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "ebc79e8b-bfe6-4cfa-bf82-eb57e8777cf7")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR409") (unit 1)))))
+  (wire (pts (xy 209.55 142.24) (xy 213.36 142.24)) (stroke (width 0) (type default)) (uuid "a7f4cccb-0a5a-41cd-a2f0-f23b0e22e485"))
+  (wire (pts (xy 213.36 142.24) (xy 213.36 129.54)) (stroke (width 0) (type default)) (uuid "0f829fd8-6f05-4dfb-a6f2-df0f8c63da83"))
+  (wire (pts (xy 213.36 129.54) (xy 226.06 129.54)) (stroke (width 0) (type default)) (uuid "39a83bb5-c711-40c7-957b-15bc9a228a2e"))
+  (symbol (lib_id "power:+1V8") (at 226.06 129.54 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b5715719-3d2a-4af5-9407-38d75cd3c084") (property "Reference" "#PWR410" (at 226.06 129.54 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "+1V8" (at 226.06 125.73 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 226.06 129.54 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 226.06 129.54 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 226.06 129.54 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "a52b93ac-5b23-40a7-8b58-af5a2296fdc8")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR410") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 226.06 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "434a1267-863b-4e0e-a874-78e91f1908a3") (property "Reference" "#PWR411" (at 226.06 137.16 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 227.965 139.065 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 226.06 137.16 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 226.06 137.16 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 226.06 137.16 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "5aa7acc7-755c-4caa-87d1-39f188006f3f")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR411") (unit 1)))))
+  (wire (pts (xy 209.55 147.32) (xy 254 147.32)) (stroke (width 0) (type default)) (uuid "710728f5-3a41-4edc-b2de-08392b8df625"))
+  (label "XC1" (at 232.41 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dad91746-822d-4942-a3f1-9061ac39ba79"))
+  (wire (pts (xy 209.55 144.78) (xy 247.65 144.78)) (stroke (width 0) (type default)) (uuid "7766a284-92f6-4628-8ce7-62d7142e5232"))
+  (wire (pts (xy 247.65 144.78) (xy 247.65 137.16)) (stroke (width 0) (type default)) (uuid "5dec1d21-3989-4932-95a9-ecba61d4d1e3"))
+  (wire (pts (xy 247.65 137.16) (xy 287.02 137.16)) (stroke (width 0) (type default)) (uuid "9284b925-b3ce-4b5b-9c9c-b5a6877a0dc2"))
+  (wire (pts (xy 287.02 137.16) (xy 287.02 147.32)) (stroke (width 0) (type default)) (uuid "ce8d46c2-aeb7-4b4d-a881-7e8966b45667"))
+  (label "XC2" (at 232.41 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f9dbfc2d-a59d-4106-b276-a4739212ada1"))
+  (wire (pts (xy 287.02 142.24) (xy 279.4 142.24)) (stroke (width 0) (type default)) (uuid "26214248-2792-4223-b68c-6929fb5db81f"))
+  (junction (at 287.02 142.24) (diameter 0) (color 0 0 0 0) (uuid "0a742c2a-63cd-4bf7-a508-bebf1f5ab50c"))
+  (junction (at 242.57 147.32) (diameter 0) (color 0 0 0 0) (uuid "14f7b0a9-e1ee-4cd1-8a30-1543ca263eed"))
+  (symbol (lib_id "power:GND") (at 242.57 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "03eff9ed-d49d-42d7-bbe1-447a8afb4165") (property "Reference" "#PWR412" (at 242.57 154.94 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 244.475 156.845 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 242.57 154.94 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 242.57 154.94 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 242.57 154.94 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "07f84151-dc12-48b0-ad64-906582219cb0")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR412") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 287.02 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "390eb418-455c-4721-8857-ae6847059f99") (property "Reference" "#PWR413" (at 287.02 154.94 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 288.925 156.845 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 287.02 154.94 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 287.02 154.94 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 287.02 154.94 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "8f6a20f9-cd68-4e77-9f3a-4e80eaaf73fb")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR413") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 254 142.24 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "4a460ae4-7dea-475a-8fa8-c5a78a94e10d") (property "Reference" "#PWR414" (at 254 142.24 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 256.54 142.24 0.0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Footprint" "" (at 254 142.24 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 254 142.24 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 254 142.24 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "c4ebce79-cee3-41ac-af24-8ba6a2e2151a")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR414") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 279.4 147.32 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "dbcf3287-6b37-4bf5-8e93-d78fb3a2fd8f") (property "Reference" "#PWR415" (at 279.4 147.32 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 279.4 151.13 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 279.4 147.32 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 279.4 147.32 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 279.4 147.32 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "d8250e86-65ec-4ff0-8be8-b9f1b3e3d53c")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR415") (unit 1)))))
+  (label "DEC3" (at 209.55 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "423a0420-8a5a-422b-b604-b9745c2f24ee"))
+  (label "DEC2" (at 209.55 152.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d484b49d-c41e-4c3e-90a9-0a67350afd5c"))
+  (wire (pts (xy 256.54 116.84) (xy 264.16 116.84)) (stroke (width 0) (type default)) (uuid "c7747ab9-ba02-4837-8f69-931fb9c4321f"))
+  (label "DEC3" (at 256.54 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ca0eb4e0-435e-4f9c-9be4-f583be0a3d18"))
+  (wire (pts (xy 274.32 116.84) (xy 281.94 116.84)) (stroke (width 0) (type default)) (uuid "46bc0815-be54-4aa2-b970-1f92737f3295"))
+  (label "DEC2" (at 274.32 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c272100d-6298-487b-bf4b-a0cc30881ba6"))
+  (symbol (lib_id "power:GND") (at 264.16 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "85ea8393-2d41-4ab9-8fe3-efed6404fed5") (property "Reference" "#PWR416" (at 264.16 124.46 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 264.16 128.27 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 264.16 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 264.16 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 264.16 124.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "7db1421f-25d5-4a5e-9cbc-0987e7561ab1")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR416") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 281.94 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "bb86f53d-99f6-4b86-a61a-4d91867a16fa") (property "Reference" "#PWR417" (at 281.94 124.46 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 281.94 128.27 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 281.94 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 281.94 124.46 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 281.94 124.46 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "1d4e3080-fd7f-4f85-aefb-4245d5de537f")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR417") (unit 1)))))
+  (wire (pts (xy 209.55 154.94) (xy 219.71 154.94)) (stroke (width 0) (type default)) (uuid "950214b7-1469-4921-8475-77b60b0f6b12"))
+  (wire (pts (xy 219.71 154.94) (xy 219.71 149.86)) (stroke (width 0) (type default)) (uuid "e63e5c96-3553-4482-9dcd-e4ffa77ebea4"))
+  (wire (pts (xy 219.71 149.86) (xy 224.79 149.86)) (stroke (width 0) (type default)) (uuid "a28da4d0-3fef-4d59-b8de-4f61bc6efa83"))
+  (symbol (lib_id "power:GND") (at 224.79 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c47f437e-f9a1-406f-8e78-602d83d2e94c") (property "Reference" "#PWR418" (at 224.79 149.86 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 226.695 151.765 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 224.79 149.86 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 224.79 149.86 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 224.79 149.86 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "7d3ad879-f344-4956-b180-1e5c83f929e7")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR418") (unit 1)))))
+  (wire (pts (xy 209.55 157.48) (xy 236.22 157.48)) (stroke (width 0) (type default)) (uuid "08f5b1bf-1e05-4336-a531-e9f1f2efc95b"))
+  (label "NRF_ANT" (at 220.98 157.48 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e9bb3334-c188-490e-817f-530368234f49"))
+  (junction (at 226.06 157.48) (diameter 0) (color 0 0 0 0) (uuid "476624db-65e2-4976-8bb2-c43ff910c4a4"))
+  (symbol (lib_id "power:GND") (at 226.06 165.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "998ac5b3-c35d-44ca-8b80-a52b7be54755") (property "Reference" "#PWR419" (at 226.06 165.1 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 226.06 168.91 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 226.06 165.1 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 226.06 165.1 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 226.06 165.1 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "349c6ed6-536e-4910-a9b6-08255a27c432")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR419") (unit 1)))))
+  (wire (pts (xy 236.22 165.1) (xy 236.22 172.72)) (stroke (width 0) (type default)) (uuid "a18d8141-34cf-42e1-9936-b1cf64c01456"))
+  (wire (pts (xy 236.22 172.72) (xy 251.46 172.72)) (stroke (width 0) (type default)) (uuid "d1fead09-377d-4654-83cb-ece23cd377ef"))
+  (label "ANT_FEED" (at 238.125 172.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "da6ad22b-9a4a-4aee-85d5-b1540c634d90"))
+  (junction (at 246.38 172.72) (diameter 0) (color 0 0 0 0) (uuid "d62a8061-71b2-48b9-bc12-bcda01e6dd2e"))
+  (symbol (lib_id "power:GND") (at 246.38 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f0e7ce26-d30d-4e8e-8dd5-e69f2b90e834") (property "Reference" "#PWR420" (at 246.38 180.34 0) (effects (font (size 1.27 1.27)) hide (justify left))) (property "Value" "GND" (at 246.38 184.15 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 246.38 180.34 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 246.38 180.34 0) (effects (font (size 1.27 1.27)) hide)) (property "Description" "" (at 246.38 180.34 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "343c1496-2193-492e-9767-7dbe6677be84")) (instances (project "optical-wellness-pod" (path "/22222222-2222-4000-8000-000000000002" (reference "#PWR420") (unit 1)))))
+  (no_connect (at 271.78 170.18) (uuid "90ca8450-1c45-4cc5-a779-45dc582a86e7"))
+  (no_connect (at 271.78 172.72) (uuid "b0235b41-6568-444e-9387-8dcdb93f4cf8"))
+  (no_connect (at 271.78 175.26) (uuid "211a6198-5c19-4465-a455-851aa22aec0d"))
+  (no_connect (at 271.78 177.8) (uuid "ba2d0b3b-5f5a-4685-bc8e-ea8b0cb7ce01"))
+  (no_connect (at 271.78 180.34) (uuid "eaabb269-1d06-436a-9a76-1caadf6c2f2b"))
+  (hierarchical_label "I2C0_SDA" (shape bidirectional) (at 209.55 162.56 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid f09881f6-219c-41c1-becb-603c2e97d2b2))
+  (hierarchical_label "I2C0_SCL" (shape output) (at 209.55 165.1 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left)) (uuid 1a9bb56b-6620-493c-bb7b-74071119b81e))
+  (label "SWDIO" (at 209.55 167.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b63e2cc2-d06e-4cac-ad4b-cf2860942fbd"))
+  (label "SWDCLK" (at 209.55 170.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c6f1f25d-ea23-486b-a35b-0a8b0ec79608"))
+)
