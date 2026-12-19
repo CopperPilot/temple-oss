@@ -14,23 +14,23 @@ Generated from photos with [rea-hardware](https://github.com/CopperPilot/rea-har
 
 ## Verification
 
-Verdict **FAIL**: 52 pass, 4 warn, 7 fail, 1 error, 3 skipped (generated 2026-12-19T10:05:51Z).
+Verdict **FAIL**: 59 pass, 5 warn, 2 fail, 1 error, 0 skipped (generated 2026-12-19T14:51:41Z).
 
 | Gate | Status | Detail |
 |---|---|---|
-| `spec.valid` Scope contract rea/spec.yaml is complete and consistent | PASS | must_match=4, blocks=5, placements=5, purchased=1, enclosure_parts=5, assembly_steps=7, requirements=8, prompt_chars=122 |
+| `spec.valid` Scope contract rea/spec.yaml is complete and consistent | PASS | must_match=4, blocks=5, placements=6, purchased=1, enclosure_parts=5, assembly_steps=7, requirements=8, prompt_chars=122 |
 | `inputs.present` Input images and prompt are inside the workspace | PASS | images=8 |
-| `brand.clean` No third-party brand marks in names, silkscreen, case or docs | FAIL | brand mark 't****e' appears in README.md (line 7) |
+| `brand.clean` No third-party brand marks in names, silkscreen, case or docs | PASS | hits=0 |
 | `scope.board_fits` Every board fits inside the product's rounded outline, inside its wall | PASS | boards=1 |
-| `sourcing.bom` Every placed part has a live, in-stock part at the fab's parts source | ERROR |  |
+| `sourcing.bom` Every placed part has a live, in-stock part at the fab's parts source | PASS | placed_symbols=67, unique_parts=35, extended_parts=20 |
 | `kicad.erc` Schematic ERC: 0 errors | WARN | errors=0, warnings=115 |
-| `kicad.drc` PCB DRC with schematic parity + zone refill: 0/0/0 | FAIL | 37 unconnected items (GND x16, +1V8 x9, /mcu_rf/VBAT_ADC x2, /mcu_rf/TEMP_ALERT_N x2) |
-| `kicad.rules` Project rules are no looser than the fab profile; nothing silenced | PASS | fab=jlcpcb, copper_layers=6, tracks=684, vias=138 |
-| `board.contract` Board outline, holes and user-facing parts match the spec | PASS | width_mm=12.0, height_mm=24.0, off_centre_mm=0.0 |
-| `kicad.models` Every placed footprint has a 3D model on disk | FAIL | cannot check LCSC model placement: OCP (cadquery-ocp) is not installed |
+| `kicad.drc` PCB DRC with schematic parity + zone refill: 0/0/0 | WARN | errors=0, warnings=507, unconnected=0, parity=0, as_saved_errors=0, as_saved_unconnected=0 |
+| `kicad.rules` Project rules are no looser than the fab profile; nothing silenced | PASS | fab=jlcpcb, copper_layers=6, tracks=794, vias=112 |
+| `board.contract` Board outline, holes and user-facing parts match the spec | WARN | width_mm=12.0, height_mm=24.0, off_centre_mm=0.0 |
+| `kicad.models` Every placed footprint has a 3D model on disk | PASS | lcsc_models_misplaced=0, footprints=75, missing=0, unresolved=0, tampered=0 |
 | `kicad.refs` Modules with a verified reference symbol use it (no hand-drawn pinouts) | PASS |  |
 | `board.antenna` A module's printed antenna sits at the board edge with nothing around it | PASS |  |
-| `kicad.parts` Every part sits on the footprint of that exact LCSC part, with its real 3D model (no placeholders) | SKIP |  |
+| `kicad.parts` Every part sits on the footprint of that exact LCSC part, with its real 3D model (no placeholders) | PASS | parts=70, lcsc_codes=35, wrong_footprint=0, placeholders=0 |
 | `board.cable_pinout` Both ends of each board-to-board cable carry the same signal on each wire | PASS |  |
 | `board.stackup` The board's layer count, thickness and stackup match the spec and the fab | PASS | stack_mm:main=0.78 |
 | `board.high_speed` Declared high-speed groups (DDR, MIPI, USB) are routed, length-matched and on target impedance | PASS |  |
@@ -41,27 +41,27 @@ Verdict **FAIL**: 52 pass, 4 warn, 7 fail, 1 error, 3 skipped (generated 2026-12
 | `board.pd_autonomous` A USB-PD charging input negotiates with no processor running | PASS |  |
 | `board.connector_mating` Every connector mates from a known side, toward its cable, with a clear mating zone in its footprint | PASS | connectors:main=0 |
 | `board.ddr` LPDDR4/4X/5 routing meets the SoC design guide: every DDR net grouped, delay/length matched, over solid planes, few vias, on impedance | PASS |  |
-| `board.via_structure` Every via is a span the declared build makes (fab.hdi): no stray blind/buried spans, laser and drill limits | PASS | vias=138, via_spans=1, via_types=2, hdi=none |
+| `board.via_structure` Every via is a span the declared build makes (fab.hdi): no stray blind/buried spans, laser and drill limits | PASS | vias=112, via_spans=1, via_types=1, hdi=none |
 | `board.courtyards` Every footprint's courtyard encloses all of its pads | WARN | pads_outside_courtyard=12 |
 | `board.smd_spacing` Review populated SMD spacing against JLCPCB recommendations | WARN |  |
 | `board.routability` Every BGA can escape with this board's rules and layers (channel arithmetic, fan-out room) | PASS |  |
 | `board.decoupling` Every decoupling cap on a BGA rail sits within a few mm of a ball of its rail | PASS |  |
 | `board.routing_plan` A routing plan (rea/routing-plan.yaml) orders the work and the board follows it | PASS |  |
-| `board.route_quality` High-speed routing looks engineered: octilinear, few bends, pairs together, lanes on one layer | WARN |  |
+| `board.route_quality` High-speed routing looks engineered: octilinear, few bends, pairs together, lanes on one layer | PASS |  |
 | `board.critical` Critical assembly, timing, USB and power checks have no unresolved findings | PASS |  |
 | `board.prototype` Prototype design review with bounded risks and local evidence | PASS |  |
 | `board.height_zones` Parts under an overhead part stay below the zone's height limit | PASS |  |
 | `board.port_facing` Every user-facing port's connector opens towards its case opening (3D model) | PASS |  |
 | `schematic.plan` The schematic follows a written block plan: every part in one block, each block in its own titled area | PASS | blocks=5, sheets=4, parts_in_blocks=75 |
-| `schematic.drawing` The schematic is drawn, not listed: parts wired to their neighbours, sheets that are not crowded | PASS | parts=75, sheets=4, wired_share=0.822, island_share=0.0 |
-| `review.design` Datasheet-level design review (CopperPilot validate): no open P0 or P1 findings | SKIP |  |
-| `schematic.review` Schematic drawing review (looked at, block by block): no open P0 or P1 findings | SKIP |  |
+| `schematic.drawing` The schematic is drawn, not listed: parts wired to their neighbours, sheets that are not crowded | PASS | parts=75, sheets=4, wired_share=0.795, island_share=0.0 |
+| `review.design` Datasheet-level design review (CopperPilot validate): no open P0 or P1 findings | ERROR | [main] review could not run: review check(s) ['arch.review'] errored; see build/rea/validate-main/runs/20261219T145018Z- |
+| `schematic.review` Schematic drawing review (looked at, block by block): no open P0 or P1 findings | FAIL | [main] P1: The GND symbol on U3 pin 12 hangs straight down onto the pin-11 VDD wire just below it, so its triangle touch |
 | `mech.meshes` Enclosure parts exist, are closed solids, and fit the envelope | PASS |  |
 | `mech.openings` Every front/rear/edge feature has an opening in the shell, at its size | PASS | features_tested=3 |
-| `mech.assembly` Draft assembly: no collisions seated or along insertion paths | FAIL | seated: pcba intersects battery by 3.59 mm at [2.7, -19.1, 2.1] |
+| `mech.assembly` Draft assembly: no collisions seated or along insertion paths | PASS | parts=7, pairs=21, sweep_hits=0, min_clearance_mm=0.0 |
 | `mech.dfm` Each enclosure part is manufacturable by its process (walls, build size) | PASS |  |
-| `fidelity.dims` Key proportions (bezel, edge and centre thickness, overall size) match the reference | PASS | overall_width=15.9, overall_height=28.4, overall_depth=7.69, bezel=4.95, edge_thickness=7.33, center_thickness=7.69, cor |
-| `integration.assembly` Final assembly with the KiCad-exported PCBA: no collisions | FAIL | seated: pcba intersects battery by 3.59 mm at [2.7, -19.1, 2.1] |
+| `fidelity.dims` Key proportions (bezel, edge and centre thickness, overall size) match the reference | PASS | overall_width=15.95, overall_height=28.4, overall_depth=7.64, bezel=4.97, edge_thickness=7.41, center_thickness=7.64, co |
+| `integration.assembly` Final assembly with the KiCad-exported PCBA: no collisions | PASS | parts=7, pairs=21, sweep_hits=0, min_clearance_mm=0.0 |
 | `integration.cables` Every cable joins two real connectors and fits its route in every pose | PASS |  |
 | `integration.actuators` Every button, crown, dial or sensor window physically works its part | PASS |  |
 | `integration.ports` Every port opening has its connector right behind it (a plug can mate) | PASS | ports_tested=2 |
@@ -69,14 +69,14 @@ Verdict **FAIL**: 52 pass, 4 warn, 7 fail, 1 error, 3 skipped (generated 2026-12
 | `integration.band` A wrist band closes round the wrist, its sensor faces the wrist, and a slide-on charger meets its contacts | PASS |  |
 | `integration.retention` Every assembled part is held in place by something real (snap, clip, screw, adhesive, press fit, captured) | PASS |  |
 | `integration.rf` A radio's antenna is not sealed inside metal (an RF window exists) | PASS |  |
-| `integration.battery_fill` In a laptop- or tablet-sized product the battery fills the free space at its height | PASS | fill=0.94, cavity_mm2=290, battery_mm2=200, free_mm2=13 |
+| `integration.battery_fill` In a laptop- or tablet-sized product the battery fills the free space at its height | PASS | fill=0.69, cavity_mm2=292, battery_mm2=200, free_mm2=92 |
 | `integration.camera_view` Every camera sees out: its whole field of view clears the case | PASS |  |
 | `integration.containment` Nothing internal crosses the outer skin (only keys, windows, lenses and port parts show through) | PASS | checked=3 |
-| `fab.package` Gerbers, drill, BOM and CPL exist and agree with the PCB | FAIL | BOM references not on the PCB: ['D2', 'R25', 'TH1'] |
-| `video.build` 3D build video exists and actually shows motion | PASS | seconds=31.1, frames=932, moving_fraction=0.81 |
+| `fab.package` Gerbers, drill, BOM and CPL exist and agree with the PCB | PASS | placement_errors=0, overlapping_pad_pairs=0, bom_lines=37, placements=67, gerber_files=18, gerber_copper_layers_checked= |
+| `video.build` 3D build video exists and actually shows motion | PASS | seconds=31.1, frames=932, moving_fraction=0.82 |
 | `film.motion` Build film: no part passes through another, camera outside every part, product in frame and facing the viewer, no z-fighting | PASS |  |
 | `tests.integrity` Generated test suite is the rea template, unmodified | PASS |  |
-| `fidelity.judge` Independent visual judge: renders match the reference photos | FAIL | fidelity score 5.0 < 7.0 |
+| `fidelity.judge` Independent visual judge: renders match the reference photos | FAIL | fidelity score 6.0 < 7.0 |
 | `board.fit` Internal board: the outline fits the space the vehicle model gives it | PASS | applies=False |
 | `film.review` Film critic: a viewer understands the product from the build film | PASS |  |
 | `spec.locked` Scope contract unchanged since scope (or changes justified) | PASS | changed_keys=0 |
@@ -165,5 +165,6 @@ make test     # gates only
 - Decision: Owner P1 #3: How to keep U8.IN >= 4.50 V at 4.75 V USB minimum input? -> Replace D2 (NSR0520V2T1G) with P-MOSFET reverse-polarity ideal-diode stage Q2 (SI2301CDS-T1-GE3, LCSC C10487, <=100 mohm) and replace F1 (MF-FSMF035X-2, 1.4 ohm) with BSMD0603-075-6V (LCSC C914092, <=0.45 ohm) (At 50 mA peak input current and 4.75 V min USB, combined drop across F1 (<=22.5 mV) and Q2 (<=5 mV) is <=28 mV, keeping U8.VDD >= 4.72 V (>= 4.50 V). MCP73831 internal reverse blocking limits VBAT back-leakage to <= 2 uA when VBUS=0.)
 - Decision: Owner DRC & routing: How to clear all 76 DRC violations, 68 unconnected items, and courtyard overlaps? -> Enforce JLCPCB 6-layer standard rules (0.09 mm trace/space, 0.2/0.4 mm via, 0.30 mm edge clearance), In1.Cu solid GND, In2.Cu +1V8, 4 signal layers (F.Cu, In3.Cu, In4.Cu, B.Cu), separate D1/Q2/F1 and J2/R25 courtyards, rip up broken manual tracks, run FreeRouting to 0/0/0, and refill all zones (Replacing overlapping SOD-523 D2 with separated SOT-23 Q2, removing manual pad-colliding vias/tracks, and routing cleanly with FreeRouting under JLCPCB 6-layer rules eliminates hole_clearance, solder_mask_bridge, shorting_items, and unconnected nets.)
 - Decision: Owner fidelity & metadata sync: Restore >=7/10 enclosure fidelity and sync ANT1/L1/L2 MPNs -> Maintain exact 8/10 enclosure appearance in fidelity/enclosure/R8; update ANT1 to ANT016008LCS2442MA1 (LCSC C76585) and set L1/L2 to explicit 2.2 uH MPN MLZ1608A2R2WT000 (LCSC C76797) (Preserves the verified bead-blasted silver CNC Al dome, ~1 mm matte black resin rim, flush rear optical window/thermal disc, and flush bottom pogo contacts without protrusions, while aligning spec.yaml MPNs with power.kicad_sch and TPS62740/TPS610995 2.2 uH datasheet specs.)
+- Decision: Reviewer R5: 64 Mbit (8 MB) U6 holds only ~2-3 h of raw PPG+IMU+temp (~977 B/s, ~169 MB per 48 h); how is the >=48 h buffer met? -> Replace U6 W25Q64JWUUIQ (USON-8 3x4 mm, 64 Mbit) with W25Q512NWEIQ (WSON-8 6x8 mm, 512 Mbit / 64 MiB, LCSC C5830893, 1215 in stock; alternate GD25LB512MEYIGR C3202803), placed on F.Cu under the battery (board.placement U6 top x=6.0 y=17.0 rot 90, +/-1.5 mm), and adopt a documented tiered decimation/compression storage scheme (Largest in-stock 1.8 V SPI NOR that fits: 1 Gbit parts are unavailable on LCSC, 512 Mbit BGA options (W25Q512NWBIQ, S26KS512) have zero stock, and 256 Mbit (W25Q256JWPIQ 5x6) would give only 188 B/s for 48 h, forcing IMU below the R3 25 Hz floor. WSON-8 6x8 (48 mm^2, 0.75 mm max height) fits on F.Cu below the LP301020 cell (<= +1.25 mm F.Cu limit) away from the ANT1 4 mm keep-out; same 8-pin SPI pinout so U6.CLK/DI/DO/CS nets are unchanged. Storage proof (64 MiB x 0.97 usable = 65.0 MB): Tier 0 lossless (PPG 3x100 Hz 2nd-order delta+Rice ~7 bit, IMU 25 Hz delta+Rice, temp 1 Hz, 3% framing) ~330 B/s -> 57.0 MB/48 h (54.7 h); Tier 1 fixed-width worst case (green 50 Hz/16 bit, red+IR 25 Hz/16 bit, IMU 25 Hz 3x12 bit, temp, 2% framing) 321 B/s -> 55.4 MB/48 h (56.2 h) regardless of signal entropy; a rate governor switches to Tier 1 if projected capacity < 50 h. Flash power: one 256 B page program per ~0.8 s plus one 4 KB sector erase per ~12 s averages <= 0.1 mA, unchanged from the existing power budget (R6 still >= 24 h). Board stays 6-layer here; the 4-layer request is tracked separately.)
 
 Not affiliated with or endorsed by the maker of any product shown in the reference photos.

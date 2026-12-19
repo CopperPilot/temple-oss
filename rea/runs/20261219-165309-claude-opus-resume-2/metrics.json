@@ -266,8 +266,38 @@
       "total": 658.51,
       "basis": "model+review",
       "seconds": 572.5
+    },
+    "final": {
+      "rounds": [
+        {
+          "t": 12512.7,
+          "verdict": "FAIL",
+          "failing": [
+            "review.design",
+            "schematic.review",
+            "fidelity.judge"
+          ],
+          "errors": 6
+        }
+      ],
+      "agent_turns": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "start_s": 12428.5,
+      "verdict": "FAIL",
+      "counts": {
+        "PASS": 59,
+        "WARN": 5,
+        "FAIL": 2,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "pytest": [
+        "3 failed, 64 passed in 82.34s (0:01:22)"
+      ],
+      "seconds": 167.1
     }
   },
   "status": "running",
-  "elapsed_s": 12427.7
+  "elapsed_s": 12595.5
 }
