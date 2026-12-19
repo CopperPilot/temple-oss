@@ -2,78 +2,76 @@ mech:
   lower_shell:
     process: sla
     material: "JLC Black Resin"
-    finish: "mineral oil spraying (matte, dry-touch; offered for the black resin series)"
+    finish: "as printed, matte black (no sanding: the 0.005 mm window seat would not survive it)"
     inserts: 0
     min_wall_mm: 0.68
-    why: "SLA is right for a 15.9 x 28.4 x 4.3 mm appearance shell and fits JLC3DP. JLC Black Resin is JLC3DP's black general-purpose resin, and the matte oil finish matches the charcoal-black look. The rear floor is 0.68 mm (z_rear -2.44 to z_cav_bot -1.76 in case/generate_case.py), under JLC3DP's 0.8 mm recommended minimum, so it will print but may warp or crack."
+    why: "SLA suits a 16.0 x 28.9 x 5.1 mm appearance shell with a bean planform and fine rim detail, and fits JLC3DP's SLA build volume. JLC Black Resin is JLC3DP's black general-purpose resin ('From $1.0' a part). The rear floor is 0.68 mm (z_rear -2.44 to z_cav_bot -1.76 in case/generate_case.py), under the 0.8 mm minimum wall of JLC3DP SLA and the '> 0.8mm' recommendation on the resin page, so it will print but may warp or crack. The part is bonded, so no inserts."
   outer_cap:
     process: cnc
     material: "Aluminum 6061"
-    finish: "bead blasting + clear (natural silver) anodizing"
+    finish: "bead blasting + natural (clear) anodizing"
     inserts: 0
     min_wall_mm: 0.8
-    why: "A metal domed cap, 15.1 x 27.5 x 3.3 mm, suits 3-axis milling in two setups: the battery pocket from below, the dome with a ball end mill. It is above JLCCNC's 5 x 5 x 1 mm minimum part, and its 0.80 mm wall over the cell is exactly JLCCNC's recommended metal minimum. Clear anodise over bead blast gives the concept's matte silver. The part is bonded, so it needs no inserts."
+    why: "A metal dome 15.4 x 28.3 x 2.2 mm: 3-axis milling in two setups (cell pocket from below, dome with a ball end mill). Above JLCCNC's 5 x 5 x 1 mm minimum part; its 0.80 mm wall over the cell is exactly JLCCNC's recommended metal minimum. Natural anodise over bead blast gives the concept's matte silver. Bonded to the shell, so no inserts."
   optical_window:
     process: cnc
     material: "PMMA (Acrylic)"
-    finish: "light smoke tint, polished faces"
-    why: "Not makeable at JLC. At 6.0 x 4.0 x 0.8 mm it is under JLCCNC's 5 x 5 x 1 mm minimum part and 1.5 mm minimum plastic wall. JLCCNC lists PMMA with no tinted grade. JLC3DP's only clear resin (8001) has a 5 x 5 x 5 mm or 10 x 2 x 2 mm minimum build. Have it laser-cut from light-smoke PMMA sheet (see not_jlc). IR-pass black acrylic would block the green and red PPG light. The $107 CNC line stays only as a placeholder: no outside price could be verified for this exact part."
+    finish: "smoke tint, polished faces"
+    why: "Not makeable at JLCCNC: 6.0 x 4.0 x 0.8 mm is under its 5 x 5 x 1 mm minimum part (4 mm and 0.8 mm both under) and its 1.5 mm recommended plastic wall, and JLCCNC lists PMMA with no tinted grade. Make it laser-cut from tinted acrylic sheet (see not_jlc). LCSC's front-panel service cuts 'black, glossy, translucent' acrylic but only from 1.0 mm, which would need the window and its seat 0.2 mm deeper. The $107.11 CNC line stays as a placeholder: no price for this exact part could be verified."
   thermal_disc:
-    process: turning
-    material: "18-8 (304) stainless steel, cut from a 3 mm dowel pin"
-    finish: "faced flat, circular brush"
-    why: "Not makeable at JLC. At 3.0 x 3.0 x 1.3 mm it is under JLCCNC's 5 x 5 x 1 mm minimum, which covers all its CNC processes. JLCCNC offers SUS304 only, not 316L, and no nickel plating. For 5 units, part-off 1.3 mm slugs from a ground 3 mm 18-8 stainless dowel pin, which holds the diameter to dowel tolerance. Material price below; the cutting is yours or a local shop's."
+    process: cnc
+    material: "A4 (316) stainless steel, sliced from a 3 mm dowel pin"
+    finish: "faced flat, circular brush (by hand)"
+    why: "Not makeable at JLCCNC: 3.0 x 3.0 x 1.3 mm is under its 5 x 5 x 1 mm minimum part, and JLCCNC offers no nickel plating (electroplating is not a JLCCNC finish). For 5 units, part off 1.3 mm slices from a ground 3 mm A4 (316-type) stainless dowel pin, which holds the 3.0 mm diameter to dowel tolerance and matches the spec's 316L better than JLCCNC's SUS304. Price below is the material; the cutting is yours or a local shop's."
   pogo_contacts:
     process: cnc
-    material: "Brass, 10 u-in gold over nickel (bought: Mill-Max 1947-0-00-15-00-00-03-0)"
-    finish: "gold plated (as bought)"
-    why: "Not makeable at JLC. Each pin is 1.8 mm across, under JLCCNC's 5 x 5 x 1 mm minimum, and JLCCNC does no electroplating. Buy Mill-Max 1947 concave-face target contacts for spring pins: 1.78 mm gold flange as the flush face, press-fit into a 1.42 mm hole in the shell. They do not have the design's 0.9 x 0.82 mm solder tail, so the shell bore and cradle need changing and a short wire or solder bridge has to join each shank to its J1/J2 pad."
+    material: "Brass, 10 u-in gold (bought: Mill-Max 1947-0-00-15-00-00-03-0)"
+    finish: "gold plated, as bought"
+    why: "Not makeable at JLC: each contact is a 1.8 mm button, under JLCCNC's 5 x 5 x 1 mm minimum part, and JLCCNC does no gold electroplating. Buy Mill-Max 1947 target contacts for spring pins (1.78 mm gold flange, press-fit). They do not have the design's solder tail, so the shell bore needs to match the press-fit shank and each contact needs a short wire or solder link to its J1/J2 pad."
 
 boards:
   main:
     finish: enig
-    why: "ENIG is the only finish besides OSP that JLCPCB offers on 6 layers, and it is included. The 0.4 mm pitch QFN-48 (U1), the LGA-12 (U4) and the WSON/USON parts need it for flat pads. Economic PCBA does not apply: parts on both sides."
+    why: "6-layer at JLCPCB comes with ENIG (the 6-layer page lists 'ENIG 2u'), and the 0.4 mm pitch QFN-48 (U1), LGA-12 (U4) and WSON parts need flat pads. No castellations, no flex, no HDI. The 106 vias are 0.15 mm drill / 0.25 mm pad, exactly JLCPCB's multilayer minimum ('0.15 mm hole size / 0.25 mm via diameter'); 0.09 mm track/space is exactly the multilayer minimum. Via-in-pad (epoxy-filled, capped) is free on 6 layers. Economic PCBA does not apply: parts on both sides, and the MAX30101 (C2859066) is marked 'Standard Only' with X-ray required."
 
 purchased:
   battery:
-    unit_price: 5.85
-    source: "https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec"
-    where: "Electrokit (Sweden), Akyga LP301020 3.7 V 40 mAh. 55 SEK each at 1-9 pcs incl. 25% VAT; USD at an assumed 9.4 SEK/USD (rate not checked). 24 in stock on 2026-12-19. Built-in protection PCM, 150 mm leads with a BEC plug (cut it off and solder to B+/B-). Ships to the Nordics/EU only."
-    vendor: "Electrokit"
-    mpn: "Akyga LP301020 (AKY0471)"
+    unit_price: 1.05
+    source: "https://www.bestsuppliers.com/products/okfwyrcgi6gm/251020-37v-25ma-lipolymer-battery-37v-ultra-thin-lipo-battery"
+    where: "Spec's named fallback cell, a catalogue 251020 (2.5 x 10 x 20 mm) 3.7 V 25 mAh LiPo: $1.05 each at the 10-piece minimum (no 5-piece tier), unnamed Alibaba supplier via a contact form; shipping and PCM not stated. The specified custom CMB 44 mAh cell (https://cmbatteries.com/?p=22753) is quote-only, with no published price."
 
 line_prices:
-  - {item: "printing/lower_shell", amount: 5.00, source: "https://jlc3dp.com/help/article/jlc-black-resin", note: "JLC Black Resin is 'From $1.0' a part; 5 x $1.00. A from-price: the instant quote may be a little higher with the oil finish."}
-  - {item: "cnc/pogo_contacts", amount: 6.75, source: "https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/1947-0-00-15-00-00-03-0/7737261", note: "10 x Mill-Max 1947-0-00-15-00-00-03-0 at $0.675 (qty 10 break), 205 in stock; 2 per unit x 5 units. DigiKey shipping not included."}
-  - {item: "cnc/thermal_disc", amount: 13.15, source: "https://www.zoro.com/boltsandnutscom-dowel-pin-3-mm-nominal-dia-18-8-stainless-steel-25-pk-m3x8dpa2-25/i/G414498025/", note: "25-pack of 3 mm 18-8 stainless dowel pins (Boltsandnuts M3X8DPA2-25), $13.15. Material only: cutting 1.3 mm slugs and facing them is extra (you or a local shop)."}
+  - {item: "printing/lower_shell", amount: 5.00, source: "https://jlc3dp.com/help/article/jlc-black-resin", note: "JLC Black Resin 'Price: From $1.0' per part; 5 x $1.00. A from-price: the instant quote may be slightly higher."}
+  - {item: "cnc/pogo_contacts", amount: 6.75, source: "https://www.digikey.com/en/products/result?keywords=1947-0-00-15-00-00-03-0", note: "10 x Mill-Max 1947-0-00-15-00-00-03-0 at $0.675 (qty-10 break), 205 in stock; 2 per unit x 5 units. Replaces the JLCCNC line (part too small for JLCCNC). DigiKey shipping not included."}
+  - {item: "cnc/thermal_disc", amount: 3.19, source: "https://www.zoro.com/zoro-select-pin-stainless-steel-a4-3mm-dia-pk10-m555800300010/i/G3411759", note: "Pack of 10 Zoro Select 3 x 10 mm A4 stainless dowel pins, $3.19; one pin gives several 1.3 mm slices. Material only: slicing and facing are extra (you or a local shop). Zoro shipping not included."}
+  - {item: "purchased/battery", amount: 10.50, source: "https://www.bestsuppliers.com/products/okfwyrcgi6gm/251020-37v-25ma-lipolymer-battery-37v-ultra-thin-lipo-battery", note: "10 x 251020 25 mAh cell at $1.05 (10-piece minimum). Lithium-cell shipping not included and likely more than the cells."}
 
 not_jlc:
-  - {label: "Optical window: 6.0 x 4.0 x 0.8 mm light-smoke PMMA, laser-cut and edge-polished (5 + spares)", who: "a laser-cutting service, e.g. Ponoko ('from $50' for one acrylic order; no 0.8 mm thickness listed, so 1 mm may be needed), or a local acrylic shop; or a 0.75 mm tinted polycarbonate film cut to size"}
-  - {label: "Thermal disc: part-off and face five 3.0 x 1.3 mm slugs from a 3 mm stainless dowel pin", who: "you on a small lathe, or a local machine shop (about an hour of work)"}
-  - {label: "Charging contacts: Mill-Max 1947 target contacts and the wire or solder link from each contact to the J1/J2 pad", who: "DigiKey for the parts; you for fitting them"}
-  - {label: "LiPo cell (Akyga LP301020): buying and shipping it, and its lithium-shipping paperwork", who: "Electrokit or another cell supplier; outside the EU, a local LiPo distributor"}
-  - {label: "Charging cradle or clip with 2 spring pogo pins at 4.5 mm pitch (not in the design or BOM)", who: "you: a pogo-pin clip or cradle, printed at JLC3DP, with a bought 2-pin pogo connector"}
-  - {label: "Final assembly of the five units: bond the window, disc and contacts into the shell, Kapton the board, solder the cell leads, seat the PCBA, bond the cap", who: "you; about 30-45 minutes each, plus adhesive cure time"}
-  - {label: "Firmware, SWD flashing and functional test (PPG on skin, BLE range, charge/protection, flash logging)", who: "you; JLCPCB only loads a HEX/BIN you supply, on Standard PCBA"}
-  - {label: "Skin-adhesive patch (disposable, medical-grade, double-sided)", who: "a medical adhesive supplier, e.g. 3M; not priced"}
-  - {label: "Certification: FCC/CE radio, Bluetooth SIG listing, skin-contact biocompatibility (ISO 10993) of the resin and adhesive, and UN38.3 cell documents for shipping", who: "a test lab; UN38.3 papers come from the cell maker"}
+  - {label: "Optical window: 6.0 x 4.0 x 0.8 mm smoke-tinted PMMA, laser-cut and edge-polished (5 + spares)", who: "a local acrylic/laser shop; or LCSC front panels in 1.0 mm black translucent acrylic (design change to 1.0 mm). Ponoko's thinnest grey translucent acrylic is 3.0 mm and its smallest part is 6 mm, so it does not fit."}
+  - {label: "Thermal disc: slice and face five 3.0 x 1.3 mm discs from a 3 mm A4 stainless dowel pin", who: "you on a small lathe, or a local machine shop (about an hour)"}
+  - {label: "Charging contacts: Mill-Max 1947 target contacts, pressed into the shell and wired to J1/J2", who: "DigiKey for the parts; you for fitting them"}
+  - {label: "LiPo cells: buying, lithium shipping (UN3480/UN38.3 paperwork) and incoming fit check", who: "a cell supplier (CMB custom quote, or a 251020 catalogue cell)"}
+  - {label: "Charging clip/cradle with 2 spring pogo pins at 4.5 mm pitch (named in the spec, not in the design or BOM)", who: "you: a clip printed at JLC3DP with a bought 2-pin pogo connector"}
+  - {label: "Final assembly of the five units: bond window, disc and contacts into the shell, Kapton the board top, solder cell tabs to B+/B-, seat the PCBA, bond the cap", who: "you; about 30-45 minutes each plus adhesive cure"}
+  - {label: "Firmware, SWD programming and functional test (PPG on skin, BLE range, charge and protection, NAND logging)", who: "you; JLCPCB only loads a file you supply, on Standard PCBA, and there are no SWD pads called out for a fixture"}
+  - {label: "Disposable medical-grade double-sided skin adhesive patch", who: "a medical adhesive converter (e.g. 3M 1577-type tape cut to shape); not priced"}
+  - {label: "Certification: FCC/CE radio, Bluetooth SIG listing, skin-contact biocompatibility (ISO 10993) of resin and adhesive, UN38.3 for the cell", who: "a test lab; UN38.3 documents from the cell maker"}
 
 risks:
-  - "U3 MAX30101EFD+T (LCSC C2859066): only 11 in stock at LCSC and at JLCPCB on 2026-12-19, and the JLCPCB record shows pre-sale -18. 5 are needed, and a panel build may need 6. Reserve or buy them now, or plan to consign parts from another distributor."
-  - "Flash does not match the spec. rea/spec.yaml asks for 512 Mbit (>=48 h buffer), but the BOM and PCB carry W25Q64JWUUIQ (64 Mbit, C6604692, $2.89). An untracked WSON-8 8x6 footprint suggests a swap is in progress. The 1.8 V 512 Mbit part, W25Q512NWEIQ (LCSC C5830893), costs $17.68 each with a minimum of 10, so about $176.75 instead of $14.22: +$162. W25Q256JWEIQ (C2980994, 256 Mbit) is $5.99 each."
-  - "6-layer at 0.8 mm may not be offered. JLCPCB's impedance page lists 6-layer stackups only at 1.2/1.6/2.0 mm, and the 6-layer page's FAQ says 1.0-2.0 mm. If JLC forces 1.0 mm, the pod grows from 7.45 mm toward 7.65 mm, past the 15% thickness ceiling."
-  - "All 112 vias are 0.15 mm drill / 0.25 mm pad. That is below the 0.2-0.5 mm range of JLC's free POFV via-in-pad process and inside the 'holes under 0.3 mm cost extra' band; the amount is only shown in an image. The 0.09 mm (3.54 mil) track/space sits at the 3.0-3.5 mil line that adds 20% to 4-8 layer orders."
-  - "Standard PCBA needs a panel of at least 70 x 70 mm with 5 mm edge rails, and the board is 12 x 24 mm. With JLC panelising, a panel holds about 12-15 boards and at least 2 panels get assembled, so parts for 24-30 boards would be bought (about 5-6 x the $109 parts line), more than the 11 MAX30101 in stock. Supply your own panel whose CPL places only 3 boards per panel (6 boards on 2 panels), or confirm partial assembly with JLC support before ordering."
-  - "The bought cell does not fit the cavity. The Electrokit/Akyga LP301020 is 20.5 x 10 x 3 mm with a protection PCM, but the cap and shell pockets are cut for 20.0 x 10.0 mm with 0.02 mm clearance. Measure a sample cell before releasing the CAD."
-  - "lower_shell: the 0.015 mm window seat and 0.02 mm cell clearances are ten times finer than SLA's +/-0.2 mm tolerance, and the 0.68 mm rear floor is under the 0.8 mm minimum. Expect hand-fitting or re-printing."
-  - "outer_cap: the 0.80 mm wall is exactly JLCCNC's minimum for metal. Anodising leaves a rack mark unless a hanging point is allowed on a hidden face, and a 0.02 mm pocket clearance will not survive anodise build-up."
-  - "JLC3DP does not describe any of its black SLA resins as skin-safe or biocompatible, but the shell back touches skin through the adhesive patch."
-  - "Electrokit has 24 cells in stock and ships only within the Nordics/EU. Lithium cells may not travel by air from other sellers."
+  - "Battery: the specified 44 mAh 10 x 20 x 2.5 mm cell is a custom CMB build (quote only, likely MOQ and lead time). The 251020 fallback is 25 mAh, which the spec itself rates at ~27 h; catalogue 251020 cells are often ~22 mm long once the seal/tabs are counted, past the 20.0 mm pocket. Measure a sample before releasing the CAD."
+  - "MAX30101EFD+T (C2859066): stock could not be re-read today (LCSC/JLCPCB load stock dynamically); the earlier 2026-12-19 reading was 11 at LCSC with JLCPCB pre-sale. Standard PCBA panelising a 12 x 24 mm board will place more than 5 boards, so reserve parts or consign MAX30101s from another distributor."
+  - "Standard PCBA needs a panel with rails; JLC will panelise the 12 x 24 mm board and may populate every board in the panel, multiplying the $138.91 parts line. Supply your own panel/CPL for 5-6 boards or confirm partial assembly with JLC before ordering."
+  - "6-layer at 0.8 mm: the 6-layer page's table lists 0.8 mm but its FAQ says 1.0-2.0 mm. If JLC forces 1.0 mm the pod grows ~0.2 mm, close to the 7.475 mm thickness cap."
+  - "Vias (0.15/0.25 mm) and 0.09 mm track/space sit exactly at JLCPCB's multilayer minimums: no margin, and small-hole and fine-line surcharges may appear in the live quote."
+  - "lower_shell: 0.005 mm window seat and 0.02 mm cell/component clearances are far finer than SLA's +/-0.2 mm tolerance, and the 0.68 mm floor is under the 0.8 mm minimum. Expect hand-fitting, shims or reprints."
+  - "outer_cap: 0.80 mm wall is exactly JLCCNC's minimum for metal; anodise build-up and a rack mark need a hidden hanging point and pocket clearance above 0.02 mm."
+  - "JLC Black Resin has no skin-contact or biocompatibility statement on its page, yet the shell back sits on skin through the adhesive patch."
+  - "Optical window tint: the only off-the-shelf thin tinted acrylic found (LCSC 'black translucent', 1.0 mm) has no stated transmission at 527/660/880 nm; a dark tint may starve the green PPG channel. Test a sample."
 
 notes:
-  - "Economic PCBA does not apply: parts on both sides, and Economic is single-sided. Standard PCBA fees (setup $51.12, stencil $16.42, 2 fixtures $16.42, X-ray $1.64 per QFN/LGA type, feeder $1.53 per type) match https://jlcpcb.com/help/article/pcb-assembly-price. All 37 part types are Extended at JLCPCB."
-  - "The $60 engineering fee in the board line cites https://jlcpcb.com/blog/42-special-offer-for-6-8-layer-high-precision-pcbs, which now returns 404. https://jlcpcb.com/6-layer-pcb says '5pcs 6-layer PCBs starts from $2' with ENIG and free via-in-pad, and states no engineering fee. Treat the board line as unverified until the live quote."
-  - "C22 is DNP but its 0.8 pF part (C88902) was bought in the parts total; dropping it saves $0.20."
-  - "The three micro-parts (window, disc, contacts) are kept under CNC only because the price model cannot remove a part. The disc and contacts carry real bought prices; the window keeps the model's $107 placeholder, and a laser-cut part is likely $50 or less (Ponoko's 'from $50' for one acrylic order, not verified for 0.8 mm)."
-  - "Shipping was left at the model's $67.50 for three JLC parcels. DigiKey (contacts) and Electrokit (cells) ship separately and are not included."
-  - "LCSC unit prices for the ICs were re-read on 2026-12-19 and agree with the live lines within a few cents: nRF52832 $5.15, MAX30101 $7.60, W25Q64JW $2.89, TMP117 $1.48, TPS610995 $1.66."
+  - "Expected total about $659 for 5 units (the model's $794.57 with the four line changes above), plus DigiKey, Zoro and lithium-cell shipping, which are not in the quote; the $107.11 optical-window line is still the model's placeholder."
+  - "Board assembly fees check out against https://jlcpcb.com/help/article/pcb-assembly-price: Standard setup $51.12 double-side, stencil $16.42 double-side, $8.21 per fixture, $1.53 per part type feeder, X-ray $1.64 per part at 1-10 pcs. All BOM parts checked are Extended."
+  - "The $60 engineering fee in the board line cites a blog page; https://jlcpcb.com/6-layer-pcb says '5pcs 6-layer PCBs starts from $2', ENIG listed and via-in-pad free, and mentions no engineering fee. Left unchanged; confirm in the live quote."
+  - "C22 is DNP but its part (C88902) is in the parts total; dropping it saves $0.20."
+  - "The thermal disc and pogo contacts remain under 'CNC machined parts' only because the model cannot move a line; they are bought/hand-made, not JLCCNC."
+  - "Shipping left at the model's $67.50 (three JLC parcels); no public JLC shipping price could be verified."

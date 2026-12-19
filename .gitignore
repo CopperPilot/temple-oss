@@ -11,3 +11,6 @@ _autosave-*
 rea/runs/**/*.jsonl
 rea/runs/**/*.log
 .copperpilot-archive/
+
+# faceted CNC STEP exceeds GitHub 100 MB; shipped zipped as fab/mech/outer_cap.step.zip
+fab/mech/outer_cap.step

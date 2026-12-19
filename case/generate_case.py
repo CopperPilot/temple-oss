@@ -13,6 +13,7 @@ from pathlib import Path
 
 import manifold3d as m3d
 import numpy as np
+from scipy.spatial import cKDTree
 from rea_hardware import cad
 
 
@@ -180,10 +181,31 @@ def feature_world_xy(feat: dict, front_origin: list[float], env_w: float) -> tup
     return wx, wy
 
 
-LEFT_BULGE = 1.10
-# Rise of the cap's centre above the plane 0.80 mm over the cell. Without it the 10 x 20 mm cell forces a dead-flat
-# face (the reviewer's "flat face with rolled shoulders"); each 0.1 mm here adds 0.1 mm to overall thickness.
-CROWN_H = 0.0  # mm of outward bow at the middle of the left flank (hero/front views)
+# Planform (reviewer R1: convex left flank, round lobes). The bean's -X end corners hug both the PCB corners and the
+# cell's corners, so a fuller left bow or rounder ends at fixed width pull them in. The longer body (28.9 mm, inside
+# 28 +/- 1) and a slightly shallower right waist (shifts the outline -X) buy that room back: cap rim-to-cell gap
+# >= 0.9 mm and >= 0.8 mm SLA wall outside the PCB pocket at the corners.
+BEAN_H = 28.9
+WAIST_DEPTH = 1.15  # mm the concave right waist is pulled in
+END_R = 7.0  # end-lobe radius (round lobes; 7.5+ pulls the -X ends onto the cell and PCB corners)
+LEFT_BULGE = 1.80  # mm of outward bow on the left flank (hero/front views)
+LEFT_SIGMA = 12.0  # spread of that bow along the flank: one convex arc from end to end
+# Outer cap: height of the silver dome from the parting line to the apex (owner R8: one continuous ~2.5 mm dome
+# over a dominant black lower-shell band). The apex itself is fixed by the parts (cell top + 0.80 mm CNC wall).
+DOME_H = 2.20
+CAP_RIM_INSET = 0.30  # cap rim inside the bean outline: flush with the rounded top of the black band
+# Rear edge of the black band (lateral x vertical, mm). 1.2 x 1.5 read as a set-back, thin band in the iso view;
+# a tighter roll keeps the band full-height and upright under the cap, as in the reference side views.
+REAR_ROUND_LAT, REAR_ROUND_UP = 0.75, 1.00
+Q_MIN, Q_MAX = 2.0, 14.0  # dome-roll superellipse exponent range: 2 = elliptical roll (gentlest)
+Q_SMOOTH_K = 24  # rim points (of CAP_RAYS) over which the dome-roll exponent is blended
+N_LEVELS = 96  # dome height levels (rings), dense toward the plateau
+CAP_RAYS = 480  # rays (vertices per ring) for the cap: 240 faceted the rings wrapping the cell corners
+WALL_MARGIN = 0.03  # mm added to the 0.80 mm CNC side wall beside the cell (the local gap varies along the roll)
+# F1 optical window offset in world X. U9 (SOT-23-6, light grey body) ends 0.2 mm inside the +X edge of a window
+# centred at the spec position and read as a light sliver through the tinted window (rear view, left edge).
+# Moving the aperture -0.25 mm puts that edge behind black shell; U3's emitters/PD stay well inside the window.
+WIN_DX = -0.25
 
 
 def main() -> None:
@@ -207,22 +229,22 @@ def main() -> None:
     win_t = 0.80
     z_rear = -1.645 - win_t + 0.005  # -2.44
     z_cav_bot = -1.76  # 0.02 under the bottom-side inductors (-1.739); 0.68 mm SLA floor (>= 0.60)
-    z_parting_lower = 1.85
-    z_parting_cap = 1.87
     cap_wall = 0.80  # CNC minimum wall over the cell
     z_cap_inner_top = bat_z1  # cap pocket rests on the cell (battery is may_touch for outer_cap)
-    z_flat = z_cap_inner_top + cap_wall  # 5.20: cap surface over the cell's whole footprint
-    z_front = z_flat + CROWN_H  # apex of the soft crown
+    z_front = z_cap_inner_top + cap_wall  # 5.40: dome apex, the thinnest the cell and CNC wall allow
+    z_parting_cap = z_front - DOME_H  # ~2.90: thin silver cap over a ~5.3 mm black band
+    z_parting_lower = z_parting_cap - 0.02
 
     # ---- Planform: bean with a pronounced concave right waist ----
     bean_w = 15.95  # fidelity.dims 15.0 +/- 1.0
-    bean_h = 28.40  # fidelity.dims 28.0 +/- 1.0
+    bean_h = BEAN_H  # fidelity.dims 28.0 +/- 1.0
     bean_cy = bat_y0 + bat_h / 2.0  # -12.5: centred on the cell
-    waist_depth = 1.30
+    waist_depth = WAIST_DEPTH
     # Right extreme placed so the deepest point of the waist keeps >= 0.80 mm SLA wall outside the PCB pocket.
     cav_clear = clearance + 0.02
     x_right = board_w + cav_clear + 0.82 + waist_depth
-    bean = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=LEFT_BULGE)
+    bean = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=LEFT_BULGE,
+                             left_sigma=LEFT_SIGMA, end_r=END_R)
     bean_cx = float(bean[:, 0].min() + bean[:, 0].max()) / 2.0
 
     def inset(d: float) -> np.ndarray:
@@ -231,6 +253,7 @@ def main() -> None:
     feats = {f["id"]: f for f in spec["fidelity"]["must_match"]}
     f1, f2, f3, f4 = feats["F1"], feats["F2"], feats["F3"], feats["F4"]
     f1_x, f1_y = feature_world_xy(f1, front_origin, bf["env_w"])
+    f1_x += WIN_DX
     f1_w, f1_h = f1["size_mm"]
     f2_x, f2_y = feature_world_xy(f2, front_origin, bf["env_w"])
     f2_d = float(f2["size_mm"][0])
@@ -242,12 +265,12 @@ def main() -> None:
     # Soft elliptical rear edge (1.2 mm across x 1.5 mm up) so the band reads slimmer and pebble-like, as in the
     # reference side views, then a straight band and a 0.35 mm rounded top lip under the cap.
     lower_rings: list[tuple[float, np.ndarray]] = []
-    r_lat, r_up = 1.20, 1.50
+    r_lat, r_up = REAR_ROUND_LAT, REAR_ROUND_UP
     n_bot = 16
     for i in range(n_bot + 1):
         a = (i / n_bot) * (math.pi / 2.0)
         lower_rings.append((z_rear + r_up * (1.0 - math.cos(a)), inset(r_lat * (1.0 - math.sin(a)))))
-    r_top = 0.35
+    r_top = CAP_RIM_INSET - 0.05  # rounded top lip; the cap rim sits 0.05 mm inside it
     n_top = 8
     for i in range(n_top + 1):
         a = (i / n_top) * (math.pi / 2.0)
@@ -276,7 +299,8 @@ def main() -> None:
 
     # F1 optical window: 0.015 mm bonded seat. The old 0.05 mm gap ring let the light bottom-side inductor behind
     # the window's +X edge show through as a bright sliver in the rear view.
-    win_gap = 0.015
+    win_gap = 0.005  # 5 um bonded seat: the old 0.015 mm ring drew a dark outline round the pane (reviewer F1);
+    # exactly coincident faces read as a collision in the seated-assembly check
     win_cut = cad.slot(f1_x, f1_y, w=f1_w + 2 * win_gap, h=f1_h + 2 * win_gap, depth=2.0, r=0.6 + win_gap,
                        z0=z_rear - 0.5)
     lower_shell = lower_shell - win_cut
@@ -323,52 +347,126 @@ def main() -> None:
         pins.append(shank + tail)
     pogo_contacts = pins[0] + pins[1]
 
-    # 5. OUTER CAP (CNC 6061-T6, bead-blasted) - smooth pillow dome.
-    # Rings blend from the cap rim (0.45 mm inside the bean: a slim black outline in front view, small step onto
-    # the band) to a bean-shaped crown contour ~1.8 mm further in, along a superellipse profile: a short
-    # near-vertical skirt at the parting line rolling into a large-radius shoulder that lands tangent on the
-    # crown. The crown follows the bean (not the cell's rectangle, which read as a boxy flat panel) and only
-    # bulges out where the cell's corners/waist side need the 0.80 mm CNC wall over the cell.
-    cap_rim_inset = 0.45
-    rim = inset(cap_rim_inset)
+    # 5. OUTER CAP (CNC 6061-T6, bead-blasted) - one continuous ~2.5 mm dome (owner R8).
+    # Height is fixed by the parts: the cell top (bat_z1) + 0.80 mm CNC wall is the apex, so the dome is built down
+    # from there to a parting line DOME_H lower, leaving the black lower shell as the dominant side band.
+    # The surface is a height field over the planform. With d = distance in from the cap rim and c = distance out
+    # from the cell pocket's footprint, t = d / (d + c) runs 0 at the rim to 1 at the pocket, and
+    #     z = z_parting + DOME_H * (1 - (1 - t)^q)^(1/q)     (quarter superellipse)
+    # gives a vertical tangent at the rim (a thin silver edge band), a horizontal tangent where it meets the
+    # plateau over the cell (no crease or step) and a roll spread over the full rim-to-cell distance. The plateau
+    # over the 10 x 20 mm cell is flat: with the apex at cell + 0.80 mm wall and the depth capped at 7.85 mm there is
+    # no thickness left for a crown there. The wall to the pocket depends only on c and z, so the
+    # smallest exponent that keeps >= 0.80 mm is a function of the local gap g = d + c alone: q = 2 (elliptical)
+    # wherever g allows, steeper only where the cell's corners and the right waist come close to the rim.
+    cap_rim_inset = CAP_RIM_INSET
+    # Denser planform for the cap (CAP_RAYS rays) than the lower shell.
+    bean_dense = make_bean_polygon(bean_w, bean_h, x_right, bean_cy, waist_depth=waist_depth, left_bulge=LEFT_BULGE,
+                                   left_sigma=LEFT_SIGMA, end_r=END_R, n_pts=CAP_RAYS)
+    rim = inset_polygon_radial(bean_dense, bean_cx, bean_cy, cap_rim_inset)
     bat_cx = bat_x0 + bat_w / 2.0
-    delta = 0.45
-    bat_ring = radial_project_to_rrect(
-        rim, bat_cx, bean_cy, bat_x0 - delta, bat_y0 - delta, bat_x0 + bat_w + delta, bat_y0 + bat_h + delta, delta
-    )
-    shoulder = 1.80
-    soft = inset(cap_rim_inset + shoulder)
-    rad = lambda pts: np.hypot(pts[:, 0] - bat_cx, pts[:, 1] - bean_cy)  # noqa: E731
-    r_rim, r_bat, r_soft = rad(rim), rad(bat_ring), rad(soft)
-    r_need = np.maximum(r_bat, r_soft)
-    r_crown = r_need.copy()
-    k = 22  # circular smoothing so cell-corner bulges blend into the bean contour (re-clamped to stay outside)
-    for _ in range(40):
-        r_crown = np.maximum(r_need, np.convolve(np.r_[r_crown[-k:], r_crown, r_crown[:k]], np.ones(2 * k + 1) /
-                                                  (2 * k + 1), mode="same")[k:-k])
-    r_crown = np.minimum(r_crown, r_rim - 0.9)  # keep >= 0.9 mm of roll everywhere
-    dirs = (rim - [bat_cx, bean_cy]) / r_rim[:, None]
-    crown = np.column_stack([bat_cx + dirs[:, 0] * r_crown, bean_cy + dirs[:, 1] * r_crown])
-    dome_h = z_flat - z_parting_cap
-    q = 2.2  # superellipse exponent: 2 = circular roll, higher = squarer shoulder
-    cap_rings: list[tuple[float, np.ndarray]] = []
-    n_dome = 56
-    for i in range(n_dome + 1):
-        phi = (i / n_dome) * (math.pi / 2.0)
-        u = 1.0 - abs(math.cos(phi)) ** (2.0 / q)  # lateral fraction of the roll
-        v = abs(math.sin(phi)) ** (2.0 / q)  # height fraction
-        cap_rings.append((z_parting_cap + dome_h * v, rim + (crown - rim) * u))
-    # Continuous crown inside the shoulder: z = z_flat + CROWN_H * (1 - sigma^2) as the crown contour shrinks
-    # toward the centre, so the face keeps curving all the way across instead of going flat.
-    if CROWN_H > 0:
-        ctr = np.array([bat_cx, bean_cy])
-        n_crown = 24
-        for i in range(1, n_crown + 1):
-            sigma = 1.0 - 0.97 * (i / n_crown) ** 0.8
-            cap_rings.append((z_flat + CROWN_H * (1.0 - sigma**2), ctr + (crown - ctr) * sigma))
-    outer_cap = loft_rings_manifold(cap_rings, bat_cx, bean_cy)
-
+    ctr = np.array([bat_cx, bean_cy])
     bat_cap_clear = 0.02
+    pk_x0, pk_x1 = bat_x0 - bat_cap_clear, bat_x0 + bat_w + bat_cap_clear
+    pk_y0, pk_y1 = bat_y0 - bat_cap_clear, bat_y0 + bat_h + bat_cap_clear
+    H = z_front - z_parting_cap
+    lvl_4v6 = (z_cap_inner_top - z_parting_cap) / H  # pocket-top height as a fraction of the dome
+
+    seg_d = np.roll(rim, -1, axis=0) - rim
+    n_sub = np.maximum(np.ceil(np.linalg.norm(seg_d, axis=1) / 0.01).astype(int), 1)
+    rim_fine = np.concatenate([rim[i] + seg_d[i] * (np.arange(n)[:, None] / n) for i, n in enumerate(n_sub)])
+    rim_tree = cKDTree(rim_fine)
+
+    def d_rim(p: np.ndarray) -> np.ndarray:
+        """Distance from points (M, 2) to the rim (polyline resampled at 0.01 mm)."""
+        return rim_tree.query(p)[0]
+
+    def c_pocket(p: np.ndarray) -> np.ndarray:
+        dx = np.maximum(np.maximum(pk_x0 - p[:, 0], p[:, 0] - pk_x1), 0.0)
+        dy = np.maximum(np.maximum(pk_y0 - p[:, 1], p[:, 1] - pk_y1), 0.0)
+        return np.hypot(dx, dy)
+
+    def phi(t: np.ndarray, q: np.ndarray) -> np.ndarray:
+        return np.clip(1.0 - np.clip(1.0 - t, 0.0, 1.0) ** q, 0.0, 1.0) ** (1.0 / q)
+
+    # q_min(g): smallest exponent whose profile across a gap g keeps the CNC wall to the pocket (exact in (c, z)).
+    c_s = np.linspace(0.0, 1.0, 801)
+
+    def wall_ok(g: float, q: float) -> bool:
+        c = c_s * g
+        z = H * phi(1.0 - c / g, np.full_like(c, q))  # height above the parting line
+        dz = np.maximum(z - H * lvl_4v6, 0.0)
+        need = np.where(z <= H * lvl_4v6, cap_wall + WALL_MARGIN, cap_wall - 1e-4)  # margin on the side wall
+        return bool(np.all(np.hypot(c, dz) >= need))
+
+    g_tab = np.linspace(0.80, 8.0, 145)
+    q_tab = []
+    for g in g_tab:
+        q = Q_MIN
+        while not wall_ok(g, q) and q < Q_MAX:
+            q += 0.02
+        q_tab.append(q)
+    q_tab = np.maximum.accumulate(np.asarray(q_tab)[::-1])[::-1]  # never steeper for a wider gap
+
+    # The surface is lofted from rings traced along rays from the cell centre: each ray runs from the rim
+    # (z = parting) to the pocket footprint (z = apex) and the height rises monotonically along it. The exponent is
+    # held per ray, from the narrowest gap on that ray, smoothed along the rim from the steep side (a min filter then
+    # a box average never exceeds its input), so the steeper roll beside the cell's corners and the right waist
+    # blends over a wide arc instead of standing up as a fin.
+    rays = rim - ctr
+    pk_ring = radial_project_to_rrect(rim, bat_cx, bean_cy, pk_x0, pk_y0, pk_x1, pk_y1, 1e-4)
+    s_pk = np.hypot(*(pk_ring - ctr).T) / np.hypot(*rays.T)  # ray parameter of the pocket footprint (1 = rim)
+    s_smp = np.linspace(0.0, 1.0, 41)
+    g_ray = np.full(len(rim), np.inf)
+    for f in s_smp:
+        pts = ctr + rays * (s_pk + (1.0 - s_pk) * f)[:, None]
+        g_ray = np.minimum(g_ray, d_rim(pts) + c_pocket(pts))
+
+    def along_rim_min_smooth(a: np.ndarray, k: int) -> np.ndarray:
+        out = a
+        for _ in range(2):
+            wrap = np.r_[out[-k:], out, out[:k]]
+            m = np.lib.stride_tricks.sliding_window_view(wrap, 2 * k + 1).min(axis=1)
+            wrap = np.r_[m[-k:], m, m[:k]]
+            out = np.lib.stride_tricks.sliding_window_view(wrap, 2 * k + 1).mean(axis=1)
+        return np.minimum(out, a)
+
+    q_ray = np.interp(along_rim_min_smooth(g_ray, Q_SMOOTH_K), g_tab, q_tab)
+
+    def trace(q_ray: np.ndarray) -> list[tuple[float, np.ndarray]]:
+        def height(p: np.ndarray) -> np.ndarray:
+            d, c = d_rim(p), c_pocket(p)
+            t = np.where(c <= 0.0, 1.0, d / np.maximum(d + c, 1e-9))
+            return z_parting_cap + H * phi(t, q_ray)
+
+        rings: list[tuple[float, np.ndarray]] = [(z_parting_cap, rim.copy())]
+        for v in np.sin(np.linspace(0.0, math.pi / 2.0, N_LEVELS))[1:]:
+            lo, hi = s_pk.copy(), np.ones(len(rim))  # height(lo) >= level > height(hi)
+            z_lvl = z_parting_cap + H * float(v)
+            for _ in range(36):
+                mid = 0.5 * (lo + hi)
+                above = height(ctr + rays * mid[:, None]) >= z_lvl
+                lo, hi = np.where(above, mid, lo), np.where(above, hi, mid)
+            rings.append((z_lvl, ctr + rays * lo[:, None]))
+        return rings
+
+    def ray_walls(rings: list[tuple[float, np.ndarray]]) -> np.ndarray:
+        return np.min([np.hypot(c_pocket(r), max(z - z_cap_inner_top, 0.0)) for z, r in rings], axis=0)
+
+    for _ in range(40):  # confirm the CNC wall on the traced surface; steepen (and re-smooth) any ray that is short
+        cap_rings = trace(q_ray)
+        walls = ray_walls(cap_rings)
+        if walls.min() >= cap_wall - 1e-4:
+            break
+        bump = np.where(walls < cap_wall - 1e-4, 0.25, 0.0)
+        q_ray = np.maximum(q_ray, -along_rim_min_smooth(-(q_ray + bump), 6))
+    else:
+        raise RuntimeError(f"outer cap: wall over the cell {walls.min():.3f} mm < {cap_wall} mm after steepening")
+    outer_cap = loft_rings_manifold(cap_rings, bat_cx, bean_cy)
+    g_rim = c_pocket(rim)
+    print(f"cap: parting Z {z_parting_cap:.2f}, dome {H:.2f} mm, rim-to-cell gap {g_rim.min():.2f}..{g_rim.max():.2f} mm, "
+          f"q {q_ray.min():.2f}..{q_ray.max():.2f}, min wall over cell {walls.min():.3f} mm")
+
     bat_cav = cad.box(
         bat_w + 2.0 * bat_cap_clear,
         bat_h + 2.0 * bat_cap_clear,
