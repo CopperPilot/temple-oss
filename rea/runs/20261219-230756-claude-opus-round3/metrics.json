@@ -243,6 +243,7 @@
       "seconds": 134.8
     }
   },
-  "status": "running",
-  "elapsed_s": 6980.8
+  "status": "pass",
+  "elapsed_s": 6980.9,
+  "finished": "2026-12-20T01:04:16"
 }
