@@ -168,6 +168,75 @@ def loft_rings_manifold(
     return m3d.Manifold(mesh)
 
 
+def pcba_underside(step: float = 0.05):
+    """Lowest PCBA point per grid cell on the bottom side, from the KiCad 3D export (cached on the PCB hash).
+
+    Returns a function (x0, x1, y0, y1) -> (xs, ys, z) giving each cell's lowest part surface (np.inf where the ray
+    misses or only hits the bare board), or None when no export is available (the case is then built without
+    PCBA-driven reliefs, exactly as before).
+    """
+    try:
+        import trimesh
+        from rea_hardware import mech
+
+        path, _ = mech.pcba_mesh(Path("."), Path("build/rea"))
+        mesh = trimesh.load(path, force="mesh")
+    except Exception as exc:  # noqa: BLE001 - no KiCad / no board: build without reliefs
+        print(f"PCBA underside unavailable ({exc}); cradle/collar reliefs skipped")
+        return None
+
+    def sample(x0: float, x1: float, y0: float, y1: float):
+        xs = np.arange(x0 + step / 2.0, x1, step)
+        ys = np.arange(y0 + step / 2.0, y1, step)
+        gx, gy = np.meshgrid(xs, ys)
+        o = np.column_stack([gx.ravel(), gy.ravel(), np.full(gx.size, -5.0)])
+        z = np.full(gx.size, np.inf)
+        loc, ri, _ = mesh.ray.intersects_location(o, np.tile([0.0, 0.0, 1.0], (len(o), 1)), multiple_hits=False)
+        z[ri] = loc[:, 2]
+        z[z > -1e-3] = np.inf  # bare board underside (Z = 0): nothing hangs below it here
+        return xs, ys, z.reshape(gx.shape)
+
+    return sample
+
+
+def part_relief(sample, zone_box: tuple[float, float, float, float], zone_top: float, clr: float,
+                zone: m3d.Manifold, step: float = 0.05) -> m3d.Manifold | None:
+    """Pocket that keeps `clr` between the case material (top at `zone_top`) and any PCBA part over the zone.
+
+    Each part's underside is grown by `clr` in XY (disc filter) and lowered by `clr`; wherever that reaches below
+    `zone_top`, the cell is cleared from there up to the board. Cells are merged into runs along X per row, and the
+    result is clipped to `zone` (the cradle / collar solid), so it is exactly the material to remove.
+    """
+    x0, x1, y0, y1 = zone_box
+    xs, ys, z = sample(x0 - clr, x1 + clr, y0 - clr, y1 + clr)
+    k = int(math.ceil(clr / step))
+    zp = np.pad(z, k, constant_values=np.inf)
+    grown = z.copy()
+    for dy in range(-k, k + 1):
+        for dx in range(-k, k + 1):
+            if dx * dx + dy * dy <= k * k:
+                grown = np.minimum(grown, zp[k + dy:k + dy + z.shape[0], k + dx:k + dx + z.shape[1]])
+    cut = np.floor((grown - clr) / step + 1e-6) * step  # pocket floor, quantised down (conservative) so runs merge
+    hit = cut < zone_top - 1e-6
+    hit &= (xs[None, :] >= x0) & (xs[None, :] <= x1) & (ys[:, None] >= y0) & (ys[:, None] <= y1)
+    if not hit.any():
+        return None
+    boxes = []
+    for j in range(len(ys)):
+        i = 0
+        while i < len(xs):
+            if not hit[j, i]:
+                i += 1
+                continue
+            i0, zc = i, cut[j, i]
+            while i < len(xs) and hit[j, i] and cut[j, i] == zc:
+                i += 1
+            boxes.append(cad.box((i - i0) * step + 1e-3, step + 1e-3, -zc,
+                                 at=(xs[i0] - step / 2.0, ys[j] - step / 2.0, zc)))
+    relief = m3d.Manifold.batch_boolean(boxes, m3d.OpType.Add) ^ zone
+    return None if relief.is_empty() or relief.volume() < 1e-6 else relief
+
+
 def feature_world_xy(feat: dict, front_origin: list[float], env_w: float) -> tuple[float, float]:
     """Convert a rear/front feature center_mm to world (X, Y)."""
     fx, fy = feat["center_mm"]
@@ -228,7 +297,10 @@ def main() -> None:
     # Rear: the 0.80 mm CNC window (min CNC wall) sits directly on U3's face (-1.645, pcba may_touch window).
     win_t = 0.80
     z_rear = -1.645 - win_t + 0.005  # -2.44
-    z_cav_bot = -1.76  # 0.02 under the bottom-side inductors (-1.739); 0.68 mm SLA floor (>= 0.60)
+    # Cavity floor: 0.02 under the tallest bottom-side parts (SOT-23-6 Q1/U9 at -1.739) and 0.06 under the spec's
+    # 1.7 mm B.Cu limit, so the round-3 DFE201610E L1/L2 (1.0 mm max) and 0603 COUT (0.9 mm max) fit anywhere in it.
+    # 0.68 mm SLA floor (>= 0.60). Locally lower ceilings (pogo cradles, F2 collar) are relieved from the PCBA below.
+    z_cav_bot = -1.76
     cap_wall = 0.80  # CNC minimum wall over the cell
     z_cap_inner_top = bat_z1  # cap pocket rests on the cell (battery is may_touch for outer_cap)
     z_front = z_cap_inner_top + cap_wall  # 5.40: dome apex, the thinnest the cell and CNC wall allow
@@ -306,7 +378,8 @@ def main() -> None:
     lower_shell = lower_shell - win_cut
 
     # F2 thermal disc bore with a 1.15 mm inner bonding collar (clears U5/U4 at Z=-1.105).
-    lower_shell = lower_shell + cad.cylinder(r=2.15, h=1.15, at=(f2_x, f2_y, z_rear), axis="z")
+    collar = cad.cylinder(r=2.15, h=1.15, at=(f2_x, f2_y, z_rear), axis="z")
+    lower_shell = lower_shell + collar
     lower_shell = lower_shell - cad.hole(f2_x, f2_y, d=f2_d + 0.02, depth=2.0, z0=z_rear - 0.5)
 
     # F3/F4 pogo contacts: pins slide in from outside (+Y) through a ~2.5 mm keyhole bore in the bottom wall and
@@ -326,11 +399,41 @@ def main() -> None:
                       at=(fx - tail_hw - grow, y0, fz + tail_z0 - grow))
         return rod + key
 
+    cradles = []
     for fx, fz in ((f3_x, f3_z), (f4_x, f4_z)):
         cradle = cad.box(2.6, tail_y1 + 0.15 - (-24.6), (-0.30) - (z_cav_bot - 0.05),
                          at=(fx - 1.3, -24.6, z_cav_bot - 0.05))
+        cradles.append(cradle)
         lower_shell = lower_shell + cradle
         lower_shell = lower_shell - pin_profile(fx, fz, pin_y0, tail_y1 + 0.2, grow=0.02)
+
+    # PCBA-driven reliefs. The cradles (top Z -0.30) and the F2 bonding collar (top Z -1.29) are the only case
+    # material above the cavity floor under the board, so a B.Cu part placed over them (e.g. the round-3 1.0 mm
+    # DFE201610E L1/L2 or 0.9 mm 0603 COUT being re-placed beside U2/U7) gets a pocket keeping the clearance floor
+    # to its exported 3D body. With nothing intruding, the shell is unchanged.
+    sample = pcba_underside()
+    if sample is not None:
+        zones = [((fx - 1.3, fx + 1.3, -24.6, tail_y1 + 0.15), -0.30, cradles[i], f"pogo cradle {name}")
+                 for i, (fx, name) in enumerate(((f3_x, "F3"), (f4_x, "F4")))]
+        zones.append(((f2_x - 2.15, f2_x + 2.15, f2_y - 2.15, f2_y + 2.15), z_rear + 1.15, collar, "F2 collar"))
+        for box_xy, top, zone, name in zones:
+            relief = part_relief(sample, box_xy, top, clearance, zone)
+            if relief is not None:
+                lower_shell = lower_shell - relief
+                print(f"relief: {name} notched {relief.volume():.4f} mm^3 to keep {clearance} mm to a PCBA part")
+        # Report the remaining bottom-side budget: cavity floor everywhere, window inner face over F1.
+        xs, ys, zb = sample(0.0, board_w, -board_h, 0.0)
+        lowest = float(np.min(zb))
+        print(f"PCBA underside: lowest part Z {lowest:.3f} vs cavity floor {z_cav_bot:.2f} "
+              f"(gap {lowest - z_cav_bot:.3f} mm)")
+        if lowest < z_cav_bot:
+            raise RuntimeError(f"a B.Cu part reaches Z {lowest:.3f}, below the cavity floor {z_cav_bot}: "
+                               "keep bottom-side parts within the spec's 1.7 mm limit")
+        gx, gy = np.meshgrid(xs, ys)
+        in_win = (np.abs(gx - f1_x) <= f1_w / 2.0) & (np.abs(gy - f1_y) <= f1_h / 2.0)
+        win_low = float(np.min(zb[in_win]))
+        print(f"window: lowest part over F1 at Z {win_low:.3f}, inner face {z_rear + win_t:.3f} "
+              "(U3's face rests on it by design; every other part must stay above)")
 
     # 2. OPTICAL WINDOW (F1: 6.0 x 4.0 mm dark-tinted acrylic, 0.80 mm, flush with the back)
     optical_window = cad.slot(f1_x, f1_y, w=f1_w, h=f1_h, depth=win_t, r=0.6, z0=z_rear)

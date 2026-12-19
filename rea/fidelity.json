@@ -1,24 +1,23 @@
-{"overall_score": 7, "form_score": 7, "feature_score": 8, "requirements_score": 7, "threshold": 7,
+{"overall_score": 7, "form_score": 7, "feature_score": 7, "requirements_score": 7, "threshold": 7,
  "requirements": [
-  {"id": "R1", "verdict": "met", "owner": "mechanical", "note": "Bean planform reads ~15 x 28 mm, with a convex left edge, a concave right edge and rounded ends. Thickness 7.35 mm (+13%) is outside the 10% tolerance but under the 15% cap, and decisions say what forced it (cell over NAND over PCB over PPG stack). The stack arithmetic supports that growth. No weight figure is given in the claim."},
-  {"id": "R2", "verdict": "met", "owner": "electrical", "note": "MAX30101 is on the skin side, and the actuator view shows the 6x4 window seated over U3. The part has an integrated barrier and ALC."},
-  {"id": "R3", "verdict": "met", "owner": "electrical", "note": "LIS2DW12 has a 32-level FIFO, and INT1/INT2 are wired to the SoC."},
-  {"id": "R4", "verdict": "met", "owner": "electrical", "note": "TMP117 (±0.1 °C) is coupled through vias and a pad to the 3.0 mm disc. The disc seat appears in the exploded lower shell."},
-  {"id": "R5", "verdict": "met", "owner": "electrical", "note": "The brief's 64/128 Mbit NOR cannot hold 48 h of raw data (~169 MB), so a 2 Gbit SPI NAND is used. That gives ~70 h usable, which keeps the function. The SoC is a BLE 5.x nRF52832, and the chip antenna sits at the upper end."},
-  {"id": "R6", "verdict": "partial", "owner": "scope", "note": "MCP73831 has only die thermal regulation. It has no NTC input, but the product brief asks for an NTC thermal cutoff on the cell. Charge current is 20 mA, below the brief's 25-50 mA (0.5C is a sensible choice, but it misses the stated range). A 44 mAh cell at 10x20x2.5 mm is optimistic, and LCSC availability is unproven. The power budget (~0.92 mA avg, ~43 h) does meet the 24 h runtime."},
-  {"id": "R7", "verdict": "met", "owner": "electrical", "note": "The owner approved the change from 4 to 6 layers with via-in-pad. Claims state 0/0/0 DRC, unconnected and parity. The renders show a populated double-sided board."},
-  {"id": "R8", "verdict": "partial", "owner": "mechanical", "note": "The two-tone cap and band read correctly, and the back features are flush and correctly placed. The cap, though, is a flat-faced pillow with rolled edges, not a continuous gentle dome. In the iso view the upper-left silhouette is near-faceted (a mesa-like shoulder), which contradicts the claim. The optical window shows a frame edge and a slight lighter sliver on its right side. The pod is visibly thicker than the reference."}
+  {"id": "R1", "verdict": "partial", "owner": "scope", "note": "Bean planform at 15 x 28 mm with the right convex/concave sides. Thickness grows to 7.35 mm (+0.85 mm, inside the 1 mm allowance), which is acceptable. But the growth depends on a 44 mAh cell only 10 x 20 x 2.5 mm (~325 Wh/L), well above typical micro-pouch densities. If a real LP301020-class 3.0 mm cell is used, the stack exceeds the claim. No assembled-weight figure is shown against the 6 g target."},
+  {"id": "R2", "verdict": "met", "owner": "electrical", "note": "MAX30101 sits on the skin side directly behind the window (actuator view confirms alignment). VLED boost headroom is addressed."},
+  {"id": "R3", "verdict": "met", "owner": "electrical", "note": "LIS2DW12 with FIFO and INT lines to the SoC."},
+  {"id": "R4", "verdict": "met", "owner": "mechanical", "note": "TMP117 coupled to a flush 3 mm disc on the upper back. Disc is seated in a molded boss in the exploded view."},
+  {"id": "R5", "verdict": "met", "owner": "electrical", "note": "2 Gbit SPI NAND gives ~70 h raw, over the 48 h requirement. nRF52832 plus chip antenna at the upper end for BLE 5."},
+  {"id": "R6", "verdict": "partial", "owner": "scope", "note": "Power budget (~1.1 mA) and charger/protection chain are sound. The 24 h runtime rests on the optimistic 2.5 mm/44 mAh cell capacity claim (see R1). 20 mA charge is below the brief's ~25-50 mA but acceptable at 0.5C."},
+  {"id": "R7", "verdict": "met", "owner": "electrical", "note": "6-layer is a documented owner decision superseding the 4-layer request. DRC/ERC are clean and courtyards fixed."},
+  {"id": "R8", "verdict": "partial", "owner": "mechanical", "note": "Front reads correctly, but the cap reads as a flat-faced pillow with visible shoulder bands and a faceted top-left corner in the iso view, not the smooth continuous dome of the reference. A light sliver remains at the bottom edge of the optical window in the rear render."}
  ],
  "features": [
-  {"id": "F1", "verdict": "ok", "owner": "mechanical", "note": "Flush dark window, ~5.7x3.9 mm, centred on the lower half of the back. Sensor detail shows through, as in the reference. There is a minor frame and edge highlight."},
-  {"id": "F2", "verdict": "ok", "owner": "mechanical", "note": "Flush ~2.9 mm disc centred on the upper half. The spacing to the window matches the reference rear view."},
-  {"id": "F3", "verdict": "ok", "owner": "mechanical", "note": "Gold contact sits flush in the black lower-shell bottom wall, contacting the PCB pad. Pitch is ~4.5-4.9 mm, centred."},
-  {"id": "F4", "verdict": "ok", "owner": "mechanical", "note": "Matching gold GND contact, flush in the black band, beside the VBUS contact."}
+  {"id": "F1", "verdict": "approximate", "owner": "mechanical", "note": "6x4 dark window is centred on the lower half of the back as in the reference. A light strip is visible along its bottom edge, so it is not artifact-free."},
+  {"id": "F2", "verdict": "ok", "owner": "mechanical", "note": "Flush 3 mm metal disc centred on the upper half, matching the reference position."},
+  {"id": "F3", "verdict": "ok", "owner": "electrical", "note": "Gold contact faces outward through the bottom wall at the PCB plane, at 4.5 mm pitch, centred."},
+  {"id": "F4", "verdict": "ok", "owner": "electrical", "note": "Gold contact faces outward beside VBUS, centred on the bottom edge."}
  ],
  "top_differences": [
-  "The cap is a flat-topped pillow with rolled edges and a faceted upper-left shoulder in iso, not the reference's smooth continuous gentle dome",
-  "The pod is 7.35 mm thick versus 6.5 mm (+13%), so the side profile is chunkier than the reference",
-  "The charger has no NTC cell-temperature cutoff, and its 20 mA charge current is below the brief's 25-50 mA",
-  "The 44 mAh cell at 2.5 mm thick is optimistic, and its LCSC sourcing is unverified",
-  "The optical window shows a visible frame edge and a slight light sliver on its right side"
+  "Outer cap reads as a flat-topped pillow with shoulder creases and a faceted corner (iso/front) rather than the reference's smooth, continuous gentle dome",
+  "Thickness and runtime depend on an optimistic 44 mAh / 2.5 mm cell; a real LP301020-class cell would push thickness or reduce capacity",
+  "Light sliver visible along the bottom edge of the optical window in the rear view",
+  "No assembled weight figure shown against the <6 g target"
  ]}
