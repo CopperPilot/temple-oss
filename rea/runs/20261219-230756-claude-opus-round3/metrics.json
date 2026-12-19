@@ -107,15 +107,21 @@
           "verdict": "PASS",
           "failing": [],
           "errors": 0
+        },
+        {
+          "t": 6248.6,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
         }
       ],
-      "agent_turns": 3,
-      "tool_calls": 254,
-      "tokens": 107407679,
+      "agent_turns": 5,
+      "tool_calls": 258,
+      "tokens": 109370283,
       "billed_input_tokens": 0,
       "billed_output_tokens": 0,
       "billed_reports": 0,
-      "agent_seconds": 5629.2,
+      "agent_seconds": 5753.5,
       "effort": null,
       "errors": [
         "timeout"
@@ -128,10 +134,41 @@
           "P0": 0,
           "P1": 4,
           "P2": 9
+        },
+        {
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 8
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "verdict": "INCOMPLETE",
+          "p0": 0,
+          "p1": 0,
+          "p2": 1
+        }
+      ],
+      "seconds": 475.9
+    },
+    "integration": {
+      "rounds": [
+        {
+          "t": 6387.2,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 0,
+      "tool_calls": 0,
+      "tokens": 0,
+      "start_s": 6350.1,
+      "verdict": "PASS",
+      "seconds": 37.0
     }
   },
   "status": "running",
-  "elapsed_s": 6109.2
+  "elapsed_s": 6387.2
 }

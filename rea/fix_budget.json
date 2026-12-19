@@ -1,0 +1,12 @@
+{
+  "electrical": {
+    "turns": 1,
+    "ended": "PASS",
+    "best": [
+      0,
+      0,
+      0
+    ],
+    "no_gain": 0
+  }
+}
