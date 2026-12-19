@@ -1,11 +1,11 @@
-signal_flow: "5 V pogo input and >=40 mAh (44 mAh nominal) 2.5 mm ultra-thin LiPo battery on the power sheet (left to right: ESD -> BSMD0603-075-6V PPTC -> SI2301CDS-T1-GE3 P-MOSFET RPP -> MCP73831T-2ACI/OT charger -> DW01A/FS8205A protection -> 1.8 V buck & 3.6 V VLED boost) feed the nRF52832 BLE MCU/RF sheet and the sensors & SPI NAND flash sheet."
+signal_flow: "5 V pogo input and >=40 mAh (44 mAh nominal) 2.5 mm ultra-thin LiPo battery on the power sheet (left to right: ESD -> BSMD0603-075-6V PPTC -> SI2301CDS-T1-GE3 P-MOSFET RPP -> MCP73832T-2ACI/OT charger -> DW01A/FS8205A protection -> 1.8 V buck & 4.65 V VLED boost) feed the nRF52832 BLE MCU/RF sheet and the sensors & SPI NAND flash sheet."
 sheets:
   - file: optical-wellness-pod.kicad_sch
     title: "Top level"
     shows: "Hierarchical block diagram of power, MCU/RF, and sensors/storage sheets with inter-sheet rails and buses"
   - file: power.kicad_sch
     title: "Power and Charging"
-    shows: "5 V pogo input, ESD, BSMD0603-075-6V PPTC, SI2301CDS-T1-GE3 P-MOSFET RPP, MCP73831T-2ACI/OT LiPo charger (20.0 mA, R1 49.9k), DW01A+FS8205A 1S protection, 1.8 V buck, 3.6 V VLED boost, and VBAT ADC divider"
+    shows: "5 V pogo input, ESD, BSMD0603-075-6V PPTC, SI2301CDS-T1-GE3 P-MOSFET RPP, MCP73832T-2ACI/OT LiPo charger (20.0 mA, R1 49.9k), DW01A+FS8205A 1S protection, 1.8 V buck, 4.65 V VLED boost (+4V7_VLED), and VBAT ADC divider"
   - file: mcu_rf.kicad_sch
     title: "MCU and BLE RF"
     shows: "nRF52832-QFAA-R BLE 5.x SoC, 32 MHz & 32.768 kHz crystals, decoupling, 2.4 GHz pi-match & chip antenna, and SWD debug pads"
@@ -15,12 +15,12 @@ sheets:
 blocks:
   - id: power_charging
     title: "POWER, CHARGING & PROTECTION"
-    purpose: "5 V pogo ESD protection, <=0.45 ohm PPTC + P-MOSFET RPP, 20.0 mA MCP73831T-2ACI/OT linear LiPo charger, DW01A + FS8205A 1S protection, TPS62740 1.8 V buck, TPS610995 3.6 V VLED boost (C7+C32+C33 = 3x 10 uF = 30 uF nominal COUT), and VBAT ADC divider"
+    purpose: "5 V pogo ESD protection, <=0.45 ohm PPTC + P-MOSFET RPP, 20.0 mA MCP73832T-2ACI/OT linear LiPo charger, DW01A + FS8205A 1S protection, TPS62740 1.8 V buck, TPS61099 adjustable 4.65 V VLED boost (+4V7_VLED, R18 909k / R19 249k FB divider, C7+C32 = 2x 22 uF = 44 uF nominal COUT), and VBAT ADC divider"
     sheet: power.kicad_sch
     area: "full sheet, left to right"
-    refs: [J1, J2, F1, Q2, D1, C1, U8, R1, R3, C2, U9, Q1, R5, C3, R6, BT1, U2, L1, C4, C5, U7, L2, C6, C7, C32, C33, R7, R8, R9, C8]
+    refs: [J1, J2, F1, Q2, D1, C1, U8, R1, R3, C2, U9, Q1, R5, C3, R6, BT1, U2, L1, C4, C5, U7, L2, C6, C7, C32, R18, R19, R7, R8, R9, C8]
     in: [VLED_EN]
-    out: ["+1V8", "+3V6_VLED", VBAT_ADC, CHG_STAT_N]
+    out: ["+1V8", "+4V7_VLED", VBAT_ADC, CHG_STAT_N]
   - id: mcu_rf
     title: "MCU & BLE RF"
     purpose: "nRF52832 BLE 5.x SoC, 32 MHz & 32.768 kHz crystals, decoupling, 2.4 GHz pi-matching network, ANT016008LCS2442MA1 ceramic chip antenna, and internal SWD debug pads"
@@ -31,11 +31,11 @@ blocks:
     out: [VLED_EN, I2C0_SCL, I2C0_SDA, I2C1_SCL, I2C1_SDA, SPI_CLK, SPI_MOSI, SPI_MISO, FLASH_CS_N]
   - id: optical_ppg
     title: "OPTICAL PPG SENSOR"
-    purpose: "MAX30101EFD+T multi-wavelength reflective PPG sensor with 1.8 V / 3.6 V decoupling and I2C0 pull-ups"
+    purpose: "MAX30101EFD+T multi-wavelength reflective PPG sensor with 1.8 V / 4.65 V (+4V7_VLED) decoupling and I2C0 pull-ups"
     sheet: sensors_storage.kicad_sch
     area: "top left"
     refs: [U3, C23, C24, C25, C26, R12, R13]
-    in: ["+1V8", "+3V6_VLED", I2C0_SCL, I2C0_SDA]
+    in: ["+1V8", "+4V7_VLED", I2C0_SCL, I2C0_SDA]
     out: [PPG_INT_N]
   - id: motion_temp
     title: "MOTION & SKIN TEMPERATURE"

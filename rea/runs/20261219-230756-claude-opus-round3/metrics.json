@@ -62,6 +62,12 @@
           "verdict": "PASS",
           "failing": [],
           "errors": 0
+        },
+        {
+          "t": 5716.1,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
         }
       ],
       "agent_turns": 1,
@@ -73,8 +79,49 @@
       "billed_reports": 0,
       "agent_seconds": 243.0,
       "effort": null
+    },
+    "mechanical": {
+      "rounds": [
+        {
+          "t": 626.2,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 1,
+      "tool_calls": 24,
+      "tokens": 6500178,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 351.3,
+      "effort": null,
+      "verdict": "PASS"
+    },
+    "electrical": {
+      "rounds": [
+        {
+          "t": 5677.9,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 1,
+      "tool_calls": 236,
+      "tokens": 103641589,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 5402.5,
+      "effort": null,
+      "errors": [
+        "timeout"
+      ],
+      "verdict": "PASS"
     }
   },
   "status": "running",
-  "elapsed_s": 246.1
+  "elapsed_s": 5716.1
 }
