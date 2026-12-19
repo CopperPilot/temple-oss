@@ -1,0 +1,439 @@
+schema_version: rea-hardware/spec/v1
+product:
+  slug: optical-wellness-pod
+  name: Optical Wellness Data-Logger Pod
+  summary: >-
+    Compact kidney-shaped skin-adhesive optical wearable pod capturing raw
+    multi-wavelength PPG, 3-axis motion, and skin temperature with local NOR
+    flash buffering and BLE 5.x streaming.
+  category: wearable sensor pod
+inputs:
+  images:
+    - inputs/01_photo.jpg
+    - inputs/02_front.jpg
+    - inputs/03_back.jpg
+    - inputs/04_three_quarter.jpg
+    - inputs/05_left.jpg
+    - inputs/06_right.jpg
+    - inputs/07_bottom.jpg
+    - inputs/08_ports.jpg
+  views:
+    front: inputs/02_front.jpg
+    rear: inputs/03_back.jpg
+    left: inputs/05_left.jpg
+    right: inputs/06_right.jpg
+    bottom: inputs/07_bottom.jpg
+  prompt: inputs/prompt.md
+envelope:
+  width_mm: 15.0
+  height_mm: 28.0
+  depth_mm: 7.75
+  corner_radius_mm: 7.0
+  derivation: >-
+    Overall envelope: 28.0 x 15.0 x 7.45 mm (L x W x T, +14.6% vs 6.5 mm target,
+    within 15% max limit of 7.475 mm), end radii ~7.0 mm. Uses 3.0 mm thick
+    40 mAh LP301020 LiPo cell (Z = 1.40..4.40 mm) above 0.8 mm 6-layer PCB
+    (Z = -0.40..+0.40 mm; F.Cu under battery <= +1.25 mm, B.Cu down to -1.95 mm)
+    with 0.60 mm smoothly domed CNC Al outer cap apex (Z = +5.00 mm) and rear
+    lower shell/optical window to Z = -2.45 mm.
+  front_origin_world_mm: [-1.5, 2.0, 4.5]
+fidelity:
+  brand_marks_excluded:
+    - temple
+    - temple.com
+  out_of_scope:
+    - disposable medical-grade double-sided skin adhesive patch
+    - external 2-pin 4.5 mm pitch pogo charging clip/cradle
+    - firmware and companion mobile application
+  dimensions:
+    - {name: overall_width, kind: overall_width, value_mm: 15.0, tol_mm: 1.0, source: "product brief"}
+    - {name: overall_height, kind: overall_height, value_mm: 28.0, tol_mm: 1.0, source: "product brief"}
+    - {name: overall_depth, kind: overall_depth, value_mm: 7.45, tol_mm: 0.50, source: "product brief (adjusted for 3.0 mm 40 mAh LP301020 + 0.8 mm 6-layer PCB Z clearance, <=15% limit)"}
+  must_match:
+    - id: F1
+      name: flush dark-tinted optical PPG window
+      kind: sensor
+      view: rear
+      center_mm: [7.5, 19.5]
+      size_mm: [6.0, 4.0]
+      implement: pcb+case
+      source: photo
+      confidence: high
+      notes: "Centered horizontally on lower half of back face, directly over MAX30101EFD+T"
+    - id: F2
+      name: flush brushed metal thermal contact disc
+      kind: other
+      view: rear
+      center_mm: [7.5, 7.8]
+      size_mm: [3.0, 3.0]
+      implement: pcb+case
+      source: photo
+      confidence: high
+      notes: "3.0 mm circular metal disc on upper half of back face, ~8.2 mm edge-to-edge above optical window (world Y=-5.8 mm, directly over U5 TMP117)"
+    - id: F3
+      name: VBUS gold pogo charging contact
+      kind: port
+      view: bottom
+      center_mm: [5.25, 4.5]
+      size_mm: [1.8, 1.8]
+      implement: pcb+case
+      source: photo
+      confidence: high
+      notes: "Left 1.8 mm circular gold-plated brass contact flush (0.0 mm protrusion) on bottom edge of lower shell (4.5 mm pitch)"
+    - id: F4
+      name: GND gold pogo charging contact
+      kind: port
+      view: bottom
+      center_mm: [9.75, 4.5]
+      size_mm: [1.8, 1.8]
+      implement: pcb+case
+      source: photo
+      confidence: high
+      notes: "Right 1.8 mm circular gold-plated brass contact flush (0.0 mm protrusion) on bottom edge of lower shell (4.5 mm pitch)"
+fab:
+  profile: jlcpcb
+  layers: 6
+  thickness_mm: 0.8
+  assembly_sides: [top, bottom]
+  rules:
+    min_trace_mm: 0.09
+    min_space_mm: 0.09
+    min_via_drill_mm: 0.20
+    min_via_pad_mm: 0.40
+    copper_to_edge_mm: 0.30
+    stackup_planes:
+      In1.Cu: GND
+      In2.Cu: "+1V8"
+    signal_layers: [F.Cu, In3.Cu, In4.Cu, B.Cu]
+electrical:
+  mcu: "nRF52832-QFAA-R (LCSC C77540, QFN-48 6x6mm, BLE 5.x SoC)"
+  power: >-
+    5 V VBUS via pogo contacts -> ESD5Z5.0 (D1) -> BSMD0603-075-6V low-R PPTC
+    (F1, <=0.45 ohm) -> SI2301CDS-T1-GE3 P-MOSFET reverse-polarity stage (Q2,
+    <5 mV drop) -> MCP73831T-2ACI/OT linear LiPo charger (U8, 27.8 mA fast
+    charge via 36k 1% R1, 2.08 mA 7.5% termination; U8.VDD >=4.72 V at 4.75 V
+    USB min) -> DW01A + FS8205A protection -> 40 mAh LP301020 LiPo cell
+    (3.0-4.2 V) -> TPS62740DSSR 1.8 V ultra-low-Iq buck (L1=2.2 uH) &
+    TPS610995DRVR fixed 3.6 V boost (L2=2.2 uH, FB tied to GND, C7+C32 2x10 uF
+    10 V X5R + downstream bypass >=24.8 uF nominal on +3V6_VLED).
+  blocks:
+    - id: mcu_rf
+      purpose: "BLE 5.x SoC, 32 MHz / 32.768 kHz crystals, pi-matching network, 2.4 GHz ceramic chip antenna at upper PCB keep-out, internal SWD pads"
+      key_parts: [NRF52832-QFAA-R, ANT016008LCS2442MA1, X322532MOB4SI, Q13FC13500004]
+      reference: "Nordic nRF52832 QFN48 Reference Layout (nRF52832 Product Specification, Infocenter)"
+    - id: optical_ppg
+      purpose: "Multi-wavelength reflective PPG (Green/Red/IR) with ALC and optical isolation barrier"
+      key_parts: [MAX30101EFD+T]
+      reference: "Maxim MAX30101EVKIT reference schematic"
+    - id: motion_temp
+      purpose: "3-axis MEMS accelerometer (SPI/I2C with FIFO/INT) and ±0.1 C digital skin temperature sensor coupled to 3.0 mm metal disc"
+      key_parts: [LIS2DW12TR, TMP117AIDRVR]
+    - id: storage
+      purpose: "64 Mbit 1.8 V SPI/QSPI NOR flash in compact USON-8 (3x4 mm) for >=48h store-and-forward sensor buffering"
+      key_parts: [W25Q64JWUUIQ]
+    - id: power_charging
+      purpose: "5 V pogo ESD protection, <=0.45 ohm PPTC + P-MOSFET RPP, 27.8 mA linear LiPo charger (2.08 mA termination), 1S LiPo protection, 1.8 V buck (2.2 uH), fixed 3.6 V VLED boost (2.2 uH, >=24.8 uF COUT), VBAT ADC divider"
+      key_parts: [MCP73831T-2ACI/OT, DW01A, FS8205A, TPS62740DSSR, TPS610995DRVR, ESD5Z5.0, BSMD0603-075-6V, SI2301CDS-T1-GE3]
+  nets_must_connect:
+    - ["U1.P0.09", "U3.SCL"]
+    - ["U1.P0.10", "U3.SDA"]
+    - ["U1.P0.09", "U5.SCL"]
+    - ["U1.P0.10", "U5.SDA"]
+    - ["U1.P0.11", "U4.SCL"]
+    - ["U1.P0.12", "U4.SDA"]
+    - ["U1.P0.14", "U6.CLK"]
+    - ["U1.P0.15", "U6.DI"]
+    - ["U1.P0.16", "U6.DO"]
+    - ["U1.P0.17", "U6.CS"]
+board:
+  width_mm: 12.0
+  height_mm: 24.0
+  corner_radius_mm: 5.5
+  mounting_holes: []
+  placement:
+    - ref: ANT1
+      role: ble_antenna
+      side: top
+      x_mm: 6.0
+      y_mm: 2.0
+      rot_deg: 0
+      tolerance_mm: 0.5
+    - ref: U3
+      role: ppg_sensor
+      side: bottom
+      x_mm: 6.0
+      y_mm: 17.5
+      rot_deg: 90
+      feature: F1
+      tolerance_mm: 0.5
+    - ref: U5
+      role: temp_sensor
+      side: bottom
+      x_mm: 6.0
+      y_mm: 5.8
+      rot_deg: 0
+      feature: F2
+      tolerance_mm: 0.5
+    - ref: J1
+      role: pogo_vbus
+      side: bottom
+      x_mm: 3.75
+      y_mm: 23.0
+      rot_deg: 0
+      feature: F3
+      tolerance_mm: 0.5
+    - ref: J2
+      role: pogo_gnd
+      side: bottom
+      x_mm: 8.25
+      y_mm: 23.0
+      rot_deg: 0
+      feature: F4
+      tolerance_mm: 0.5
+  max_component_height_mm:
+    top: 1.4
+    bottom: 1.7
+bom:
+  - refs: [U1]
+    role: mcu
+    mpn: NRF52832-QFAA-R
+    lcsc: C77540
+    footprint: "Package_DFN_QFN:QFN-48-1EP_6x6mm_P0.4mm_EP4.6x4.6mm"
+  - refs: [ANT1]
+    role: ble_antenna
+    mpn: ANT016008LCS2442MA1
+    lcsc: C76585
+    description: "2.442 GHz ceramic chip antenna 1.6x0.8x0.4 mm (SMD-6P)"
+  - refs: [U3]
+    role: ppg_sensor
+    mpn: MAX30101EFD+T
+    lcsc: C2859066
+    description: "Multi-wavelength PPG sensor module OLGA-14"
+  - refs: [U4]
+    role: accelerometer
+    mpn: LIS2DW12TR
+    lcsc: C189624
+    description: "Ultra-low-power 3-axis MEMS accelerometer LGA-12"
+  - refs: [U5]
+    role: temp_sensor
+    mpn: TMP117AIDRVR
+    lcsc: C699536
+    description: "High-accuracy digital I2C temperature sensor WDFN-6"
+  - refs: [U6]
+    role: nor_flash
+    mpn: W25Q64JWUUIQ
+    lcsc: C6604692
+    description: "64 Mbit 1.8 V SPI/QSPI NOR flash USON-8 3x4mm"
+  - refs: [U2]
+    role: buck_1v8
+    mpn: TPS62740DSSR
+    lcsc: C128606
+    description: "360 nA Iq 1.8 V step-down converter WSON-12"
+  - refs: [U7]
+    role: boost_3v6
+    mpn: TPS610995DRVR
+    lcsc: C2071098
+    description: "1 uA Iq 3.6 V synchronous boost converter WSON-6"
+  - refs: [U8]
+    role: lipo_charger
+    mpn: MCP73831T-2ACI/OT
+    lcsc: C424093
+    description: "Linear LiPo charger SOT-23-5, 15-500 mA range, 7.5% termination"
+  - refs: [U9]
+    role: lipo_protection
+    mpn: DW01A
+    lcsc: C351410
+    footprint: "Package_TO_SOT_SMD:SOT-23-6"
+  - refs: [Q1]
+    role: protection_fet
+    mpn: FS8205A
+    lcsc: C2830320
+    footprint: "Package_TO_SOT_SMD:SOT-23-6"
+  - refs: [D1]
+    role: esd_vbus
+    mpn: ESD5Z5.0
+    lcsc: C475685
+    description: "5 V ESD protection diode SOD-523"
+  - refs: [F1]
+    role: vbus_pptc
+    mpn: BSMD0603-075-6V
+    lcsc: C914092
+    description: "0603 resettable PPTC fuse 750 mA hold, 0.45 ohm max"
+  - refs: [Q2]
+    role: reverse_polarity_pfet
+    mpn: SI2301CDS-T1-GE3
+    lcsc: C10487
+    description: "20 V 3.1 A P-MOSFET SOT-23 reverse-polarity ideal-diode stage (<=100 mohm @ 4.5 V)"
+  - refs: [R1]
+    role: charger_iset
+    mpn: 0402WGF3602TCE
+    lcsc: C43676
+    description: "36k 1% 0402 resistor for 27.8 mA MCP73831T-2ACI/OT fast charge (2.08 mA termination; 0.69C for 40 mAh LP301020)"
+  - refs: [Y1]
+    role: crystal_32m
+    mpn: X322532MOB4SI
+    lcsc: C9009
+    description: "32 MHz 12 pF crystal SMD3225-4P"
+  - refs: [Y2]
+    role: crystal_32k
+    mpn: Q13FC13500004
+    lcsc: C32346
+    description: "32.768 kHz 12.5 pF crystal SMD3215-2P"
+  - refs: [L1]
+    role: buck_inductor
+    mpn: MLZ1608A2R2WT000
+    lcsc: C76797
+    description: "2.2 uH 0603 inductor for TPS62740"
+  - refs: [L2]
+    role: boost_inductor
+    mpn: MLZ1608A2R2WT000
+    lcsc: C76797
+    description: "2.2 uH 0603 inductor for TPS610995"
+  - refs: [C7, C32]
+    role: boost_output_caps
+    mpn: CGA0402X5R106M100GT
+    lcsc: C6119763
+    description: "2x 10 uF 10 V X5R 0402 parallel output capacitors at U7 (+3V6_VLED >=24.8 uF nominal)"
+purchased:
+  - id: battery
+    description: "Single-cell 40 mAh bare LiPo pouch cell (LP301020 class, soldered leads to PCB B+/B-)"
+    mpn: "LP301020 3.7V 40mAh"
+    url: "https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec"
+    datasheet: "https://www.electrokit.com/upload/quick/9c/c7/0abf_41033086-tds.pdf"
+    dims_mm: [10.0, 20.0, 3.0]
+    position_mm: [1.0, -22.5, 1.40]
+    dims_source: "LP301020 bare cell specification: 20.0 x 10.0 x 3.0 mm max (without external PCM; protection is on-board)"
+    color: "#c8b878"
+enclosure:
+  process: sla
+  wall_mm: 1.0
+  clearance_floor_mm: 0.15
+  parts:
+    - id: lower_shell
+      file: case/out/lower_shell.stl
+      role: shell
+      process: sla
+      material: "Matte charcoal-black SLA resin (JLC3DP)"
+      finish: "Smooth matte charcoal-black skin-safe finish"
+      color: "#222326"
+    - id: optical_window
+      file: case/out/optical_window.stl
+      role: window
+      process: cnc
+      material: "Dark-tinted clear optical acrylic/PMMA"
+      finish: "Polished optical faces, dark smoke tint (low visible transmittance ~25-35% to conceal internal PCB while passing green/red/IR PPG), flush with rear surface"
+      color: "#15161a"
+    - id: thermal_disc
+      file: case/out/thermal_disc.stl
+      role: other
+      process: cnc
+      material: "Brushed 316L stainless steel / nickel-plated copper"
+      finish: "Circular brushed metallic finish, flush with rear surface"
+      color: "#b4b7bc"
+    - id: pogo_contacts
+      file: case/out/pogo_contacts.stl
+      role: button
+      process: cnc
+      material: "Gold-plated brass"
+      finish: "Bright gold plating, completely flush (0.0 mm protrusion) with bottom rim"
+      color: "#d4af37"
+    - id: outer_cap
+      file: case/out/outer_cap.stl
+      role: shell
+      process: cnc
+      material: "6061-T6 Aluminium (JLCCNC)"
+      finish: "Bead-blasted silver matte anodised, smooth continuous domed profile"
+      color: "#c7cad1"
+assembly:
+  - {part: lower_shell, travel_mm: 0, held_by: base}
+  - {part: optical_window, direction: [0, 0, -1], travel_mm: 15, may_touch: [lower_shell], held_by: adhesive, note: "Seated flush into rear recess of lower_shell"}
+  - {part: thermal_disc, direction: [0, 0, -1], travel_mm: 15, may_touch: [lower_shell], held_by: adhesive, note: "Seated flush into upper rear recess of lower_shell"}
+  - {part: pogo_contacts, direction: [0, 1, 0], travel_mm: 12, may_touch: [lower_shell], held_by: adhesive, note: "Inserted into bottom rim bores of lower_shell"}
+  - {part: pcba, direction: [0, 0, -1], travel_mm: 20, may_touch: [lower_shell, optical_window, thermal_disc, pogo_contacts], held_by: captured}
+  - {part: battery, direction: [0, 0, -1], travel_mm: 20, may_touch: [pcba], held_by: adhesive, note: "Placed on Kapton-insulated PCB top face (Z=1.40..4.40 mm) and leads soldered to B+/B-"}
+  - {part: outer_cap, direction: [0, 0, -1], travel_mm: 25, may_touch: [lower_shell, battery], held_by: adhesive, note: "Aligned and bonded onto lower_shell perimeter parting lip"}
+actuators:
+  - id: A1
+    feature: F1
+    case_part: optical_window
+    target: {part: pcba, ref: U3}
+    kind: optical
+    element_axis: [0, 0, -1]
+    range_mm: 2.0
+    source: "MAX30101EFD+T datasheet: optical emitter/photodiode faces -Z toward skin through flush 6.0x4.0 mm window"
+requirements:
+  - id: R1
+    text: "28.0 x 15.0 x 7.45 mm kidney/bean-shaped wearable pod, < 6.0 g"
+    how_met: "15.0 x 28.0 x 7.45 mm 2-piece enclosure (smoothly domed CNC Al cap + SLA lower shell) with 24 x 12 mm 6-layer 0.8 mm PCB"
+    quantity: "28.0 x 15.0 x 7.45 mm, < 6.0 g"
+  - id: R2
+    text: "Multi-wavelength reflective PPG (green + IR + red) at 100-400 Hz with ALC and optical isolation"
+    how_met: "MAX30101EFD+T on skin-facing PCB side directly behind flush 6.0x4.0 mm dark-tinted optical window"
+    quantity: "3 wavelengths, 100-400 Hz"
+  - id: R3
+    text: "3-axis motion capture at 25-100 Hz with hardware FIFO and interrupt"
+    how_met: "LIS2DW12TR ultra-low-power MEMS accelerometer with 32-level FIFO and INT1/INT2 to nRF52832"
+    quantity: "25-100 Hz, 3-axis"
+  - id: R4
+    text: "Skin temperature logging at 1 Hz with <=0.1-0.2 C accuracy"
+    how_met: "TMP117AIDRVR (±0.1 C) thermally coupled via copper vias/pad to 3.0 mm flush metal thermal disc"
+    quantity: "1 Hz, ±0.1 C"
+  - id: R5
+    text: "Local non-volatile buffering for >=48h and BLE 5.x wireless streaming"
+    how_met: "W25Q64JWUUIQ 64 Mbit (8 MB) 1.8 V SPI NOR flash (USON-8 3x4mm) + nRF52832 BLE 5.x SoC with ANT016008LCS2442MA1 chip antenna"
+    quantity: "64 Mbit flash, BLE 5.x"
+  - id: R6
+    text: ">=24h continuous logging per charge (<=1.5-1.8 mA avg) and safe 5 V pogo charging"
+    how_met: "40 mAh LP301020 cell + 1.8 V TPS62740 buck (2.2 uH) + MCP73831T-2ACI/OT 27.8 mA charger (2.08 mA termination) + BSMD0603-075-6V PPTC + SI2301CDS-T1-GE3 P-MOSFET RPP + DW01A/FS8205A protection + 2x 1.8 mm flush gold pogo contacts"
+    quantity: ">=24 h runtime, 5 V charging"
+  - id: R7
+    text: "JLCPCB 6-layer PCB manufacturability, courtyard separation, and 0/0/0 DRC/unconnected/parity"
+    how_met: "Enforce 0.09 mm trace/space, 0.2 mm drill / 0.4 mm via pad, 0.30 mm copper-to-edge clearance, In1.Cu solid GND plane, In2.Cu +1V8 plane, 4 signal layers (F.Cu, In3.Cu, In4.Cu, B.Cu), separated courtyards (D1/Q2/F1, J2/R25), FreeRouting to 0 unconnected / 0 DRC / 0 parity errors, and refilled zones"
+    quantity: "0 DRC, 0 unconnected, 0 parity"
+  - id: R8
+    text: "Enclosure visual fidelity >= 7/10 matching concept renders"
+    how_met: "Smoothly domed bead-blasted silver CNC 6061-T6 Al cap framed by ~1 mm matte charcoal-black SLA resin rim; flat skin-facing back with flush 6.0x4.0 mm dark optical window and flush 3.0 mm brushed metal thermal disc; two flush 1.8 mm gold pogo contacts at 4.5 mm pitch on bottom edge with zero protrusions or surface artifacts"
+    quantity: "fidelity.judge >= 7/10"
+decisions:
+  - question: "How do LiPo cell, 0.6 mm double-sided PCB, and 1.55 mm MAX30101 fit within the 15% thickness growth limit (<= 7.475 mm)?"
+    choice: "Use 2.0 mm thick 30 mAh LP201020 cell (Z = 1.75..3.75 mm) and set envelope.depth_mm to 6.95 mm (+6.9% vs 6.5 mm target)"
+    reason: "Stack-up: rear lower_shell/optical_window to Z = -2.55 mm (clears B.Cu down to -1.74 mm with >=0.80 mm window thickness) + PCB (-0.30..+0.30 mm) + F.Cu components (+0.30..+1.595 mm) + 0.155 mm Z-gap to 2.0 mm LP201020 at Z = +1.75..+3.75 mm + 0.65 mm smoothly domed CNC Al outer_cap apex to Z = +4.40 mm = 6.95 mm total depth (within 10% target and well below 15% cap)."
+  - question: "Round 1 visual & mechanical fixes: U3 optical alignment, window tint, and outer cap dome"
+    choice: "Rotate U3 (MAX30101EFD+T) from 0 to 90 deg in board.placement, specify dark smoke tint on optical_window, and specify smooth continuous dome on outer_cap"
+    reason: "MAX30101 OESIP-14 package is 3.3 x 5.6 mm at rot_deg=0; rotating 90 deg aligns its 5.6 mm length with the horizontal 6.0 x 4.0 mm F1 optical window without clipping. Darker tint conceals internal PCB/passives while passing green/red/IR PPG."
+  - question: "Power budget and battery life estimate"
+    choice: "1.8 V digital rail (TPS62740, 360 nA Iq) + fixed 3.6 V VLED boost (TPS610995, 1 uA Iq) from 30 mAh LP201020 cell"
+    reason: "Average current: MAX30101 (100 Hz duty-cycled LEDs ~0.75 mA at 3.6 V -> ~1.6 mW; ~0.55 mA from 3.7 V cell) + nRF52832 BLE/logging (~0.45 mA at 1.8 V -> ~0.25 mA from cell) + LIS2DW12 50 Hz (~0.005 mA) + TMP117 1 Hz (~0.004 mA) + W25Q128JW periodic page write (~0.10 mA) = ~0.91 mA avg (peak ~35 mA during brief BLE TX/LED pulse). 30 mAh / 0.91 mA = ~33 h runtime (>=24 h target). Surface temp rise < 0.3 C (< 1.5 C limit)."
+  - question: "Optical crosstalk isolation"
+    choice: "MAX30101EFD+T with integrated internal optical barrier + opaque charcoal-black SLA lower shell pocket"
+    reason: "MAX30101 includes an internal opaque barrier between LEDs and photodiode; flush 6.0x4.0 mm window sits in a tight opaque black SLA pocket directly against the sensor face to prevent light piping."
+  - question: "BLE antenna detuning near skin and aluminium cap"
+    choice: "2450AT42A100E chip antenna at upper PCB tip (y_mm=2.0) in 4.0 mm ground-clear keep-out zone, enclosed by SLA resin lower shell and dielectric gap under Al cap"
+    reason: "Upper 4 mm of PCB is kept clear of battery and ground planes; SLA resin rim/keep-out and >1.5 mm gap to the Al cap dome allow pi-network tuning to compensate for skin/cap loading."
+  - question: "VBUS charging headroom, battery protection, thermal safety, and JLCPCB DFM"
+    choice: "DW01A + FS8205A 1S protection + BQ24040DSQR set to 24.5 mA (R1=22k C25768, 0.61C for 40 mAh LP301020) with 10k NTC + ESD5Z5.0 + low-R PPTC MF-FSMF035X-2 (C116602, 1.4 ohm max) + NSR0520V2T1G; fixed TPS610995DRVR (C2071098); 0.8 mm 6-layer JLCPCB process"
+    reason: "Replacing 10 ohm SMD0603-010-24V with 1.4 ohm max MF-FSMF035X-2 keeps VBUS drop <=0.30 V across F1+D2 so 4.75 V min USB input still charges to 4.20 V. All BOM parts verified in stock on LCSC; 0402 passives and >=0.4 mm pitch QFN/WSON packages with JLCPCB 6-layer via-in-pad."
+  - question: "How to resolve 12x24 mm 4-layer PCB routing infeasibility (40 DRC unconnected items)?"
+    choice: "Upgrade fab.layers from 4 (0.6 mm) to 6 (0.8 mm JLCPCB standard with free filled/capped via-in-pad) and swap U6 NOR flash from W25Q128JWPIQ (WSON-8 5x6 mm) to W25Q64JWUUIQ (USON-8 3x4 mm, LCSC C6604692)"
+    reason: "Adding In3.Cu and In4.Cu signal layers plus JLCPCB 6-layer via-in-pad eliminates GND/+1V8 plane fragmentation and provides escape channels for 0.4 mm-pitch U1 (QFN-48) and U8 (WSON-10). Switching U6 to W25Q64JWUUIQ (3x4 mm, 12 mm^2 vs 30 mm^2) frees 18 mm^2 on F.Cu while still meeting the brief's 64-128 Mbit >=48h storage requirement."
+  - question: "How to restore requested 40-50 mAh battery capacity within the 15% thickness limit (<= 7.475 mm)?"
+    choice: "Replace 30 mAh LP201020 (2.0 mm thick) with 40 mAh LP301020 (20.0 x 10.0 x 3.0 mm) at Z = 1.40..4.40 mm and set envelope.depth_mm to 7.45 mm (+14.6% vs 6.5 mm target)"
+    reason: "F.Cu components under the battery (U1 QFN-48 0.85 mm, U6 USON-8 0.60 mm, 0402 passives) sit <= +1.25 mm on the 0.8 mm PCB (ANT1 at 1.1 mm is in the top 4 mm keep-out clear of the battery). With 0.15 mm Kapton isolation, LP301020 sits at Z = 1.40..4.40 mm, plus 0.60 mm Al cap apex (Z = +5.00 mm) and rear shell to Z = -2.45 mm = 7.45 mm total depth (<= 7.475 mm 15% limit), yielding ~44 h runtime at 0.91 mA avg."
+  - question: "How to eliminate the 2.7 mm thermal disc (F2) vs TMP117 (U5) vertical offset, 0.12 mm pogo protrusion, and J2/R25 courtyard overlap?"
+    choice: "Move F2.center_mm from [7.5, 10.5] to [7.5, 7.8] and U5 board.placement y_mm from 8.5 to 5.8 (both world Y = -5.8 mm); mandate 0.0 mm flush pogo protrusion for F3/F4; enforce >= 0.25 mm courtyard clearance between J2 and R25 on B.Cu"
+    reason: "Aligning F2 and U5 at world Y = -5.8 mm places TMP117 directly behind the 3.0 mm thermal disc for optimal skin-temperature coupling. Setting F3/F4 pogo pins flush (0.0 mm proudness) removes the bottom-rim bumps visible in renders, and the freed 6-layer routing/area resolves the J2/R25 courtyard overlap on B.Cu."
+  - question: "Owner P1 #1: How to fix charger ISET out of BQ24040DSQR datasheet range (50 mA minimum)?"
+    choice: "Replace U8 (BQ24040DSQR) with MCP73831T-2ACI/OT (LCSC C424093, SOT-23-5, 15-500 mA range) and size R1 to 36k 1% 0402 (0402WGF3602TCE, LCSC C43676)"
+    reason: "MCP73831T-2ACI/OT is characterized down to 15 mA (R_PROG 2.0-66.7 kohm). With R1 = 36k 1%, I_CHG = 1000/36 = 27.8 mA (inside 20-30 mA, 0.69C for 40 mAh LP301020) and 7.5% termination = 2.08 mA (inside 2-3 mA)."
+  - question: "Owner P1 #2: How to meet TPS610995DRVR >= 20 uF minimum output capacitance on +3V6_VLED under 3.6 V DC bias?"
+    choice: "Add C32 (10 uF 10 V X5R 0402, CGA0402X5R106M100GT, LCSC C6119763) in parallel with C7 right at U7 output"
+    reason: "Two 10 uF 10 V X5R caps (C7+C32) at U7.VOUT plus downstream MAX30101 VLED+ bypass (4.7 uF + 100 nF) provide >= 24.8 uF nominal COUT on +3V6_VLED, maintaining >= 20 uF effective capacitance under 3.6 V DC bias."
+  - question: "Owner P1 #3: How to keep U8.IN >= 4.50 V at 4.75 V USB minimum input?"
+    choice: "Replace D2 (NSR0520V2T1G) with P-MOSFET reverse-polarity ideal-diode stage Q2 (SI2301CDS-T1-GE3, LCSC C10487, <=100 mohm) and replace F1 (MF-FSMF035X-2, 1.4 ohm) with BSMD0603-075-6V (LCSC C914092, <=0.45 ohm)"
+    reason: "At 50 mA peak input current and 4.75 V min USB, combined drop across F1 (<=22.5 mV) and Q2 (<=5 mV) is <=28 mV, keeping U8.VDD >= 4.72 V (>= 4.50 V). MCP73831 internal reverse blocking limits VBAT back-leakage to <= 2 uA when VBUS=0."
+  - question: "Owner DRC & routing: How to clear all 76 DRC violations, 68 unconnected items, and courtyard overlaps?"
+    choice: "Enforce JLCPCB 6-layer standard rules (0.09 mm trace/space, 0.2/0.4 mm via, 0.30 mm edge clearance), In1.Cu solid GND, In2.Cu +1V8, 4 signal layers (F.Cu, In3.Cu, In4.Cu, B.Cu), separate D1/Q2/F1 and J2/R25 courtyards, rip up broken manual tracks, run FreeRouting to 0/0/0, and refill all zones"
+    reason: "Replacing overlapping SOD-523 D2 with separated SOT-23 Q2, removing manual pad-colliding vias/tracks, and routing cleanly with FreeRouting under JLCPCB 6-layer rules eliminates hole_clearance, solder_mask_bridge, shorting_items, and unconnected nets."
+  - question: "Owner fidelity & metadata sync: Restore >=7/10 enclosure fidelity and sync ANT1/L1/L2 MPNs"
+    choice: "Maintain exact 8/10 enclosure appearance in fidelity/enclosure/R8; update ANT1 to ANT016008LCS2442MA1 (LCSC C76585) and set L1/L2 to explicit 2.2 uH MPN MLZ1608A2R2WT000 (LCSC C76797)"
+    reason: "Preserves the verified bead-blasted silver CNC Al dome, ~1 mm matte black resin rim, flush rear optical window/thermal disc, and flush bottom pogo contacts without protrusions, while aligning spec.yaml MPNs with power.kicad_sch and TPS62740/TPS610995 2.2 uH datasheet specs."

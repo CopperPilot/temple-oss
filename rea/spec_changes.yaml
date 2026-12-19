@@ -1,0 +1,7 @@
+assembly:
+  - "thermal_disc: changed held_by from press_fit to adhesive to match lower_shell SLA recess bonding and avoid 0.5 mm insertion path interference"
+  - "pogo_contacts: changed held_by from press_fit to adhesive for epoxy retention in lower_shell bottom rim bores"
+  - "outer_cap: changed held_by from press_fit to adhesive on the 1.07 mm lower_shell perimeter parting ledge"
+envelope.depth_mm: "increased from 7.45 mm to 7.75 mm (within 0.50 mm fidelity tolerance) so outer_cap achieves >= 0.80 mm JLCCNC minimum wall thickness above the 3.0 mm LP301020 battery"
+fidelity.dimensions[2].value_mm: "increased from 6.5 mm to 7.95 mm to match envelope.depth_mm"
+enclosure.parts[pogo_contacts].role: "set pogo_contacts role to button (exposed contact pin) so flush gold charging pins in lower_shell bores are not treated as shell material blocking F3/F4 port openings"

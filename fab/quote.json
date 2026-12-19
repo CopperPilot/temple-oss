@@ -1,0 +1,832 @@
+{
+ "schema": "rea-hardware/quote/v1",
+ "quantity": 5,
+ "currency": "USD",
+ "product": "Optical Wellness Data-Logger Pod",
+ "total": 784.7,
+ "per_unit": 156.94,
+ "likely_range": [
+  520.06,
+  1049.34
+ ],
+ "by_basis": {
+  "published": 216.29,
+  "assumption": 431.81,
+  "live": 110.3,
+  "agent": 26.3
+ },
+ "categories": [
+  {
+   "id": "pcb",
+   "label": "Circuit boards",
+   "total": 69.47,
+   "items": [
+    {
+     "id": "main",
+     "label": "Main board: FR-4, 6 layers",
+     "vendor": "JLCPCB",
+     "subtype": "fr4_6_layer",
+     "spec": {
+      "size_mm": [
+       12.0,
+       24.0
+      ],
+      "layers": 6,
+      "thickness_mm": 0.8,
+      "finish": "ENIG",
+      "quantity": 5
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Engineering fee",
+       "amount": 60.0,
+       "basis": "published",
+       "source": "https://jlcpcb.com/blog/42-special-offer-for-6-8-layer-high-precision-pcbs",
+       "note": ""
+      },
+      {
+       "label": "5 boards, 14 cm2 at $130 per m2",
+       "amount": 0.19,
+       "basis": "assumption",
+       "source": "our estimate between the 4 and 8 layer rates",
+       "note": ""
+      },
+      {
+       "label": "0.8 mm thickness",
+       "amount": 9.03,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "Small board (under 15 mm)",
+       "amount": 0.25,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra",
+       "note": ""
+      }
+     ],
+     "total": 69.47,
+     "confidence": "low",
+     "warnings": [],
+     "source": "https://jlcpcb.com/capabilities/pcb-capabilities"
+    }
+   ]
+  },
+  {
+   "id": "pcba",
+   "label": "Board assembly",
+   "total": 156.04,
+   "items": [
+    {
+     "id": "main",
+     "label": "Main board: Standard PCBA, one or both sides",
+     "vendor": "JLCPCB",
+     "subtype": "standard",
+     "spec": {
+      "sides": 2,
+      "smt_joints": 259,
+      "through_hole_joints": 0,
+      "part_types": 39,
+      "extended_types": 0,
+      "quantity": 5
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Setup, both sides",
+       "amount": 51.12,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "Stencil, both sides",
+       "amount": 16.42,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "Loading 39 part type(s)",
+       "amount": 59.67,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "2 assembly fixture(s)",
+       "amount": 16.42,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "Packing",
+       "amount": 0.5,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "259 SMT joints x 5 boards",
+       "amount": 2.07,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": ""
+      },
+      {
+       "label": "X-ray of 6 BGA/QFN/LGA part type(s)",
+       "amount": 9.84,
+       "basis": "published",
+       "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+       "note": "added automatically when the BOM has such parts"
+      }
+     ],
+     "total": 156.04,
+     "confidence": "high",
+     "warnings": [
+      "boards under 70 x 70 mm are assembled as a panel with rails on Standard PCBA",
+      "Standard PCBA because of parts on both sides"
+     ],
+     "source": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities"
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "label": "Electronic parts",
+   "total": 110.3,
+   "items": [
+    {
+     "id": "main",
+     "label": "Main board: 39 BOM lines",
+     "vendor": "LCSC",
+     "subtype": "bom",
+     "spec": {
+      "bom_lines": 39,
+      "parts_per_board": 68,
+      "quantity": 5
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "5 x ANT016008LCS2442MA1 (ANT1)",
+       "amount": 1.15,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C76585 ANT016008LCS2442MA1"
+      },
+      {
+       "label": "10 x 1uF 25V (C1, C2)",
+       "amount": 0.05,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C52923 CL05A105KA5NQNC"
+      },
+      {
+       "label": "10 x 18pF (C9, C10)",
+       "amount": 0.02,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C1549 0402CG180J500NT"
+      },
+      {
+       "label": "10 x 22pF (C11, C12)",
+       "amount": 0.02,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C1555 0402CG220J500NT"
+      },
+      {
+       "label": "60 x 100nF (C3, C8, C13, C14...)",
+       "amount": 0.13,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C1525 CL05B104KO5NNNC"
+      },
+      {
+       "label": "10 x 4.7uF (C16, C25)",
+       "amount": 0.06,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C23733 CL05A475MP5NRNC"
+      },
+      {
+       "label": "5 x 100pF (C19)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C1546 0402CG101J500NT"
+      },
+      {
+       "label": "20 x 1uF (C20, C23, C27, C30)",
+       "amount": 0.09,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C52923 CL05A105KA5NQNC"
+      },
+      {
+       "label": "5 x 0.8pF (C21)",
+       "amount": 0.2,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C88902 GJM1555C1HR80WB01D"
+      },
+      {
+       "label": "5 x DNP (0.8pF) (C22)",
+       "amount": 0.2,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C88902 GJM1555C1HR80WB01D"
+      },
+      {
+       "label": "15 x 10uF (C4, C5, C6)",
+       "amount": 0.29,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C15525 CL05A106MQ5NUNC"
+      },
+      {
+       "label": "5 x 10uF 10V (C7)",
+       "amount": 0.1,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C315248 CL05A106MP5NUNC"
+      },
+      {
+       "label": "5 x PESD5V0S1BBN (D1)",
+       "amount": 0.12,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C314264 PESD5V0S1BBN"
+      },
+      {
+       "label": "5 x NSR0520V2T1G (D2)",
+       "amount": 1.59,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C99683 NSR0520V2T1G"
+      },
+      {
+       "label": "5 x MF-FSMF035X-2 (F1)",
+       "amount": 0.14,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C116602 MF-FSMF035X-2"
+      },
+      {
+       "label": "10 x 2.2uH (L1, L2)",
+       "amount": 0.46,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C76797 MLZ1608A2R2WT000"
+      },
+      {
+       "label": "5 x 3.9nH (L3)",
+       "amount": 0.04,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C76775 MLG1005S3N9BT000"
+      },
+      {
+       "label": "5 x FS8205A (Q1)",
+       "amount": 0.25,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C2830320 FS8205A"
+      },
+      {
+       "label": "5 x 22k (R1)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C25768 0402WGF2202TCE"
+      },
+      {
+       "label": "30 x 10k (R3, R11, R16, R17...)",
+       "amount": 0.03,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C25744 0402WGF1002TCE"
+      },
+      {
+       "label": "20 x 4.7k (R12, R13, R14, R15)",
+       "amount": 0.02,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C25900 0402WGF4701TCE"
+      },
+      {
+       "label": "5 x 2k (R25)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C4109 0402WGF2001TCE"
+      },
+      {
+       "label": "5 x 100R (R5)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C25076 0402WGF1000TCE"
+      },
+      {
+       "label": "5 x 1k (R6)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C11702 0402WGF1001TCE"
+      },
+      {
+       "label": "5 x 100k (R7)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C25741 0402WGF1003TCE"
+      },
+      {
+       "label": "5 x 2.2M (R8)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C11490 0402WGF2204TCE"
+      },
+      {
+       "label": "5 x 1M (R9)",
+       "amount": 0.01,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C26083 0402WGF1004TCE"
+      },
+      {
+       "label": "5 x 10k NTC (TH1)",
+       "amount": 0.08,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C77131 NCP15XH103F03RC"
+      },
+      {
+       "label": "5 x NRF52832-QFAA-R (U1)",
+       "amount": 25.46,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C77540 NRF52832-QFAA-R"
+      },
+      {
+       "label": "5 x TPS62740DSSR (U2)",
+       "amount": 2.77,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C128606 TPS62740DSSR"
+      },
+      {
+       "label": "5 x MAX30101EFD+T (U3)",
+       "amount": 39.1,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C2859066 MAX30101EFD+T"
+      },
+      {
+       "label": "5 x LIS2DW12TR (U4)",
+       "amount": 4.51,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C189624 LIS2DW12TR"
+      },
+      {
+       "label": "5 x TMP117AIDRVR (U5)",
+       "amount": 7.34,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C699536 TMP117AIDRVR"
+      },
+      {
+       "label": "5 x W25Q64JWUUIQ (U6)",
+       "amount": 14.29,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C6604692 W25Q64JWUUIQ"
+      },
+      {
+       "label": "5 x TPS610995DRVR (U7)",
+       "amount": 8.22,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C2071098 TPS610995DRVR"
+      },
+      {
+       "label": "5 x BQ24040DSQR (U8)",
+       "amount": 2.08,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C81080 BQ24040DSQR"
+      },
+      {
+       "label": "5 x DW01A (U9)",
+       "amount": 0.19,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C351410 DW01A"
+      },
+      {
+       "label": "5 x 32MHz 12pF (Y1)",
+       "amount": 0.47,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C9009 X322532MOB4SI"
+      },
+      {
+       "label": "5 x 32.768kHz 12.5pF (Y2)",
+       "amount": 0.75,
+       "basis": "live",
+       "source": "https://jlcpcb.com/parts",
+       "note": "C32346 Q13FC13500004"
+      }
+     ],
+     "total": 110.3,
+     "confidence": "high",
+     "warnings": [],
+     "source": "https://jlcpcb.com/parts"
+    }
+   ]
+  },
+  {
+   "id": "printing",
+   "label": "3D printed parts",
+   "total": 1.65,
+   "items": [
+    {
+     "id": "lower_shell",
+     "label": "lower_shell: SLA resin (smooth, detailed; appearance parts)",
+     "vendor": "JLC3DP",
+     "subtype": "sla",
+     "spec": {
+      "process": "SLA resin (smooth, detailed; appearance parts)",
+      "copies": 5,
+      "volume_cm3": 0.66,
+      "bbox_mm": [
+       15.9,
+       28.4,
+       4.3
+      ],
+      "material": "Imagine Black Resin",
+      "mass_g": 0.8
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "5 x 0.8 g of Imagine Black Resin at $0.150 per gram",
+       "amount": 1.5,
+       "basis": "assumption",
+       "source": "no per-gram price published; JLC3DP's guide gives $100 to 300 per kg for resin service prints",
+       "note": ""
+      },
+      {
+       "label": "Sandblasting",
+       "amount": 0.15,
+       "basis": "assumption",
+       "source": "no published fee",
+       "note": ""
+      }
+     ],
+     "total": 1.65,
+     "confidence": "low",
+     "warnings": [
+      "finish \"bead blasting\" is not one JLC3DP lists for printed parts"
+     ],
+     "source": "https://jlc3dp.com/3d-printing/stereolithography"
+    }
+   ]
+  },
+  {
+   "id": "cnc",
+   "label": "CNC machined parts",
+   "total": 353.44,
+   "items": [
+    {
+     "id": "optical_window",
+     "label": "optical_window: 3-axis milling",
+     "vendor": "JLCCNC",
+     "subtype": "milling_3_axis",
+     "spec": {
+      "process": "3-axis milling",
+      "copies": 5,
+      "volume_cm3": 0.02,
+      "bbox_mm": [
+       6.0,
+       4.0,
+       0.8
+      ],
+      "material": "PMMA (Acrylic)",
+      "mass_g": 0.0
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Setup and programming",
+       "amount": 25.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "5 x machining from a 0.2 cm3 block of PMMA (Acrylic)",
+       "amount": 42.11,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "Mirror polishing",
+       "amount": 40.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      }
+     ],
+     "total": 107.11,
+     "confidence": "low",
+     "warnings": [
+      "smaller than the minimum part for this process (5x5x1 mm)"
+     ],
+     "source": "https://jlccnc.com/capabilities/cnc-machining-service"
+    },
+    {
+     "id": "thermal_disc",
+     "label": "thermal_disc: 3-axis milling",
+     "vendor": "JLCCNC",
+     "subtype": "milling_3_axis",
+     "spec": {
+      "process": "3-axis milling",
+      "copies": 5,
+      "volume_cm3": 0.01,
+      "bbox_mm": [
+       3.0,
+       3.0,
+       1.3
+      ],
+      "material": "SUS304",
+      "mass_g": 0.1
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Setup and programming",
+       "amount": 25.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "5 x machining from a 0.2 cm3 block of SUS304",
+       "amount": 42.11,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "Brushing",
+       "amount": 12.5,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      }
+     ],
+     "total": 79.61,
+     "confidence": "low",
+     "warnings": [
+      "smaller than the minimum part for this process (5x5x1 mm)"
+     ],
+     "source": "https://jlccnc.com/capabilities/cnc-machining-service"
+    },
+    {
+     "id": "pogo_contacts",
+     "label": "pogo_contacts: 3-axis milling",
+     "vendor": "JLCCNC",
+     "subtype": "milling_3_axis",
+     "spec": {
+      "process": "3-axis milling",
+      "copies": 5,
+      "volume_cm3": 0.01,
+      "bbox_mm": [
+       6.3,
+       1.6,
+       1.8
+      ],
+      "material": "Brass - H59",
+      "mass_g": 0.1
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Setup and programming",
+       "amount": 25.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "5 x machining from a 0.2 cm3 block of Brass - H59",
+       "amount": 42.11,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      }
+     ],
+     "total": 67.11,
+     "confidence": "low",
+     "warnings": [
+      "smaller than the minimum part for this process (5x5x1 mm)"
+     ],
+     "source": "https://jlccnc.com/capabilities/cnc-machining-service"
+    },
+    {
+     "id": "outer_cap",
+     "label": "outer_cap: 3-axis milling",
+     "vendor": "JLCCNC",
+     "subtype": "milling_3_axis",
+     "spec": {
+      "process": "3-axis milling",
+      "copies": 5,
+      "volume_cm3": 0.66,
+      "bbox_mm": [
+       15.1,
+       27.6,
+       3.4
+      ],
+      "material": "Aluminum 6061",
+      "mass_g": 1.8
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "Setup and programming",
+       "amount": 25.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "5 x machining from a 3.5 cm3 block of Aluminum 6061",
+       "amount": 42.11,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "Anodizing",
+       "amount": 22.5,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      },
+      {
+       "label": "Bead blasting",
+       "amount": 10.0,
+       "basis": "assumption",
+       "source": "no published price",
+       "note": ""
+      }
+     ],
+     "total": 99.61,
+     "confidence": "low",
+     "warnings": [],
+     "source": "https://jlccnc.com/capabilities/cnc-machining-service"
+    }
+   ]
+  },
+  {
+   "id": "purchased",
+   "label": "Bought parts",
+   "total": 26.3,
+   "items": [
+    {
+     "id": "battery",
+     "label": "Single-cell 40 mAh bare LiPo pouch cell (LP301020 class, soldered leads to PCB B+/B-)",
+     "vendor": "another supplier",
+     "subtype": "battery_small",
+     "spec": {
+      "mpn": "LP301020 3.7V 40mAh",
+      "copies": 5
+     },
+     "quantity": 5,
+     "lines": [
+      {
+       "label": "5 x LP301020 3.7V 40mAh",
+       "amount": 26.3,
+       "basis": "agent",
+       "source": "https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec",
+       "note": "Electrokit, Akyga LP301020 3.7V 40mAh (55 SEK incl. 25% VAT at 1-9 pcs; 24 in stock)"
+      }
+     ],
+     "total": 26.3,
+     "confidence": "medium",
+     "warnings": [],
+     "source": "https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec"
+    }
+   ]
+  },
+  {
+   "id": "shipping",
+   "label": "Shipping",
+   "total": 67.5,
+   "items": [
+    {
+     "id": "shipping",
+     "label": "Express shipping",
+     "vendor": "JLC",
+     "subtype": "express",
+     "spec": {
+      "parcels": 3,
+      "mass_kg": 0.02
+     },
+     "quantity": 1,
+     "lines": [
+      {
+       "label": "3 express parcel(s), 0.0 kg in all",
+       "amount": 67.5,
+       "basis": "assumption",
+       "source": "no published rate; the checkout calculator gives the real one",
+       "note": "each JLC site (boards, printed parts, machined parts) ships its own parcel"
+      }
+     ],
+     "total": 67.5,
+     "confidence": "low",
+     "warnings": [],
+     "source": "https://jlcpcb.com/shipping"
+    }
+   ]
+  }
+ ],
+ "not_done_by_jlc": [
+  {
+   "label": "Putting the boards, enclosure and bought parts together (box build)",
+   "who": "you, or a contract manufacturer"
+  },
+  {
+   "label": "Writing firmware (JLCPCB only loads a file you give it, on Standard PCBA)",
+   "who": "you"
+  },
+  {
+   "label": "FCC, CE and safety certification",
+   "who": "a test lab"
+  },
+  {
+   "label": "optical_window (6.0 x 4.0 x 0.8 mm dark-tinted PMMA)",
+   "who": "laser-cutting or optics supplier (below JLCCNC 5x5x1 mm min part and 1.5 mm plastic wall; dark-tinted optical PMMA not stocked by JLCCNC)"
+  },
+  {
+   "label": "thermal_disc (3.0 x 3.0 x 1.3 mm brushed 316L / Ni-plated Cu)",
+   "who": "Swiss-turning / micro-machining shop or off-the-shelf 3 mm stainless pin/disc (below JLCCNC 5x5x1 mm min; 316L and electroplating not offered)"
+  },
+  {
+   "label": "pogo_contacts (two 1.8 x 1.8 x 1.15 mm gold-plated brass pins)",
+   "who": "off-the-shelf gold-plated contact supplier (e.g. Mill-Max) or Swiss-turning + plating shop (below JLCCNC 5x5x1 mm min; electroplating not offered)"
+  },
+  {
+   "label": "Final assembly and box build of 5 units (bonding window/disc/contacts, Kapton insulation, soldering battery leads to B+/B-, bonding outer_cap)",
+   "who": "you, or a contract manufacturer"
+  },
+  {
+   "label": "Firmware development, SWD flashing, and functional/PPG/RF test",
+   "who": "you (JLCPCB only flashes a provided HEX/BIN on Standard PCBA as a custom-quoted extra)"
+  },
+  {
+   "label": "FCC/CE/safety certification, UN38.3 battery shipping compliance, and skin-adhesive patch",
+   "who": "test lab / external suppliers"
+  }
+ ],
+ "warnings": [
+  "Board assembly / Main board: Standard PCBA, one or both sides: boards under 70 x 70 mm are assembled as a panel with rails on Standard PCBA",
+  "Board assembly / Main board: Standard PCBA, one or both sides: Standard PCBA because of parts on both sides",
+  "3D printed parts / lower_shell: SLA resin (smooth, detailed; appearance parts): finish \"bead blasting\" is not one JLC3DP lists for printed parts",
+  "CNC machined parts / optical_window: 3-axis milling: smaller than the minimum part for this process (5x5x1 mm)",
+  "CNC machined parts / thermal_disc: 3-axis milling: smaller than the minimum part for this process (5x5x1 mm)",
+  "CNC machined parts / pogo_contacts: 3-axis milling: smaller than the minimum part for this process (5x5x1 mm)"
+ ],
+ "risks": [
+  "U3 (MAX30101EFD+T, LCSC C2859066) has only 69 units in stock on LCSC (5 needed plus attrition).",
+  "lower_shell rear floor thickness (0.69 mm in case/generate_case.py) is below JLC3DP SLA's 0.8 mm minimum wall limit, and 0.01-0.05 mm recess clearances are tighter than SLA's +/-0.2 mm tolerance.",
+  "JLC3DP standard SLA resins (Imagine Black Resin / JLC Black Resin) are not ISO 10993 skin-safe certified for prolonged wearable skin contact.",
+  "main PCB uses 0.09 mm (3.54 mil) minimum track/space, which is at JLCPCB's 6-layer limit and may trigger the 1.20x fine-track surcharge and void the $2 6-layer promo.",
+  "LP301020 LiPo cells (24 in stock at Electrokit, Sweden) carry UN3480 air-freight restrictions and separate shipping cost."
+ ],
+ "notes": [
+  "Standard PCBA ($156.04, published) is required for main due to two-sided placement (52 top, 16 bottom) and 12 x 24 mm size (< 70 x 70 mm requires panel with rails).",
+  "Removing the 3 non-JLC CNC parts (optical_window $107.11, thermal_disc $79.61, pogo_contacts $67.11 = $253.83) and updating battery to $26.30 brings the JLC + battery total to ~$530.72, excluding third-party micro-parts.",
+  "C22 (0.8 pF) is marked DNP in the BOM but was included in the 39-line LCSC parts total ($0.20 for 5)."
+ ],
+ "assumptions": [
+  "Priced for 5 units, JLCPCB's minimum board order.",
+  "Prices marked \"published\" are printed on a JLC page; \"live\" were read from the parts catalogue when this was made; \"assumption\" are ours, because JLC gives that price only in its quote tool; \"agent\" were found and cited by the review.",
+  "Not included: import duty and tax, firmware, certification, packaging, and putting the product together.",
+  "This is an estimate, not a quote. The first real JLC quote should be compared with it line by line."
+ ],
+ "basis": "model+review",
+ "capabilities_retrieved": "2026-11-18",
+ "generated_at": "2026-12-11T16:20:20Z",
+ "design_digest": "bd6d641345512e13",
+ "review_problems": []
+}

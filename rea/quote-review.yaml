@@ -1,0 +1,50 @@
+mech:
+  lower_shell:
+    process: sla
+    material: "Imagine Black Resin"
+    finish: "sandblasting"
+    inserts: 0
+    why: "fits JLC3DP SLA (15.9 x 28.4 x 4.3 mm); uses exact JLC3DP black resin material name instead of generic 'Matte charcoal-black SLA resin'"
+  outer_cap:
+    process: cnc
+    material: "Aluminum 6061"
+    finish: "bead blasting + natural anodizing"
+    inserts: 0
+    why: "fits JLCCNC 3-axis milling (15.1 x 27.6 x 3.4 mm, 0.98 mm apex wall >= 0.8 mm metal min)"
+
+boards:
+  main:
+    finish: enig
+    why: "ENIG is included on JLCPCB 6-layer FR-4 and required for 0.4 mm pitch QFN-48 (U1) and WSON-10 (U8)"
+
+purchased:
+  battery:
+    unit_price: 5.26
+    source: "https://www.electrokit.com/en/battery-lipo-3.7v-40mah-bec"
+    where: "Electrokit, Akyga LP301020 3.7V 40mAh (55 SEK incl. 25% VAT at 1-9 pcs; 24 in stock)"
+
+not_jlc:
+  - label: "optical_window (6.0 x 4.0 x 0.8 mm dark-tinted PMMA)"
+    who: "laser-cutting or optics supplier (below JLCCNC 5x5x1 mm min part and 1.5 mm plastic wall; dark-tinted optical PMMA not stocked by JLCCNC)"
+  - label: "thermal_disc (3.0 x 3.0 x 1.3 mm brushed 316L / Ni-plated Cu)"
+    who: "Swiss-turning / micro-machining shop or off-the-shelf 3 mm stainless pin/disc (below JLCCNC 5x5x1 mm min; 316L and electroplating not offered)"
+  - label: "pogo_contacts (two 1.8 x 1.8 x 1.15 mm gold-plated brass pins)"
+    who: "off-the-shelf gold-plated contact supplier (e.g. Mill-Max) or Swiss-turning + plating shop (below JLCCNC 5x5x1 mm min; electroplating not offered)"
+  - label: "Final assembly and box build of 5 units (bonding window/disc/contacts, Kapton insulation, soldering battery leads to B+/B-, bonding outer_cap)"
+    who: "you, or a contract manufacturer"
+  - label: "Firmware development, SWD flashing, and functional/PPG/RF test"
+    who: "you (JLCPCB only flashes a provided HEX/BIN on Standard PCBA as a custom-quoted extra)"
+  - label: "FCC/CE/safety certification, UN38.3 battery shipping compliance, and skin-adhesive patch"
+    who: "test lab / external suppliers"
+
+risks:
+  - "U3 (MAX30101EFD+T, LCSC C2859066) has only 69 units in stock on LCSC (5 needed plus attrition)."
+  - "lower_shell rear floor thickness (0.69 mm in case/generate_case.py) is below JLC3DP SLA's 0.8 mm minimum wall limit, and 0.01-0.05 mm recess clearances are tighter than SLA's +/-0.2 mm tolerance."
+  - "JLC3DP standard SLA resins (Imagine Black Resin / JLC Black Resin) are not ISO 10993 skin-safe certified for prolonged wearable skin contact."
+  - "main PCB uses 0.09 mm (3.54 mil) minimum track/space, which is at JLCPCB's 6-layer limit and may trigger the 1.20x fine-track surcharge and void the $2 6-layer promo."
+  - "LP301020 LiPo cells (24 in stock at Electrokit, Sweden) carry UN3480 air-freight restrictions and separate shipping cost."
+
+notes:
+  - "Standard PCBA ($156.04, published) is required for main due to two-sided placement (52 top, 16 bottom) and 12 x 24 mm size (< 70 x 70 mm requires panel with rails)."
+  - "Removing the 3 non-JLC CNC parts (optical_window $107.11, thermal_disc $79.61, pogo_contacts $67.11 = $253.83) and updating battery to $26.30 brings the JLC + battery total to ~$530.72, excluding third-party micro-parts."
+  - "C22 (0.8 pF) is marked DNP in the BOM but was included in the 39-line LCSC parts total ($0.20 for 5)."

@@ -1,0 +1,20 @@
+{
+  "electrical": {
+    "turns": 3,
+    "ended": null,
+    "best": [
+      1,
+      1
+    ],
+    "no_gain": 1
+  },
+  "mechanical": {
+    "turns": 3,
+    "ended": null,
+    "best": [
+      1,
+      2
+    ],
+    "no_gain": 2
+  }
+}
