@@ -66,8 +66,93 @@
       "effort": null,
       "verdict": "PASS",
       "seconds": 26.5
+    },
+    "mechanical": {
+      "rounds": [
+        {
+          "t": 129.9,
+          "verdict": "FAIL",
+          "failing": [
+            "mech.assembly"
+          ],
+          "errors": 2
+        },
+        {
+          "t": 1149.0,
+          "verdict": "FAIL",
+          "failing": [
+            "mech.assembly"
+          ],
+          "errors": 2
+        },
+        {
+          "t": 1358.5,
+          "verdict": "PASS",
+          "failing": [],
+          "errors": 0
+        }
+      ],
+      "agent_turns": 3,
+      "tool_calls": 25,
+      "tokens": 7378358,
+      "start_s": 44.1,
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 1263.6,
+      "effort": null,
+      "verdict": "PASS",
+      "seconds": 1314.4
+    },
+    "electrical": {
+      "rounds": [
+        {
+          "t": 1303.5,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 2
+        },
+        {
+          "t": 4168.1,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 9
+        },
+        {
+          "t": 4446.0,
+          "verdict": "FAIL",
+          "failing": [
+            "kicad.drc"
+          ],
+          "errors": 9
+        }
+      ],
+      "agent_turns": 3,
+      "tool_calls": 37,
+      "tokens": 8418094,
+      "start_s": 45.6,
+      "schematic_reviews": [
+        {
+          "verdict": "ERROR",
+          "P0": 0,
+          "P1": 0,
+          "P2": 0
+        }
+      ],
+      "billed_input_tokens": 0,
+      "billed_output_tokens": 0,
+      "billed_reports": 0,
+      "agent_seconds": 3956.3,
+      "effort": null,
+      "errors": [
+        "timeout"
+      ]
     }
   },
   "status": "running",
-  "elapsed_s": 26.5
+  "elapsed_s": 4446.0
 }
